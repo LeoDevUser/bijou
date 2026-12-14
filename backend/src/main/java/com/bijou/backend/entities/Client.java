@@ -49,8 +49,6 @@ public class Client implements UserDetails {
     private String addressLine1;
     @Column
     private String addressLine2;
-    @Column
-    private String colonial;
     @Column(nullable = false)
     private String city;
     @Column(nullable = false)
@@ -84,14 +82,6 @@ public class Client implements UserDetails {
     private BigDecimal moneySpent;
     @Column(nullable = false)
     private Language language;
-    // Fiscal identity for CFDI (factura) issuance — optional, captured the first
-    // time the client requests a factura at checkout and reused thereafter.
-    @Column
-    private String rfc;
-    @Column
-    @Enumerated(EnumType.STRING)
-    private RegimenFiscal regimenFiscal;
-
     @PrePersist
     protected void onCreate() {
         this.createdOn = LocalDateTime.now();

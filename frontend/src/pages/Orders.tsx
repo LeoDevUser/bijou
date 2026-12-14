@@ -6,6 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import { pickLocale, formatMoney } from '../types';
 import type { OrderView } from '../types';
 import AutoplayVideo from '../components/ui/AutoplayVideo';
+import { provinceName } from '../data/addressOptions';
+import { gstHstLabel, qstLabel } from '../utils/taxLabels';
 import { optimizedImageUrl } from '../utils/cloudinary';
 
 
@@ -97,13 +99,13 @@ export default function Orders() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-medium">${formatMoney(order.total)}</p>
+                  <p className="font-medium">${formatMoney(order.total)} CAD</p>
                   <p className="text-xs text-muted mt-1">{order.items.length} {t('orders.items')}</p>
                 </div>
               </div>
 
               <p className="text-xs text-muted mt-3">
-                {order.addressLine1}{order.addressLine2 ? `, ${order.addressLine2}` : ''}{order.colonial ? `, ${order.colonial}` : ''}, {order.city}, {order.state}, {order.postalCode} · {order.country.replace('_', ' ')}
+                {order.addressLine1}{order.addressLine2 ? `, ${order.addressLine2}` : ''}, {order.city}, {provinceName(order.state, i18n.language)} {order.postalCode}
               </p>
 
               <div className="flex flex-wrap gap-3 mt-4">
@@ -138,31 +140,25 @@ export default function Orders() {
                       <span>{t('cart.subtotal')}</span>
                       <span>${formatMoney(subtotal)}</span>
                     </div>
-                    {!!order.dutyAmount && (
-                      <div className="flex justify-between text-sm text-muted">
-                        <span>{t('checkout.duty')}</span>
-                        <span>+${formatMoney(order.dutyAmount)}</span>
-                      </div>
-                    )}
-                    {!!order.taxAmount && (
-                      <div className="flex justify-between text-sm text-muted">
-                        <span>{t('checkout.tax')}</span>
-                        <span>+${formatMoney(order.taxAmount)}</span>
-                      </div>
-                    )}
-                    {!!order.handlingFee && (
-                      <div className="flex justify-between text-sm text-muted">
-                        <span>{t('checkout.handling')}</span>
-                        <span>+${formatMoney(order.handlingFee)}</span>
-                      </div>
-                    )}
                     <div className="flex justify-between text-sm text-muted">
                       <span>{t('checkout.shippingFee')}</span>
                       <span>{order.shippingFee ? `+$${formatMoney(order.shippingFee)}` : t('checkout.freeShipping')}</span>
                     </div>
+                    {!!order.gstHstAmount && (
+                      <div className="flex justify-between text-sm text-muted">
+                        <span>{gstHstLabel(t, order.state)}</span>
+                        <span>+${formatMoney(order.gstHstAmount)}</span>
+                      </div>
+                    )}
+                    {!!order.qstAmount && (
+                      <div className="flex justify-between text-sm text-muted">
+                        <span>{qstLabel(t)}</span>
+                        <span>+${formatMoney(order.qstAmount)}</span>
+                      </div>
+                    )}
                     <div className="flex justify-between text-sm font-medium border-t border-border pt-2 mt-2">
                       <span>{t('cart.total')}</span>
-                      <span>${formatMoney(order.total)}</span>
+                      <span>${formatMoney(order.total)} CAD</span>
                     </div>
                   </div>
                 );
@@ -176,20 +172,13 @@ export default function Orders() {
 
               {order.status === 'AWAITING_PAYMENT' && (
                 <div className="mt-5">
-                  {order.oxxo ? (
-                    <div className="mb-3">
-                      <p className="text-xs uppercase tracking-widest text-amber-600 font-medium mb-1">{t('orders.oxxo.label')}</p>
-                      <p className="text-xs text-muted">{t('orders.oxxo.instructions')}</p>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => handlePay(order)}
-                      disabled={payingId === order.id}
-                      className="text-xs uppercase tracking-wider bg-dark text-white px-5 py-2 hover:bg-gold transition-colors disabled:opacity-50 cursor-pointer mr-3"
-                    >
-                      {payingId === order.id ? '...' : t('orders.pay')}
-                    </button>
-                  )}
+                  <button
+                    onClick={() => handlePay(order)}
+                    disabled={payingId === order.id}
+                    className="text-xs uppercase tracking-wider bg-dark text-white px-5 py-2 hover:bg-gold transition-colors disabled:opacity-50 cursor-pointer mr-3"
+                  >
+                    {payingId === order.id ? '...' : t('orders.pay')}
+                  </button>
                   <button
                     onClick={() => handleCancel(order.id)}
                     disabled={cancelling === order.id}

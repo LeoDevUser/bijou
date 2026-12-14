@@ -3,9 +3,9 @@ package com.bijou.backend.services;
 import java.math.BigDecimal;
 import java.util.List;
 
-import com.bijou.backend.entities.Country;
 import com.bijou.backend.entities.Language;
 
+/** All amounts in CAD. {@code province} is the destination province code (labels GST vs HST). */
 public record OrderReceivedEvent(
     String email,
     String firstName,
@@ -13,16 +13,13 @@ public record OrderReceivedEvent(
     Long orderId,
     List<ItemLine> items,
     BigDecimal total,
-    BigDecimal dutyAmount,
-    BigDecimal taxAmount,
-    BigDecimal handlingFee,
+    BigDecimal gstHstAmount,
+    BigDecimal qstAmount,
     BigDecimal shippingFee,
     String addressLine1,
     String city,
-    String postalCode,
-    Country country,
-    Integer installments,
-    boolean bankTransfer
+    String province,
+    String postalCode
 ) {
     public record ItemLine(String name, int quantity, BigDecimal unitPrice) {}
 }

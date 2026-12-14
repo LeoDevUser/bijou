@@ -38,7 +38,6 @@ public class CloudinaryService {
     // Well above any real product photo, and above Cloudinary's own per-image cap.
     private static final long MAX_IMAGE_BYTES = 25L * 1024 * 1024;
     private static final long MAX_VIDEO_BYTES = 250L * 1024 * 1024;
-    private static final long MAX_PDF_BYTES = 10L * 1024 * 1024;
 
     /**
      * Size past which a video is re-encoded before upload. Defaults to the accepted
@@ -219,38 +218,6 @@ public class CloudinaryService {
             Files.deleteIfExists(path);
         } catch (IOException e) {
             log.warn("could not delete temp file {}: {}", path, e.getMessage());
-        }
-    }
-
-    public CloudinaryResponse uploadPdf(MultipartFile file) {
-        if (file.isEmpty()) {
-            log.warn("attempted to upload an empty file");
-            throw new AppException(HttpStatus.BAD_REQUEST, "FILE_EMPTY");
-        }
-
-        if (!"application/pdf".equals(file.getContentType())) {
-            log.warn("only PDF files are accepted for factura upload");
-            throw new AppException(HttpStatus.BAD_REQUEST, "PDF_FORMAT_INVALID");
-        }
-
-        if (file.getSize() > MAX_PDF_BYTES) {
-            log.warn("PDF exceeds 10MB limit");
-            throw new AppException(HttpStatus.BAD_REQUEST, "PDF_TOO_LARGE");
-        }
-
-        try {
-            Map<?,?> res = uploadOrExplain(file.getBytes(),
-                ObjectUtils.asMap("resource_type", "raw", "format", "pdf"), "PDF_UPLOAD_FAILED");
-            log.info("uploaded factura PDF");
-            return new CloudinaryResponse(
-                (String) res.get("public_id"),
-                (String) res.get("secure_url"),
-                "pdf",
-                ((Number) res.get("bytes")).longValue()
-            );
-        } catch (IOException e) {
-            log.error("error uploading factura PDF: {}", e.getMessage());
-            throw new AppException(HttpStatus.UNPROCESSABLE_CONTENT, "PDF_UPLOAD_FAILED");
         }
     }
 

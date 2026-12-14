@@ -50,15 +50,12 @@ public class ClientService {
                 client.getEmail(),
                 client.getAddressLine1(),
                 client.getAddressLine2(),
-                client.getColonial(),
                 client.getCity(),
                 client.getState(),
                 client.getPostalCode(),
                 client.getCountry().name(),
                 client.getPhoneNumber(),
-                client.getLanguage().name(),
-                client.getRfc(),
-                client.getRegimenFiscal() != null ? client.getRegimenFiscal().name() : null);
+                client.getLanguage().name());
     }
 
     public VerboseClientProfileResponse getVerboseProfile(Long id) {
@@ -77,7 +74,6 @@ public class ClientService {
                 client.getEmail(),
                 client.getAddressLine1(),
                 client.getAddressLine2(),
-                client.getColonial(),
                 client.getCity(),
                 client.getState(),
                 client.getPostalCode(),
@@ -88,9 +84,7 @@ public class ClientService {
                 client.getRole(),
                 client.getStripeCustomerId(),
                 client.getNbSuccessfulOrders(),
-                client.getMoneySpent(),
-                client.getRfc(),
-                client.getRegimenFiscal() != null ? client.getRegimenFiscal().name() : null
+                client.getMoneySpent()
             );
     }
 
@@ -117,17 +111,12 @@ public class ClientService {
     }
 
     public void updateAddress(Client client, AddressRequest req) {
-        Country country = Country.valueOf(req.country());
-        if (country == Country.MEXICO && (req.colonial() == null || req.colonial().isBlank())) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "COLONIAL_REQUIRED");
-        }
         client.setAddressLine1(req.addressLine1());
         client.setAddressLine2(req.addressLine2());
-        client.setColonial(req.colonial());
         client.setCity(req.city());
-        client.setState(req.state());
-        client.setPostalCode(req.postalCode());
-        client.setCountry(country);
+        client.setState(CanadianAddress.province(req.state()).name());
+        client.setPostalCode(CanadianAddress.postalCode(req.postalCode()));
+        client.setCountry(Country.CANADA);
         client.setPhoneNumber(req.phoneNumber());
         clientRepository.save(client);
         log.info("updated address of {}", client.getEmail());

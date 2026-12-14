@@ -34,7 +34,7 @@ public class SecurityConfig {
     /**
      * Comma-separated list of allowed browser origins. Defaults to the local
      * Vite dev server; in production set e.g.
-     * CORS_ORIGINS=https://bijoumonde.site,https://www.bijoumonde.site
+     * CORS_ORIGINS=https://vesabijoux.ca,https://www.vesabijoux.ca
      */
     @Value("${CORS_ORIGINS:http://localhost:5173}")
     private List<String> corsOrigins;

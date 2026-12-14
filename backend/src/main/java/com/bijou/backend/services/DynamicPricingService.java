@@ -22,8 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * Computes and persists metal-indexed prices:
  *
- *   wholesale = (mxnPerGram × formula.factor + work) × weightGrams
- *   price     = ceil10( wholesale × (1 + margin / 100) )
+ *   wholesale = (cadPerGram × formula.factor + work) × weightGrams
+ *   price     = ceil( wholesale × (1 + margin / 100) )   (next whole CAD)
  *
  * work (w) is per gram (labor that scales with piece size); margin (m) is a
  * percentage markup over the wholesale cost (default 47, i.e. +47%). The
@@ -42,19 +42,18 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class DynamicPricingService {
 
-    private static final BigDecimal TEN = BigDecimal.TEN;
     private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
 
     private final MetalPriceService metalPriceService;
     private final ItemRepository itemRepository;
 
     /**
-     * price = ceil10( (mxnPerGram × factor + work) × weightGrams × (1 + margin/100) )
+     * price = ceil( (cadPerGram × factor + work) × weightGrams × (1 + margin/100) )
      * Empty when the formula is NONE/null or no metal price has ever been fetched.
      */
     public Optional<BigDecimal> computePrice(PricingFormula formula, float weightGrams, BigDecimal work, BigDecimal margin) {
         if (formula == null || formula == PricingFormula.NONE) return Optional.empty();
-        return metalPriceService.mxnPerGram(formula.metal()).map(perGram -> {
+        return metalPriceService.cadPerGram(formula.metal()).map(perGram -> {
             BigDecimal perGramTotal = perGram
                     .multiply(formula.factor())
                     .add(work == null ? BigDecimal.ZERO : work);
@@ -62,13 +61,13 @@ public class DynamicPricingService {
             BigDecimal markupMultiplier = BigDecimal.ONE.add(
                     (margin == null ? BigDecimal.ZERO : margin).divide(ONE_HUNDRED, MathContext.DECIMAL64));
             BigDecimal marked = wholesale.multiply(markupMultiplier);
-            // ceil to the next multiple of 10 MXN (e.g. 2311 -> 2320)
-            return marked.divide(TEN, 0, RoundingMode.CEILING).multiply(TEN);
+            // ceil to the next whole dollar (e.g. 231.10 -> 232)
+            return marked.setScale(0, RoundingMode.CEILING);
         });
     }
 
     /** Recompute Item.price for every dynamically priced item. */
-    @Scheduled(cron = "0 0 7 * * *", zone = "America/Mexico_City")
+    @Scheduled(cron = "0 0 7 * * *", zone = "America/Toronto")
     @Transactional
     public void repriceAll() {
         List<Item> dynamicItems = itemRepository.findAll().stream()

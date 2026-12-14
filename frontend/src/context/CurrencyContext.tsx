@@ -5,18 +5,19 @@ import { formatMoney } from '../types';
 interface CurrencyContextValue {
   currency: Currency;
   setCurrency: (c: Currency) => void;
-  format: (mxnAmount: number) => string;
+  /** Formats a CAD amount in the selected display currency. */
+  format: (cadAmount: number) => string;
 }
 
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 
-const CURRENCIES: Currency[] = ['MXN', 'USD', 'CAD'];
+const CURRENCIES: Currency[] = ['CAD', 'USD', 'MXN'];
 
 function detectCurrency(): Currency {
   const saved = localStorage.getItem('currency') as Currency | null;
   if (saved && CURRENCIES.includes(saved)) return saved;
-  // Mexico-only store: MXN for everyone regardless of browser locale.
-  return 'MXN';
+  // Prices are set and charged in CAD; USD/MXN are opt-in display conversions.
+  return 'CAD';
 }
 
 function loadCachedRates(): Record<string, number> {
@@ -25,7 +26,7 @@ function loadCachedRates(): Record<string, number> {
     if (saved) return JSON.parse(saved);
   } catch { /* ignore */ }
   // Rough fallback so prices are at least the right magnitude before first fetch
-  return { MXN: 1, USD: 0.05, CAD: 0.07 };
+  return { CAD: 1, USD: 0.72, MXN: 13 };
 }
 
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
@@ -37,7 +38,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     fetch(`${base}/public/fx-rates`)
       .then(r => r.json())
       .then((data: Record<string, number>) => {
-        const updated = { MXN: 1, ...data };
+        const updated = { CAD: 1, ...data };
         setRates(updated);
         localStorage.setItem('fx_rates', JSON.stringify(updated));
       })
@@ -49,8 +50,8 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('currency', c);
   }
 
-  function format(mxnAmount: number): string {
-    const converted = mxnAmount * (rates[currency] ?? 1);
+  function format(cadAmount: number): string {
+    const converted = cadAmount * (rates[currency] ?? 1);
     return `$${formatMoney(converted)} ${currency}`;
   }
 

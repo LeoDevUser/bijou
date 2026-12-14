@@ -6,13 +6,10 @@ public record ClientProfileResponse(
     String email,
     String addressLine1,
     String addressLine2,
-    String colonial,
     String city,
     String state,
     String postalCode,
     String country,
     String phoneNumber,
-    String language,
-    String rfc,
-    String regimenFiscal
+    String language
 ) {}

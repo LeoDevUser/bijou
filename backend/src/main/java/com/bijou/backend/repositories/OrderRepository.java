@@ -11,7 +11,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.bijou.backend.entities.Client;
-import com.bijou.backend.entities.Country;
 import com.bijou.backend.entities.Order;
 import com.bijou.backend.entities.Status;
 import com.bijou.backend.entities.Store;
@@ -26,20 +25,19 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByStatus(Status status);
     List<Order> findByStatusAndCreatedAtBefore(Status status, LocalDateTime time);
     Optional<Order> findByStripePaymentIntentId(String id);
-    List<Order> findByCountry(Country country);
 
     boolean existsByOrderItems_Item_Id(Long itemId);
 
     /**
      * Item subtotal per (order, store) across successful orders — one row per
-     * store present in the order. Each row: [orderId, createdAt, taxAmount, store,
+     * store present in the order. Each row: [orderId, createdAt, tax (GST/HST + QST), store,
      * subtotal]. The service turns these into per-store shares so a mixed order's
      * count and tax can be split by the value of the items each store sold.
      */
-    @Query("SELECT o.id, o.createdAt, o.taxAmount, i.store, SUM(oi.unitPrice * oi.quantity) " +
+    @Query("SELECT o.id, o.createdAt, COALESCE(o.gstHstAmount, 0) + COALESCE(o.qstAmount, 0), i.store, SUM(oi.unitPrice * oi.quantity) " +
         "FROM Order o JOIN o.orderItems oi JOIN oi.item i " +
         "WHERE o.status NOT IN (com.bijou.backend.entities.Status.AWAITING_PAYMENT, com.bijou.backend.entities.Status.CANCELLED) " +
-        "GROUP BY o.id, o.createdAt, o.taxAmount, i.store")
+        "GROUP BY o.id, o.createdAt, o.gstHstAmount, o.qstAmount, i.store")
     List<Object[]> successfulOrderStoreSubtotals();
 
     /**

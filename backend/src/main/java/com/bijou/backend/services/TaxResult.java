@@ -3,18 +3,13 @@ package com.bijou.backend.services;
 import java.math.BigDecimal;
 
 /**
- * @param goldIvaWaivable IVA charged on gold lines at 16 % (domestic orders only).
- *                        The amount a factura removes from the order — already
- *                        excluded from {@code taxAmount} when one was requested.
- *                        Informational: never part of {@link #total()}.
+ * Sales tax on an order, in CAD.
+ *
+ * @param gstHstAmount GST (5 %) or HST, depending on the destination province
+ * @param qstAmount    Quebec sales tax; zero outside Quebec
  */
-public record TaxResult(
-        BigDecimal dutyAmount,
-        BigDecimal taxAmount,
-        BigDecimal handlingFee,
-        BigDecimal goldIvaWaivable) {
-
+public record TaxResult(BigDecimal gstHstAmount, BigDecimal qstAmount) {
     public BigDecimal total() {
-        return dutyAmount.add(taxAmount).add(handlingFee);
+        return gstHstAmount.add(qstAmount);
     }
 }

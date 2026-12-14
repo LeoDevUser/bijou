@@ -28,18 +28,24 @@ public class AppSettings {
     /** Human-readable reason the relay was auto-disabled, null when enabled. */
     private String disabledReason;
 
-    /** Whether MSI (Meses Sin Intereses) installment plans are offered at checkout. */
-    private boolean msiEnabled;
-
     /** When true, Stripe runs against live credentials (real charges); false = test mode. */
     private boolean stripeLiveMode;
 
-    /** Flat shipping fee (MXN) for standard-zone Mexican states. */
+    /** Flat shipping fee (CAD) for the provinces. */
     private BigDecimal standardShippingFee;
 
-    /** Flat shipping fee (MXN) for extended-zone states (Baja, remote south/southeast). */
+    /** Flat shipping fee (CAD) for the territories (YT, NT, NU). */
     private BigDecimal extendedShippingFee;
 
-    /** Item subtotal (MXN) at or above which shipping is free. */
+    /** Item subtotal (CAD) at or above which shipping is free. */
     private BigDecimal freeShippingThreshold;
+
+    /**
+     * Registered for GST/HST. A small supplier (under $30,000 of sales over four
+     * consecutive quarters) may stay unregistered, and then must not charge it.
+     */
+    private boolean gstHstRegistered;
+
+    /** Registered for QST: charged on orders shipped to Quebec. */
+    private boolean qstRegistered;
 }

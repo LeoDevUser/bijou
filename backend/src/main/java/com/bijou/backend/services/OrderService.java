@@ -12,13 +12,11 @@ import java.util.stream.Collectors;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
-import com.bijou.backend.entities.CfdiUso;
 import com.bijou.backend.entities.Client;
 import com.bijou.backend.exception.AppException;
 import com.bijou.backend.entities.Country;
-import com.bijou.backend.entities.RegimenFiscal;
+import com.bijou.backend.entities.Province;
 import com.bijou.backend.entities.Item;
 import com.bijou.backend.entities.ItemSize;
 import com.bijou.backend.entities.Order;
@@ -38,10 +36,6 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @RequiredArgsConstructor
 public class OrderService {
-    // Mexican RFC: 12 chars (persona moral) or 13 (persona física), homoclave included.
-    private static final java.util.regex.Pattern RFC_PATTERN =
-        java.util.regex.Pattern.compile("^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$");
-
     private static final Map<Status, Set<Status>> VALID_TRANSITIONS = Map.of(
         Status.AWAITING_PAYMENT, Set.of(Status.PROCESSING),
         Status.PROCESSING,       Set.of(Status.SHIPPED, Status.CANCELLED),
@@ -56,14 +50,14 @@ public class OrderService {
     private final ApplicationEventPublisher eventPublisher;
     private final TaxService taxService;
     private final ShippingService shippingService;
-    private final CloudinaryService cloudinaryService;
-    private final AppSettingsService appSettingsService;
 
     @Transactional
     public Order create(Client client, OrderRequest req) {
-        // Mexico-only launch — reject anything else even if a stale client sends it
-        if (req.country() != Country.MEXICO) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "SHIPPING_MEXICO_ONLY");
+        // Canada-only: validate the destination before touching stock.
+        Province province = CanadianAddress.province(req.state());
+        String postalCode = CanadianAddress.postalCode(req.postalCode());
+        if (isBlank(req.addressLine1()) || isBlank(req.city())) {
+            throw new AppException(HttpStatus.BAD_REQUEST, "ADDRESS_REQUIRED");
         }
 
         List<Long> itemIds = req.items().stream()
@@ -117,95 +111,27 @@ public class OrderService {
         }
 
 
-        // Factura (CFDI) request — validate fiscal data and persist it onto the client
-        // so it is reused on future orders. The uso must be valid for the régimen (SAT matrix).
-        // rfc / regimen are also snapshotted onto the order below.
-        // Validated before the tax calculation because gold is IVA-exempt only against a
-        // factura: an order must never be priced as exempt on fiscal data we then reject.
-        CfdiUso cfdiUso = null;
-        String rfc = null;
-        RegimenFiscal regimen = null;
-        if (req.facturaRequested()) {
-            regimen = req.regimenFiscal() != null ? req.regimenFiscal() : client.getRegimenFiscal();
-            rfc = req.rfc() != null && !req.rfc().isBlank()
-                ? req.rfc().trim().toUpperCase()
-                : client.getRfc();
-            cfdiUso = req.cfdiUso();
-            if (rfc == null || rfc.isBlank() || regimen == null || cfdiUso == null) {
-                throw new AppException(HttpStatus.BAD_REQUEST, "FACTURA_FISCAL_DATA_REQUIRED");
-            }
-            if (!RFC_PATTERN.matcher(rfc).matches()) {
-                throw new AppException(HttpStatus.BAD_REQUEST, "RFC_INVALID");
-            }
-            if (!regimen.allows(cfdiUso)) {
-                throw new AppException(HttpStatus.BAD_REQUEST, "CFDI_USO_INVALID_FOR_REGIMEN");
-            }
-            // Persist / update the client's fiscal identity. The client comes from the
-            // security principal (loaded in JwtAuthFilter, outside this transaction), so it
-            // is detached — the mutations below won't flush unless we explicitly save it.
-            client.setRfc(rfc);
-            client.setRegimenFiscal(regimen);
-            clientRepository.save(client);
-        }
-
-        // Apply duties, taxes, and international handling fee
-        TaxResult taxResult = taxService.calculate(orderItems, req.country(), total, req.facturaRequested());
-        BigDecimal dutyAmount    = taxResult.dutyAmount();
-        BigDecimal taxAmount     = taxResult.taxAmount();
-        BigDecimal handlingFee   = taxResult.handlingFee();
-        BigDecimal shippingFee   = shippingService.fee(req.country(), req.state(), total);
-        total = total.add(taxResult.total()).add(shippingFee);
-        log.info("fee breakdown — duty: {}, tax: {}, handling: {}, shipping: {}",
-            dutyAmount, taxAmount, handlingFee, shippingFee);
-
-        // Apply MSI fee if applicable (MXN only, above 2000 MXN, valid plan)
-        Integer installments = req.installments();
-        if (installments != null) {
-            if (!appSettingsService.isMsiEnabled()) {
-                throw new AppException(HttpStatus.BAD_REQUEST, "MSI_DISABLED");
-            }
-            if (req.currency() != Currency.MXN) {
-                throw new AppException(HttpStatus.BAD_REQUEST, "MSI_MXN_ONLY");
-            }
-            if (total.compareTo(new BigDecimal("2000")) < 0) {
-                throw new AppException(HttpStatus.BAD_REQUEST, "MSI_MINIMUM_NOT_MET");
-            }
-            BigDecimal feeRate = switch (installments) {
-                case 3  -> new BigDecimal("0.02");
-                case 6  -> new BigDecimal("0.04");
-                case 9  -> new BigDecimal("0.06");
-                case 12 -> new BigDecimal("0.08");
-                default -> throw new AppException(HttpStatus.BAD_REQUEST, "MSI_INVALID_PLAN");
-            };
-            total = total.multiply(BigDecimal.ONE.add(feeRate)).setScale(2, RoundingMode.HALF_UP);
-        }
-
-        // Validate colonial for Mexico orders
-        if (req.country() == com.bijou.backend.entities.Country.MEXICO
-                && (req.colonial() == null || req.colonial().isBlank())) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "COLONIAL_REQUIRED");
-        }
+        // Shipping first: it is part of the sales-tax base.
+        BigDecimal subtotal    = total;
+        BigDecimal shippingFee = shippingService.fee(province, subtotal);
+        TaxResult taxResult    = taxService.calculate(province, subtotal, shippingFee);
+        total = subtotal.add(shippingFee).add(taxResult.total()).setScale(2, RoundingMode.HALF_UP);
+        log.info("fee breakdown — subtotal: {}, shipping: {}, gst/hst: {}, qst: {}",
+            subtotal, shippingFee, taxResult.gstHstAmount(), taxResult.qstAmount());
 
         //update order and link OrderItems
         Order order = Order.builder()
-            .addressLine1(req.addressLine1())
+            .addressLine1(req.addressLine1().trim())
             .addressLine2(req.addressLine2())
-            .colonial(req.colonial())
-            .city(req.city())
-            .state(req.state())
-            .postalCode(req.postalCode())
-            .country(req.country())
+            .city(req.city().trim())
+            .state(province.name())
+            .postalCode(postalCode)
+            .country(Country.CANADA)
             .orderItems(orderItems)
             .totalPrice(total)
-            .installments(installments)
-            .dutyAmount(dutyAmount)
-            .taxAmount(taxAmount)
-            .handlingFee(handlingFee)
+            .gstHstAmount(taxResult.gstHstAmount())
+            .qstAmount(taxResult.qstAmount())
             .shippingFee(shippingFee)
-            .facturaRequested(req.facturaRequested())
-            .cfdiUso(cfdiUso)
-            .rfc(rfc)
-            .regimenFiscal(regimen)
             .client(client)
             .build();
         order.getOrderItems().forEach(oi -> oi.setOrder(order));
@@ -319,17 +245,23 @@ public class OrderService {
             subtotal = subtotal.add(unitPrice.multiply(BigDecimal.valueOf(r.quantity())));
         }
 
-        TaxResult taxResult = taxService.calculate(orderItems, req.country(), subtotal, req.facturaRequested());
-        BigDecimal shippingFee = shippingService.fee(req.country(), req.state(), subtotal);
+        // Province may not be chosen yet: quote the standard shipping zone and no tax.
+        Province province = Province.fromCode(req.state()).orElse(null);
+        BigDecimal shippingFee = shippingService.fee(province, subtotal);
+        TaxResult taxResult = province != null
+            ? taxService.calculate(province, subtotal, shippingFee)
+            : new TaxResult(BigDecimal.ZERO.setScale(2), BigDecimal.ZERO.setScale(2));
         return new TaxPreviewResponse(
             subtotal.setScale(2, RoundingMode.HALF_UP),
-            taxResult.dutyAmount(),
-            taxResult.taxAmount(),
-            taxResult.handlingFee(),
             shippingFee,
-            subtotal.add(taxResult.total()).add(shippingFee).setScale(2, RoundingMode.HALF_UP),
-            taxResult.goldIvaWaivable()
+            taxResult.gstHstAmount(),
+            taxResult.qstAmount(),
+            subtotal.add(shippingFee).add(taxResult.total()).setScale(2, RoundingMode.HALF_UP)
         );
+    }
+
+    private static boolean isBlank(String s) {
+        return s == null || s.isBlank();
     }
 
     /** Customer-facing view — carries no store information. */
@@ -347,7 +279,6 @@ public class OrderService {
         return new OrderView(
                 order.getAddressLine1(),
                 order.getAddressLine2(),
-                order.getColonial(),
                 order.getCity(),
                 order.getState(),
                 order.getPostalCode(),
@@ -377,24 +308,15 @@ public class OrderService {
                 order.getStatus(),
                 order.getId(),
                 order.getCountry(),
-                order.getInstallments(),
-                order.isOxxo(),
-                order.isBankTransfer(),
-                order.getDutyAmount(),
-                order.getTaxAmount(),
-                order.getHandlingFee(),
+                order.getGstHstAmount(),
+                order.getQstAmount(),
                 order.getShippingFee(),
-                order.getFacturaUrl(),
-                order.isFacturaRequested(),
-                order.getCfdiUso(),
-                order.getRfc(),
-                order.getRegimenFiscal(),
                 admin ? storeShares(order) : null);
     }
 
     /**
      * Splits an order between the stores whose items it contains, pro rata to each
-     * store's item subtotal. Shipping, handling and duty are pooled as fees. The
+     * store's item subtotal. Shipping is pooled as a fee, GST/HST and QST as tax. The
      * last store takes the rounding remainder so the parts add up to the order's
      * amounts exactly.
      */
@@ -405,8 +327,8 @@ public class OrderService {
             subtotals.merge(oi.getItem().getStore(), line, BigDecimal::add);
         }
         BigDecimal total = subtotals.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
-        BigDecimal fees = nz(order.getShippingFee()).add(nz(order.getHandlingFee())).add(nz(order.getDutyAmount()));
-        BigDecimal tax = nz(order.getTaxAmount());
+        BigDecimal fees = nz(order.getShippingFee());
+        BigDecimal tax = nz(order.getGstHstAmount()).add(nz(order.getQstAmount()));
 
         List<StoreShareView> shares = new ArrayList<>();
         BigDecimal feesLeft = fees;
@@ -473,14 +395,6 @@ public class OrderService {
     }
 
     @Transactional
-    public List<OrderView> getOrdersByCountry(Country country) {
-        return orderRepository.findByCountry(country)
-            .stream()
-            .map(order -> toAdminOrderView(order))
-            .toList();
-    }
-    
-    @Transactional
     public void changeStatus(Long id, Status status) {
         Order order = orderRepository.findById(id).orElseThrow( () ->
                 new AppException(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND")
@@ -530,45 +444,5 @@ public class OrderService {
         order.setTrackingNumber(tracking);
         orderRepository.save(order);
         log.info("set tracking number {} for order {}", order.getTrackingNumber(),order.getId());
-    }
-
-    public void sendFacturaEmail(Long id) {
-        Order order = orderRepository.findById(id).orElseThrow(() ->
-                new AppException(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND"));
-
-        if (order.getFacturaUrl() == null) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "FACTURA_NOT_UPLOADED");
-        }
-
-        Client client = order.getClient();
-        eventPublisher.publishEvent(new FacturaEmailEvent(
-                client.getEmail(),
-                client.getFirstName(),
-                client.getLanguage(),
-                order.getId(),
-                order.getFacturaUrl()
-        ));
-        log.info("dispatched factura email event for order {}", id);
-    }
-
-    @Transactional
-    public OrderView uploadFactura(Long id, MultipartFile file) {
-        Order order = orderRepository.findById(id).orElseThrow(() ->
-                new AppException(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND"));
-
-        if (order.getCountry() != Country.MEXICO) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "FACTURA_MEXICO_ONLY");
-        }
-
-        if (order.getFacturaId() != null) {
-            cloudinaryService.delete(order.getFacturaId(), "raw");
-        }
-
-        CloudinaryResponse uploaded = cloudinaryService.uploadPdf(file);
-        order.setFacturaId(uploaded.imageId());
-        order.setFacturaUrl(uploaded.url());
-        orderRepository.save(order);
-        log.info("uploaded factura for order {}", id);
-        return toAdminOrderView(order);
     }
 }

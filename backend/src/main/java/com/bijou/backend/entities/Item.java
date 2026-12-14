@@ -112,29 +112,13 @@ public class Item {
     @Enumerated(EnumType.STRING)
     @Column(nullable=false)
     private JewelryMaterial material;
-    @Builder.Default
-    @Column(nullable = false)
-    private boolean usmcaQualified = false;
     /** Weight in grams. */
     @Column(nullable = false)
     private float weightGrams;
-    /**
-     * True when the admin types this item's static price with the 16 % IVA already
-     * applied — the figure the client sees billed, rather than the taxable base.
-     * {@link #price} (and each size's price) always stores the net amount either
-     * way; this only records how it was entered, so the admin form can round-trip
-     * the same number and the sizes panel can stay in the same mode.
-     * Ignored for formula-priced items, whose price is computed net by design.
-     */
-    // columnDefinition carries the default so Postgres can backfill existing rows
-    // when ddl-auto adds the column — a bare NOT NULL add fails on a populated table.
-    @Builder.Default
-    @Column(nullable = false, columnDefinition = "boolean not null default false")
-    private boolean priceIncludesTax = false;
     /** Metal-indexed pricing formula; null or NONE = static admin-entered price. */
     @Enumerated(EnumType.STRING)
     private PricingFormula pricingFormula;
-    /** w in the pricing formula: work on the piece, MXN per gram (scales with weight). */
+    /** w in the pricing formula: work on the piece, CAD per gram (scales with weight). */
     private BigDecimal pricingWork;
     /** m in the pricing formula: markup percentage over wholesale cost (e.g. 47 = +47%). */
     private BigDecimal pricingMargin;

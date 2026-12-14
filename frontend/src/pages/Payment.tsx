@@ -29,7 +29,6 @@ function PaymentForm() {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [pendingType, setPendingType] = useState<'oxxo' | 'bank_transfer' | null>(null);
   const [hasWallets, setHasWallets] = useState(false);
 
   async function completePayment() {
@@ -45,15 +44,11 @@ function PaymentForm() {
       setError(result.error.message ?? t('payment.error'));
       setLoading(false);
     } else {
-      const status = result.paymentIntent?.status;
-      const nextActionType = result.paymentIntent?.next_action?.type;
+      // Card only: 3-D Secure is handled inside confirmPayment, so getting here
+      // means the payment succeeded (or, rarely, is still processing on Stripe's
+      // side — the webhook confirms the order either way).
       clear();
-      if (status === 'requires_action' || status === 'processing') {
-        setPendingType(nextActionType === 'oxxo_display_details' ? 'oxxo' : 'bank_transfer');
-        setLoading(false);
-      } else {
-        navigate('/orders', { state: { justPaid: true } });
-      }
+      navigate('/orders', { state: { justPaid: true } });
     }
   }
 
@@ -79,31 +74,13 @@ function PaymentForm() {
       )}
       <PaymentElement />
       {error && <p className="text-red-500 text-sm">{error}</p>}
-      {pendingType ? (
-        <div className="border border-border p-5 space-y-3">
-          <p className="text-sm font-medium">
-            {pendingType === 'oxxo' ? t('payment.oxxo.pending') : t('payment.bankTransfer.pending')}
-          </p>
-          <p className="text-xs text-muted">
-            {pendingType === 'oxxo' ? t('payment.oxxo.instructions') : t('payment.bankTransfer.instructions')}
-          </p>
-          <button
-            type="button"
-            onClick={() => navigate('/orders')}
-            className="text-xs uppercase tracking-widest border border-dark px-5 py-2.5 hover:bg-dark hover:text-white transition-colors cursor-pointer"
-          >
-            {t('payment.bankTransfer.viewOrders')}
-          </button>
-        </div>
-      ) : (
-        <button
-          type="submit"
-          disabled={loading || !stripe}
-          className="w-full bg-dark text-white text-xs uppercase tracking-widest py-4 hover:bg-gold transition-colors disabled:opacity-50 cursor-pointer"
-        >
-          {loading ? t('payment.processing') : t('payment.pay')}
-        </button>
-      )}
+      <button
+        type="submit"
+        disabled={loading || !stripe}
+        className="w-full bg-dark text-white text-xs uppercase tracking-widest py-4 hover:bg-gold transition-colors disabled:opacity-50 cursor-pointer"
+      >
+        {loading ? t('payment.processing') : t('payment.pay')}
+      </button>
     </form>
   );
 }
@@ -113,7 +90,7 @@ export default function Payment() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const { isAuthenticated, isLoading } = useAuth();
-  const state = location.state as { clientSecret?: string; total?: number; installments?: number | null } | null;
+  const state = location.state as { clientSecret?: string; total?: number } | null;
   const [stripePromise, setStripePromise] = useState<Promise<Stripe | null> | null>(null);
 
   useEffect(() => {
@@ -140,16 +117,10 @@ export default function Payment() {
     <div className="max-w-xl mx-auto px-6 py-12">
       <h1 className="font-serif text-4xl font-light mb-2">{t('payment.title')}</h1>
       {state.total != null && (
-        <p className="text-muted text-sm mb-2">
-          {t('payment.orderTotal')}: <span className="text-dark font-medium">${formatMoney(state.total)} MXN</span>
-        </p>
-      )}
-      {state.installments && (
         <p className="text-muted text-sm mb-10">
-          {t('payment.msiPlan', { n: state.installments, monthly: formatMoney(Number(state.total) / state.installments) })}
+          {t('payment.orderTotal')}: <span className="text-dark font-medium">${formatMoney(state.total)} CAD</span>
         </p>
       )}
-      {!state.installments && <div className="mb-10" />}
       {stripePromise ? (
         <Elements
           stripe={stripePromise}

@@ -25,10 +25,13 @@ public class AppSettingsSeeder implements ApplicationRunner {
         appSettingsRepository.save(AppSettings.builder()
             .id(1L)
             .smtpRelayEnabled(true)
-            .msiEnabled(false)
-            .standardShippingFee(new BigDecimal("149"))
-            .extendedShippingFee(new BigDecimal("249"))
-            .freeShippingThreshold(new BigDecimal("2000"))
+            // Placeholder CAD amounts: the client sets the real ones in the admin panel.
+            .standardShippingFee(new BigDecimal("15"))
+            .extendedShippingFee(new BigDecimal("35"))
+            .freeShippingThreshold(new BigDecimal("150"))
+            // Off until the client confirms they are registered (small-supplier rule).
+            .gstHstRegistered(false)
+            .qstRegistered(false)
             .build());
     }
 }

@@ -33,7 +33,7 @@ export default function Shipping() {
         <section>
           <h2 className="font-serif text-xl font-light text-dark mb-3">{p('s3.title')}</h2>
           <div className="space-y-4 mt-3">
-            {(['mx'] as const).map(zone => (
+            {(['ca'] as const).map(zone => (
               <div key={zone}>
                 <h3 className="font-medium text-dark mb-1">{p(`s3.${zone}.title`)}</h3>
                 <ul className="list-disc list-inside space-y-1">

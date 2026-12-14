@@ -3,16 +3,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage, type Language } from '../context/LanguageContext';
-import { getStateOptions, getPostalCodePattern, getPostalCodePlaceholder, getPhonePlaceholder } from '../data/addressOptions';
+import { PROVINCES, provinceName, POSTAL_CODE_PATTERN, POSTAL_CODE_PLACEHOLDER, PHONE_PLACEHOLDER } from '../data/addressOptions';
 
 const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
-  { value: 'en', label: 'English' },
   { value: 'fr', label: 'Français' },
+  { value: 'en', label: 'English' },
   { value: 'es', label: 'Español' },
 ];
 
 export default function Register() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { register } = useAuth();
   const { language, setLanguage } = useLanguage();
   const navigate = useNavigate();
@@ -21,11 +21,9 @@ export default function Register() {
     lastName: '',
     email: '',
     password: '',
-    country: 'MEXICO',
     phoneNumber: '',
     addressLine1: '',
     addressLine2: '',
-    colonial: '',
     city: '',
     state: '',
     postalCode: '',
@@ -51,14 +49,12 @@ export default function Register() {
         lastName: form.lastName,
         email: form.email,
         password: form.password,
-        country: form.country,
         phoneNumber: form.phoneNumber,
         addressLine1: form.addressLine1,
         addressLine2: form.addressLine2 || undefined,
-        colonial: form.colonial || undefined,
         city: form.city,
         state: form.state,
-        postalCode: form.postalCode,
+        postalCode: form.postalCode.trim().toUpperCase(),
         language: form.language.toUpperCase(),
       });
       if (form.language !== language) setLanguage(form.language as Language);
@@ -77,9 +73,8 @@ export default function Register() {
 
   const inputClass = 'w-full border border-border bg-cream px-4 py-3 text-sm outline-none focus:border-dark transition-colors';
   const labelClass = 'block text-xs uppercase tracking-widest mb-2';
-  // Mexico-only launch — country is fixed, so the address form is always Mexican.
-  const stateOptions = getStateOptions('MEXICO');
-  const stateLabel = t('auth.state');
+  // Canada only — the address form is always Canadian.
+  const stateLabel = t('auth.province');
 
   // Inline markers so it's obvious at a glance which fields must be filled in.
   const Req = () => <span className="text-red-500 ml-0.5" aria-hidden="true">*</span>;
@@ -144,7 +139,7 @@ export default function Register() {
               type="tel"
               value={form.phoneNumber}
               onChange={handleChange}
-              placeholder={getPhonePlaceholder('MEXICO')}
+              placeholder={PHONE_PLACEHOLDER}
               className={inputClass}
             />
           </div>
@@ -161,13 +156,7 @@ export default function Register() {
             <input name="addressLine2" value={form.addressLine2} onChange={handleChange} className={inputClass} />
           </div>
 
-          {/* Colonia */}
-          <div>
-            <label className={labelClass}>{t('auth.colonial')}<Opt /></label>
-            <input name="colonial" value={form.colonial} onChange={handleChange} className={inputClass} />
-          </div>
-
-          {/* City + State */}
+          {/* City + Province */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={labelClass}>{t('auth.city')}<Opt /></label>
@@ -177,7 +166,7 @@ export default function Register() {
               <label className={labelClass}>{stateLabel}<Opt /></label>
               <select name="state" value={form.state} onChange={handleChange} className={`${inputClass} appearance-none cursor-pointer`}>
                 <option value="">— {stateLabel} —</option>
-                {stateOptions.map(s => <option key={s} value={s}>{s}</option>)}
+                {PROVINCES.map(p => <option key={p.code} value={p.code}>{provinceName(p.code, i18n.language)}</option>)}
               </select>
             </div>
           </div>
@@ -189,8 +178,8 @@ export default function Register() {
               name="postalCode"
               value={form.postalCode}
               onChange={handleChange}
-              pattern={getPostalCodePattern('MEXICO')}
-              placeholder={getPostalCodePlaceholder('MEXICO')}
+              pattern={POSTAL_CODE_PATTERN}
+              placeholder={POSTAL_CODE_PLACEHOLDER}
               className={inputClass}
             />
           </div>

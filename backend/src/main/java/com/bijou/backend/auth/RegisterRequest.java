@@ -12,15 +12,14 @@ public record RegisterRequest(
     String firstName,
     @NotBlank
     String lastName,
-    // Address + phone are optional at sign-up (Mexico-only launch). They are
-    // collected at checkout instead, where they become required if still missing.
+    // Address + phone are optional at sign-up. They are collected at checkout
+    // instead, where they become required if still missing. Canada only, so there
+    // is no country field; state is the province code.
     String addressLine1,
     String addressLine2,
-    String colonial,
     String city,
     String state,
     String postalCode,
-    String country,
     String phoneNumber,
     @NotBlank
     String language

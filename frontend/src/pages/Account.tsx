@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage, type Language } from '../context/LanguageContext';
 import { api } from '../api/client';
-import { getStateOptions, getPostalCodePattern, getPostalCodePlaceholder, getPhonePlaceholder } from '../data/addressOptions';
+import { PROVINCES, provinceName, POSTAL_CODE_PATTERN, POSTAL_CODE_PLACEHOLDER, PHONE_PLACEHOLDER } from '../data/addressOptions';
 
 const ADMIN_URL = import.meta.env.VITE_ADMIN_PAGE ?? '';
 
 const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
-  { value: 'en', label: 'English' },
   { value: 'fr', label: 'Français' },
+  { value: 'en', label: 'English' },
   { value: 'es', label: 'Español' },
 ];
 
@@ -20,7 +20,6 @@ interface Profile {
   email: string;
   addressLine1: string;
   addressLine2: string | null;
-  colonial: string | null;
   city: string;
   state: string;
   postalCode: string;
@@ -49,7 +48,7 @@ function StatusMsg({ msg }: { msg: { type: 'success' | 'error'; text: string } |
 }
 
 export default function Account() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isAdmin, logout } = useAuth();
   const { setLanguage } = useLanguage();
   const navigate = useNavigate();
@@ -64,8 +63,8 @@ export default function Account() {
   const [emailLoading, setEmailLoading] = useState(false);
 
   const [addressForm, setAddressForm] = useState({
-    addressLine1: '', addressLine2: '', colonial: '',
-    city: '', state: '', postalCode: '', country: 'MEXICO', phoneNumber: '',
+    addressLine1: '', addressLine2: '',
+    city: '', state: '', postalCode: '', phoneNumber: '',
   });
   const [addressMsg, setAddressMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [addressLoading, setAddressLoading] = useState(false);
@@ -80,11 +79,9 @@ export default function Account() {
       setAddressForm({
         addressLine1: p.addressLine1,
         addressLine2: p.addressLine2 ?? '',
-        colonial: p.colonial ?? '',
         city: p.city,
         state: p.state,
         postalCode: p.postalCode,
-        country: p.country,
         phoneNumber: p.phoneNumber,
       });
       setLang(p.language.toLowerCase() as Language);
@@ -136,11 +133,9 @@ export default function Account() {
         ...p,
         addressLine1: addressForm.addressLine1,
         addressLine2: addressForm.addressLine2 || null,
-        colonial: addressForm.colonial || null,
         city: addressForm.city,
         state: addressForm.state,
-        postalCode: addressForm.postalCode,
-        country: addressForm.country,
+        postalCode: addressForm.postalCode.trim().toUpperCase(),
         phoneNumber: addressForm.phoneNumber,
       } : p);
     } catch {
@@ -185,22 +180,9 @@ export default function Account() {
       <div className="space-y-6">
         <Section title={t('account.address.title')}>
           {(() => {
-            const stateOptions = getStateOptions(addressForm.country);
-            const stateLabel = addressForm.country === 'CANADA' ? t('auth.province') : t('auth.state');
+            const stateLabel = t('auth.province');
             return (
               <form onSubmit={handleAddress} autoComplete="off" className="space-y-4">
-                {/* Country */}
-                <div>
-                  <label className="block text-xs uppercase tracking-widest mb-2">{t('checkout.country')}</label>
-                  <select
-                    value={addressForm.country}
-                    onChange={e => setAddressForm(f => ({ ...f, country: e.target.value, state: '' }))}
-                    className={`${inputClass} appearance-none cursor-pointer`}
-                  >
-                    {/* Mexico-only launch — re-add Canada / United States when cross-border returns */}
-                    <option value="MEXICO">Mexico</option>
-                  </select>
-                </div>
                 {/* Phone */}
                 <div>
                   <label className="block text-xs uppercase tracking-widest mb-2">{t('auth.phoneNumber')}</label>
@@ -209,7 +191,7 @@ export default function Account() {
                     value={addressForm.phoneNumber}
                     onChange={e => setAddressForm(f => ({ ...f, phoneNumber: e.target.value }))}
                     required
-                    placeholder={getPhonePlaceholder(addressForm.country)}
+                    placeholder={PHONE_PLACEHOLDER}
                     className={inputClass}
                   />
                 </div>
@@ -232,18 +214,6 @@ export default function Account() {
                     className={inputClass}
                   />
                 </div>
-                {/* Colonia — Mexico only */}
-                {addressForm.country === 'MEXICO' && (
-                  <div>
-                    <label className="block text-xs uppercase tracking-widest mb-2">{t('auth.colonial')}</label>
-                    <input
-                      value={addressForm.colonial}
-                      onChange={e => setAddressForm(f => ({ ...f, colonial: e.target.value }))}
-                      required
-                      className={inputClass}
-                    />
-                  </div>
-                )}
                 {/* City + State/Province */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -264,7 +234,7 @@ export default function Account() {
                       className={`${inputClass} appearance-none cursor-pointer`}
                     >
                       <option value="" disabled>— {stateLabel} —</option>
-                      {stateOptions.map(s => <option key={s} value={s}>{s}</option>)}
+                      {PROVINCES.map(p => <option key={p.code} value={p.code}>{provinceName(p.code, i18n.language)}</option>)}
                     </select>
                   </div>
                 </div>
@@ -275,8 +245,8 @@ export default function Account() {
                     value={addressForm.postalCode}
                     onChange={e => setAddressForm(f => ({ ...f, postalCode: e.target.value }))}
                     required
-                    pattern={getPostalCodePattern(addressForm.country)}
-                    placeholder={getPostalCodePlaceholder(addressForm.country)}
+                    pattern={POSTAL_CODE_PATTERN}
+                    placeholder={POSTAL_CODE_PLACEHOLDER}
                     className={inputClass}
                   />
                 </div>

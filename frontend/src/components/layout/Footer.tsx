@@ -22,9 +22,9 @@ export default function Footer() {
           </ul>
         </div>
         <div className="col-span-2">
-          <p className="font-serif text-3xl tracking-[0.22em] mb-4">BIJOU MONDE</p>
+          <p className="font-serif text-3xl tracking-[0.22em] mb-4">VESA BIJOUX</p>
           <p className="text-muted text-sm mb-4">
-            © {new Date().getFullYear()} Bijou Monde. {t('footer.rights')}
+            © {new Date().getFullYear()} Vesa Bijoux. {t('footer.rights')}
           </p>
           <div className="flex gap-5">
             <Link to="/privacy" className="text-muted hover:text-white text-sm transition-colors">{t('footer.legal.privacy')}</Link>

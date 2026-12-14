@@ -70,21 +70,16 @@ public class AuthService {
         }
         // Address + phone are optional at sign-up and collected at checkout instead.
         // The columns are NOT NULL, so store empty strings for anything not provided.
-        Country country = (req.country() == null || req.country().isBlank())
-            ? Country.MEXICO
-            : Country.valueOf(req.country());
-
         Language lang = Language.valueOf(req.language());
 
         String encoded = passwordEncoder.encode(pswd);
         Client client = Client.builder()
             .addressLine1(nvl(req.addressLine1()))
             .addressLine2(req.addressLine2())
-            .colonial(req.colonial())
             .city(nvl(req.city()))
             .state(nvl(req.state()))
             .postalCode(nvl(req.postalCode()))
-            .country(country)
+            .country(Country.CANADA)
             .phoneNumber(nvl(req.phoneNumber()))
             .firstName(req.firstName())
             .email(email)

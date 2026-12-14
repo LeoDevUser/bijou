@@ -89,49 +89,16 @@
     "address": "Adresse de Livraison",
     "useSavedAddress": "Utiliser l'adresse enregistrée",
     "enterNewAddress": "Saisir une autre adresse",
-    "country": "Pays",
     "currency": "Devise",
     "placeOrder": "Confirmer la Commande",
     "processing": "Traitement en cours...",
     "orderSummary": "Résumé de la Commande",
     "error": "Une erreur est survenue. Veuillez réessayer.",
-    "currencyNotice": "Les prix en USD et CAD sont des estimations. Toutes les transactions sont traitées en MXN au taux de change appliqué par Stripe au moment du paiement. Votre banque peut facturer des frais de transaction supplémentaires.",
-    "duty": "Droits de douane",
-    "tax": "Taxe",
-    "handling": "Frais de traitement international",
-    "taxedSubtotal": "Sous-total (taxes incluses)",
-    "tooltip": {
-      "dutyUs": "Droits de douane américains : taux selon le matériau + surtaxe de 15% (Section 122) sur les articles non-ACEUM. Un tampon de 3% est appliqué pour couvrir les fluctuations de taux de change.",
-      "dutyCa": "Droits de douane NPF de 8,5% sur les articles non-ACEUM. Un tampon de 3% est appliqué pour couvrir les fluctuations de taux de change.",
-      "taxMx": "La TVA de 16% s'applique aux bijoux en argent et en acier. Les bijoux en or ne sont exonérés que si vous demandez une facture (CFDI) ; sans facture, ils sont taxés à 16% comme toute autre pièce.",
-      "taxCa": "TPS/TVH de 13% appliquée sur la valeur de votre commande incluant les droits de douane.",
-      "handling": "Ces frais couvrent le prépaiement garanti de tous les droits et taxes frontaliers. En payant maintenant, votre colis passera la douane automatiquement, sans frais supplémentaires ni retards à la livraison."
-    },
-    "msi": {
-      "title": "Paiement en plusieurs fois",
-      "planCol": "Plan",
-      "cashCol": "Paiement comptant",
-      "totalRow": "Total",
-      "monthlyRow": "Par mois",
-      "feeRow": "Frais",
-      "contado": "Comptant",
-      "months": "{{n}} mois",
-      "summary": "Total : ${{total}} MXN · {{n}} paiements de ${{monthly}} MXN",
-      "badge": "{{n}} mois sans intérêts"
-    },
+    "currencyNotice": "Les prix en USD et en MXN sont des estimations. Toutes les transactions sont traitées en dollars canadiens (CAD); votre banque peut convertir le montant à son propre taux de change.",
     "shippingFee": "Livraison",
     "freeShipping": "Offerte",
-    "factura": {
-      "request": "Demander une facture (CFDI)",
-      "notice": "Votre RFC et votre régime fiscal seront enregistrés pour vos prochaines commandes. La facture vous sera envoyée par courriel une fois votre commande confirmée.",
-      "rfc": "RFC",
-      "regimen": "Régime fiscal",
-      "uso": "Usage du CFDI",
-      "goldPrompt": "Cette commande contient des bijoux en or. L'or n'est exonéré de TVA qu'avec une facture : cochez la case ci-dessus et les {{amount}} de TVA sur ces pièces sont retirés de votre total.",
-      "goldWaived": "Les bijoux en or sont exonérés de TVA avec une facture : {{amount}} ont été retirés de cette commande."
-    },
-    "goldExemptNote": "Hors {{amount}} de TVA sur les bijoux en or, exonérés car vous avez demandé une facture.",
-    "goldTaxedNote": "Comprend {{amount}} de TVA sur les bijoux en or. Demandez une facture ci-dessus pour en être exonéré."
+    "canadaOnly": "Nous livrons au Canada seulement.",
+    "taxesOnceProvince": "Les taxes de vente sont calculées une fois votre province sélectionnée."
   },
   "payment": {
     "title": "Paiement",
@@ -139,23 +106,13 @@
     "pay": "Payer Maintenant",
     "processing": "Traitement en cours...",
     "error": "Le paiement a échoué. Veuillez réessayer.",
-    "msiPlan": "Plan : {{n}} mois · ${{monthly}} MXN/mois",
-    "oxxo": {
-      "pending": "Bon OXXO prêt.",
-      "instructions": "Utilisez le bon affiché ci-dessus pour payer dans n'importe quel magasin OXXO. Votre commande sera confirmée à réception du paiement."
-    },
-    "bankTransfer": {
-      "pending": "Instructions de virement prêtes.",
-      "instructions": "Utilisez les coordonnées bancaires affichées ci-dessus pour effectuer votre virement. Votre commande sera confirmée à réception des fonds (généralement 1–3 jours ouvrables).",
-      "viewOrders": "Voir mes commandes"
-    },
     "or": "ou"
   },
   "auth": {
     "login": "Se Connecter",
     "loginSubtitle": "Bienvenue",
     "register": "Créer un Compte",
-    "registerSubtitle": "Rejoindre Bijou Monde",
+    "registerSubtitle": "Rejoindre Vesa Bijoux",
     "email": "Adresse e-mail",
     "password": "Mot de passe",
     "firstName": "Prénom",
@@ -163,8 +120,6 @@
     "address": "Addresse",
     "addressLine1": "Rue et Numéro",
     "addressLine2": "Apt, Suite, Unité",
-    "colonial": "Quartier / Colonia",
-    "state": "État",
     "province": "Province",
     "phoneNumber": "Numéro de Téléphone",
     "city": "Ville",
@@ -194,10 +149,6 @@
     "tracking": "Suivi",
     "pay": "Payer Maintenant",
     "cancel": "Annuler la Commande",
-    "oxxo": {
-      "label": "Payer à OXXO",
-      "instructions": "Rendez-vous dans n'importe quel magasin OXXO et payez avec le bon envoyé à votre adresse e-mail."
-    },
     "status": {
       "AWAITING_PAYMENT": "En attente de paiement",
       "PROCESSING": "En cours de traitement",
@@ -213,7 +164,7 @@
   },
   "admin": {
     "title": "Admin",
-    "subtitle": "Console de gestion Bijou Monde",
+    "subtitle": "Console de gestion Vesa Bijoux",
     "tabs": {
       "orders": "Commandes",
       "products": "Produits",
@@ -231,31 +182,18 @@
     },
     "orders": {
       "allStatuses": "Tous les Statuts",
-      "allCountries": "Tous les Pays",
       "empty": "Aucune commande trouvée.",
       "changeStatus": "Changer le Statut",
       "setTracking": "Numéro de Suivi",
       "trackingPlaceholder": "Entrer le numéro de suivi",
       "save": "Enregistrer",
-      "factura": "Facture",
-      "viewFactura": "Voir le PDF",
-      "uploadFactura": "Téléverser la Facture",
-      "replaceFactura": "Remplacer la Facture",
-      "sendFactura": "Envoyer au Client",
-      "facturaSent": "Envoyé !",
-      "facturaRequested": "Facture demandée",
-      "rfc": "RFC",
-      "regimen": "Régime",
-      "uso": "Usage du CFDI"
+      "allProvinces": "Toutes les provinces"
     },
     "detail": {
       "address": "Adresse",
-      "colonial": "Quartier / Colonia",
       "city": "Ville",
-      "state": "État / Province",
       "postalCode": "Code Postal",
       "phone": "Téléphone",
-      "country": "Pays",
       "tracking": "Suivi",
       "items": "Articles",
       "itemLine": "Article #{{id}} × {{qty}}",
@@ -306,7 +244,6 @@
       "newHeading": "Nouvelle variante",
       "originalHeading": "Original — ce produit",
       "firstHint": "Ajouter une variante transforme aussi les valeurs actuelles du produit en une variante. Nommez-la, puis ajoutez la nouvelle.",
-      "withTaxSuffix": "(TVA incl.)",
       "media": "Images de la variante",
       "mediaHint": "Facultatif. Sans image, cette variante affiche celles du produit.",
       "mediaInherited": "Aucune image propre — affichage de celles du produit :",
@@ -330,7 +267,7 @@
       "stripeFee": "Stripe ~${{amount}}",
       "taxes": "Taxes & frais ${{amount}}",
       "stripeNet": "Net ~${{amount}}",
-      "stripeNote": "* Frais Stripe estimés à 3,6 % + $3,00 MXN/transaction.",
+      "stripeNote": "* Frais Stripe estimés à 2,9 % + 0,30 $ CAD/transaction (cartes canadiennes).",
       "materialTitle": "Ventes par Métal",
       "materialNote": "Historique, sur les commandes payées. Or réparti par carat ; les grammes sont le poids total vendu.",
       "metalGold10k": "Or 10k",
@@ -360,7 +297,6 @@
       "materialSteel": "Acier (HTS 7117.19)",
       "materialOther": "Autre (HTS 7119.00)",
       "weight": "Poids",
-      "usmcaQualified": "Qualifié USMCA (0% droits)",
       "image": "Image",
       "media": "Médias",
       "addMedia": "Télécharger",
@@ -376,14 +312,9 @@
       "dynamicMargin": "Marge (m, % de majoration)",
       "dynamicPricePreview": "Prix calculé du jour",
       "dynamicPriceUnavailable": "Source du cours du métal indisponible — le prix fixe sera utilisé en attendant.",
-      "dynamicWork": "Travail (w, MXN/g)",
+      "dynamicWork": "Main-d'œuvre (w, CAD/g)",
       "dynamicWholesalePreview": "Prix de gros (avant majoration)",
-      "priceWithTax": "Prix (TVA incluse)",
-      "priceIncludesTax": "Prix saisi avec TVA de 16%",
-      "priceTaxHint": "Saisissez le prix payé par le client, TVA incluse ; la base imposable est enregistrée.",
-      "priceNet": "Base imposable",
-      "priceIva": "TVA",
-      "priceGoldNote": "Or : un client qui demande une facture paie la base de {{net}} $ — la TVA n'est facturée que sans facture."
+      "priceBeforeTax": "Prix en CAD, avant taxes. Les taxes de vente sont ajoutées au paiement selon la province du client."
     },
     "users": {
       "sortByMoney": "Par Montant Dépensé",
@@ -563,8 +494,6 @@
       "title": "Email / Relais SMTP",
       "relayActive": "Relais actif",
       "relayDisabled": "Relais désactivé",
-      "msiActive": "Paiements MSI activés",
-      "msiDisabled": "Paiements MSI désactivés",
       "disable": "Désactiver",
       "enable": "Activer",
       "reasons": {
@@ -575,9 +504,9 @@
       "quotaRemaining": "{{count}} restants",
       "quotaError": "Impossible de récupérer le quota Brevo",
       "quotaLoading": "Chargement du quota...",
-      "shippingTitle": "Frais de livraison (MXN)",
-      "shippingStandard": "Zone standard",
-      "shippingExtended": "Zone étendue",
+      "shippingTitle": "Frais de livraison (CAD)",
+      "shippingStandard": "Provinces",
+      "shippingExtended": "Territoires",
       "shippingThreshold": "Offerte dès",
       "shippingSave": "Enregistrer",
       "shippingSaved": "Enregistré",
@@ -587,7 +516,13 @@
       "stripeSwitchTest": "Revenir au test",
       "stripeTestHint": "Mode test — aucun argent réel. Cartes de test Stripe.",
       "stripeLiveWarning": "Le mode réel est actif. De vraies cartes sont débitées.",
-      "stripeLiveNotConfigured": "Mode réel indisponible : aucune clé Stripe réelle configurée sur le serveur."
+      "stripeLiveNotConfigured": "Mode réel indisponible : aucune clé Stripe réelle configurée sur le serveur.",
+      "taxTitle": "Inscription aux taxes de vente",
+      "gstHstOn": "Inscrit à la TPS/TVH — perçue au paiement",
+      "gstHstOff": "Non inscrit à la TPS/TVH — non perçue",
+      "qstOn": "Inscrit à la TVQ — perçue sur les commandes livrées au Québec",
+      "qstOff": "Non inscrit à la TVQ — non perçue",
+      "taxHint": "Activez-les seulement une fois l'entreprise inscrite. Un petit fournisseur (moins de 30 000 $ de ventes sur quatre trimestres consécutifs) n'est pas tenu de s'inscrire et ne doit pas percevoir ces taxes."
     },
     "stock": {
       "current": "Stock actuel",
@@ -670,43 +605,43 @@
     "title": "Foire Aux Questions",
     "q1": {
       "q": "Les matériaux sont-ils authentiques ?",
-      "a": "Absolument. Chez Bijou Monde, nous travaillons avec de véritables matériaux : argent Ley .925, or 10K et 14K avec poinçon de pureté, et acier inoxydable chirurgical 316L, résistant et hypoallergénique.\n\nChaque pièce est sélectionnée pour vous offrir qualité, durabilité et sécurité dans ce que vous portez."
+      "a": "Absolument. Chez Vesa Bijoux, nous travaillons avec de véritables matériaux : argent Ley .925, or 10K et 14K avec poinçon de pureté, et acier inoxydable chirurgical 316L, résistant et hypoallergénique.\n\nChaque pièce est sélectionnée pour vous offrir qualité, durabilité et sécurité dans ce que vous portez."
     },
     "q2": {
-      "q": "Livrez-vous dans tout le Mexique ?",
-      "a": "Oui, nous livrons dans toute la République mexicaine avec des transporteurs assurés et un suivi en temps réel. Le délai de livraison estimé est de 2 à 5 jours ouvrables après le traitement de la commande. Nous ne proposons pas de livraison internationale pour le moment."
+      "q": "Livrez-vous partout au Canada?",
+      "a": "Oui, nous livrons dans toutes les provinces et tous les territoires avec des transporteurs offrant le suivi. La livraison prend généralement de 2 à 7 jours ouvrables une fois votre commande traitée (plus longtemps dans les territoires). Nous ne livrons pas à l'extérieur du Canada pour le moment."
     },
     "q3": {
       "q": "Comment connaître ma taille de bague ?",
       "chartLink": "Voir le Guide des Tailles",
-      "a": "Chez Bijou Monde, nous souhaitons que votre pièce s'adapte parfaitement dès le premier instant. Pour trouver votre taille idéale, nous vous recommandons de consulter notre Guide des Tailles, où vous pouvez utiliser deux méthodes simples et précises :\n\n• Méthode du diamètre : Utilisez une bague qui vous va bien et mesurez son diamètre intérieur avec une règle millimétrique.\n• Consultez le tableau : Comparez la mesure obtenue en millimètres avec notre tableau d'équivalences pour identifier votre taille.\n\nConseil : Si vous êtes entre deux tailles, nous vous recommandons de choisir la plus grande pour plus de confort, notamment pour les designs plus épais."
+      "a": "Chez Vesa Bijoux, nous souhaitons que votre pièce s'adapte parfaitement dès le premier instant. Pour trouver votre taille idéale, nous vous recommandons de consulter notre Guide des Tailles, où vous pouvez utiliser deux méthodes simples et précises :\n\n• Méthode du diamètre : Utilisez une bague qui vous va bien et mesurez son diamètre intérieur avec une règle millimétrique.\n• Consultez le tableau : Comparez la mesure obtenue en millimètres avec notre tableau d'équivalences pour identifier votre taille.\n\nConseil : Si vous êtes entre deux tailles, nous vous recommandons de choisir la plus grande pour plus de confort, notamment pour les designs plus épais."
     },
     "q4": {
       "q": "Les prix incluent-ils les taxes ?",
-      "a": "La TVA applicable (IVA, 16%) est calculée et détaillée au moment du paiement, avant confirmation. Les bijoux en or sont exonérés de TVA uniquement si vous demandez une facture (CFDI) lors du paiement ; sans facture, ils sont taxés au taux standard de 16%. Les envois étant nationaux, il n'y a ni frais de douane ni droits d'importation."
+      "a": "Les prix sont affichés avant taxes. Les taxes de vente applicables (TPS/TVH, et TVQ pour les commandes livrées au Québec) sont calculées selon votre province et détaillées au paiement avant que vous confirmiez votre achat. Toutes les commandes sont expédiées au Canada : aucuns frais de douane ni droits d'importation."
     },
     "q5": {
       "q": "Quels modes de paiement acceptez-vous ?",
-      "a": "Nous acceptons plusieurs modes de paiement sécurisés, tous traités via Stripe avec protection des acheteurs et chiffrement des données de niveau bancaire :\n• Cartes de crédit et de débit (Visa, Mastercard et autres grandes cartes)\n• Portefeuilles numériques (Apple Pay et Google Pay)\n• Virement bancaire (SPEI)\n• Espèces dans n'importe quel magasin OXXO (pour les commandes de moins de 10 000 MXN)"
+      "a": "Nous acceptons des modes de paiement sécurisés, tous traités par Stripe avec protection de l'acheteur et chiffrement de niveau bancaire :\n• Cartes de crédit et de débit (Visa, Mastercard, American Express et autres grandes cartes)\n• Portefeuilles numériques (Apple Pay et Google Pay)"
     },
     "q7": {
       "q": "Comment entretenir mes bijoux ?",
       "careLink": "Voir le Guide d'Entretien",
-      "a": "Prendre soin de vos pièces Bijou Monde est plus simple qu'il n'y paraît.\n\nPour préserver leur éclat et leur apparence plus longtemps, nous recommandons :\n• Les nettoyer occasionnellement avec un chiffon doux\n• Éviter le contact avec les parfums, crèmes et produits chimiques\n• Les retirer avant de vous baigner, nager ou faire du sport\n• Les ranger dans un endroit sec et séparément pour éviter les rayures\n\nAvec ces soins de base, vos bijoux resteront en excellent état et prêts à vous accompagner chaque jour."
+      "a": "Prendre soin de vos pièces Vesa Bijoux est plus simple qu'il n'y paraît.\n\nPour préserver leur éclat et leur apparence plus longtemps, nous recommandons :\n• Les nettoyer occasionnellement avec un chiffon doux\n• Éviter le contact avec les parfums, crèmes et produits chimiques\n• Les retirer avant de vous baigner, nager ou faire du sport\n• Les ranger dans un endroit sec et séparément pour éviter les rayures\n\nAvec ces soins de base, vos bijoux resteront en excellent état et prêts à vous accompagner chaque jour."
     },
     "q6": {
       "q": "Les bijoux se ternissent-ils ou perdent-ils leur éclat ?",
-      "a": "Comme tout bijou, nos pièces peuvent présenter de légères modifications avec le temps et l'usage. Des matériaux comme l'argent peuvent s'assombrir, et l'éclat de l'or ou de l'acier peut légèrement s'atténuer selon le port quotidien.\n\nLa bonne nouvelle, c'est que cela peut facilement être prévenu et entretenu.\n\nPour conserver vos pièces en parfait état, nous recommandons :\n• Éviter le contact avec les parfums, crèmes et produits chimiques tels que le chlore\n• Les retirer avant de vous baigner ou de faire du sport\n• Les ranger dans un endroit sec, séparément des autres bijoux\n• Les nettoyer occasionnellement avec un chiffon doux\n\nAvec ces soins simples, vos bijoux Bijou Monde peuvent conserver leur éclat et leur élégance bien plus longtemps.\n\nCar il ne s'agit pas seulement de posséder un bijou… mais de le garder impeccable à chaque instant où vous choisissez de le porter."
+      "a": "Comme tout bijou, nos pièces peuvent présenter de légères modifications avec le temps et l'usage. Des matériaux comme l'argent peuvent s'assombrir, et l'éclat de l'or ou de l'acier peut légèrement s'atténuer selon le port quotidien.\n\nLa bonne nouvelle, c'est que cela peut facilement être prévenu et entretenu.\n\nPour conserver vos pièces en parfait état, nous recommandons :\n• Éviter le contact avec les parfums, crèmes et produits chimiques tels que le chlore\n• Les retirer avant de vous baigner ou de faire du sport\n• Les ranger dans un endroit sec, séparément des autres bijoux\n• Les nettoyer occasionnellement avec un chiffon doux\n\nAvec ces soins simples, vos bijoux Vesa Bijoux peuvent conserver leur éclat et leur élégance bien plus longtemps.\n\nCar il ne s'agit pas seulement de posséder un bijou… mais de le garder impeccable à chaque instant où vous choisissez de le porter."
     }
   },
   "shipping": {
     "title": "Politique d'Expédition",
     "s1": {
       "title": "Couverture des Expéditions",
-      "intro": "Chez Bijou Monde, nous livrons dans toute la République mexicaine, avec une couverture :",
-      "i1": "Zone standard : Mexico et la majeure partie du pays",
-      "i2": "Zone étendue : les péninsules et le sud-est (Baja California, Baja California Sur, Sonora, Chihuahua, Chiapas, Guerrero, Oaxaca, Quintana Roo et Yucatán)",
-      "note": "Nous travaillons avec des transporteurs reconnus tels que DHL, FedEx et Estafeta, garantissant sécurité, suivi et fiabilité pour chaque envoi."
+      "intro": "Chez Vesa Bijoux, nous livrons partout au Canada :",
+      "i1": "Provinces : tarif de livraison standard",
+      "i2": "Territoires (Yukon, Territoires du Nord-Ouest et Nunavut) : tarif de livraison étendu",
+      "note": "Nous travaillons avec des transporteurs de confiance pour assurer la sécurité, le suivi et la fiabilité de chaque envoi."
     },
     "s2": {
       "title": "Délais de Traitement",
@@ -716,19 +651,19 @@
     },
     "s3": {
       "title": "Délais de Livraison",
-      "mx": {
-        "title": "Mexique",
-        "i1": "Express : 1 à 2 jours ouvrables",
-        "i2": "Standard : 2 à 5 jours ouvrables"
-      },
-      "note": "Les délais peuvent être prolongés dans les zones étendues ou en période de forte demande."
+      "note": "La livraison peut prendre plus de temps dans les régions éloignées ou en période de forte demande.",
+      "ca": {
+        "title": "Canada",
+        "i1": "Provinces : 2 à 7 jours ouvrables",
+        "i2": "Territoires : 5 à 12 jours ouvrables"
+      }
     },
     "s4": {
       "title": "Frais d'Expédition",
-      "body": "Les frais de livraison sont calculés automatiquement lors du paiement selon l'État de destination :",
-      "i1": "Zone standard : {{standard}} $ MXN",
-      "i2": "Zone étendue : {{extended}} $ MXN",
-      "i3": "Livraison offerte pour les commandes de plus de {{threshold}} $ MXN",
+      "body": "Les frais de livraison sont calculés automatiquement au paiement selon la province ou le territoire de destination :",
+      "i1": "Provinces : {{standard}} $ CAD",
+      "i2": "Territoires : {{extended}} $ CAD",
+      "i3": "Livraison gratuite pour les commandes de plus de {{threshold}} $ CAD",
       "i4": "Emballage sécurisé et numéro de suivi inclus",
       "note": "Le montant exact est toujours affiché lors du paiement avant la confirmation de votre commande."
     },
@@ -738,7 +673,7 @@
     },
     "s7": {
       "title": "Sécurité des Envois",
-      "intro": "Chez Bijou Monde, nous prenons soin de chaque détail :",
+      "intro": "Chez Vesa Bijoux, nous prenons soin de chaque détail :",
       "i1": "Emballage sécurisé et discret",
       "i2": "Protection contre les dommages",
       "i3": "Vérification avant l'expédition"
@@ -749,12 +684,12 @@
     },
     "s9": {
       "title": "Perte ou Dommage du Colis",
-      "body": "En cas d'incident, un processus d'investigation sera lancé avec le transporteur. Le délai de résolution dépendra du prestataire logistique. Bijou Monde apportera son soutien tout au long du processus."
+      "body": "En cas d'incident, un processus d'investigation sera lancé avec le transporteur. Le délai de résolution dépendra du prestataire logistique. Vesa Bijoux apportera son soutien tout au long du processus."
     },
     "s10": {
       "title": "Considérations Importantes",
       "i1": "Les délais sont des estimations, non des garanties",
-      "i2": "Des facteurs externes (météo, douanes, logistique) peuvent affecter les livraisons",
+      "i2": "Des facteurs externes (météo, retards du transporteur, logistique) peuvent affecter les livraisons",
       "i3": "Durant les périodes de forte demande, les délais peuvent augmenter"
     }
   },
@@ -763,7 +698,7 @@
     "updated": "Dernière mise à jour : avril 2026",
     "s1": {
       "title": "Identité du Responsable",
-      "body": "Bijou Monde est responsable du traitement des données personnelles collectées via son site web, ses réseaux sociaux et ses canaux de contact."
+      "body": "Vesa Bijoux est responsable du traitement des données personnelles collectées via son site web, ses réseaux sociaux et ses canaux de contact."
     },
     "s2": {
       "title": "Données Personnelles Collectées",
@@ -783,15 +718,15 @@
     },
     "s6": {
       "title": "Protection des Données",
-      "body": "Bijou Monde met en œuvre des mesures de sécurité administratives, techniques et physiques pour protéger les données personnelles contre les dommages, pertes, altérations ou accès non autorisés."
+      "body": "Vesa Bijoux met en œuvre des mesures de sécurité administratives, techniques et physiques pour protéger les données personnelles contre les dommages, pertes, altérations ou accès non autorisés."
     },
     "s7": {
-      "title": "Droits ARCO",
-      "body": "L'utilisateur a le droit d'Accéder, de Rectifier, d'Annuler ou de s'Opposer à l'utilisation de ses données personnelles. Pour exercer ces droits, l'utilisateur doit soumettre une demande via les canaux de contact officiels."
+      "title": "Vos droits",
+      "body": "Vous pouvez demander l'accès à vos renseignements personnels ou leur rectification, en demander la suppression ou retirer votre consentement en tout temps en écrivant à contact@vesabijoux.ca."
     },
     "s8": {
       "title": "Modifications de l'Avis",
-      "body": "Bijou Monde se réserve le droit de modifier le présent avis à tout moment. Les mises à jour seront publiées sur le site web."
+      "body": "Vesa Bijoux se réserve le droit de modifier le présent avis à tout moment. Les mises à jour seront publiées sur le site web."
     },
     "s9": {
       "title": "Consentement",
@@ -803,11 +738,11 @@
     "updated": "Dernière mise à jour : avril 2026",
     "s1": {
       "title": "Informations Générales",
-      "body": "Le présent document établit les conditions générales d'utilisation du site web de Bijou Monde, ainsi que d'achat des produits proposés. En accédant, naviguant ou effectuant un achat, l'utilisateur accepte expressément les présentes conditions."
+      "body": "Le présent document établit les conditions générales d'utilisation du site web de Vesa Bijoux, ainsi que d'achat des produits proposés. En accédant, naviguant ou effectuant un achat, l'utilisateur accepte expressément les présentes conditions."
     },
     "s2": {
       "title": "Identité de la Marque",
-      "intro": "Bijou Monde est une marque dédiée à la commercialisation de bijoux en :",
+      "intro": "Vesa Bijoux est une marque dédiée à la commercialisation de bijoux en :",
       "i1": "Or 10K et 14K (italien et national)",
       "i2": "Argent sterling 925",
       "i3": "Acier inoxydable chirurgical 316"
@@ -821,7 +756,7 @@
     },
     "s4": {
       "title": "Produits et Tarification",
-      "body": "Les prix sont affichés dans la devise sélectionnée (MXN, USD ou CAD) à titre indicatif. Toutes les transactions sont traitées en Pesos Mexicains (MXN). Si vous payez en USD ou CAD, le montant final sera converti en MXN au taux de change appliqué par Stripe au moment du paiement. Votre banque peut également appliquer des frais de transaction supplémentaires. Bijou Monde n'est pas responsable des fluctuations de taux de change ni des frais bancaires. Nous nous réservons le droit de modifier les prix à tout moment."
+      "body": "Tous les prix sont établis et facturés en dollars canadiens (CAD), avant les taxes de vente applicables. Les prix affichés en USD ou en MXN sont des estimations fournies pour votre commodité; votre banque peut appliquer son propre taux de change et ses propres frais."
     },
     "s5": {
       "title": "Commandes et Paiement",
@@ -832,35 +767,33 @@
       "intro": "Les modes de paiement suivants sont acceptés, tous traités de manière sécurisée via notre prestataire de paiement (Stripe) avec un chiffrement des données de niveau bancaire :",
       "i1": "Cartes de crédit et de débit (Visa, Mastercard et autres grandes cartes)",
       "i2": "Portefeuilles numériques (Apple Pay et Google Pay)",
-      "i3": "Virement bancaire via SPEI",
-      "i4": "Espèces dans n'importe quel magasin OXXO (pour les commandes de moins de 10 000 MXN)",
-      "note": "Toutes les transactions sont facturées en pesos mexicains (MXN). Les cartes internationales peuvent être soumises à des frais bancaires ou des frais de change, qui sont à la charge du client."
+      "note": "Toutes les transactions sont facturées en dollars canadiens (CAD). Les cartes émises à l'extérieur du Canada peuvent entraîner des frais bancaires ou de change, à la charge du client."
     },
     "s7": {
       "title": "Facturation",
-      "body": "La facturation est disponible conformément à la législation fiscale mexicaine et s'applique principalement aux paiements effectués depuis le Mexique. Les clients internationaux recevront des reçus d'achat numériques."
+      "body": "Un reçu détaillant les taxes de vente applicables est envoyé par courriel avec chaque commande."
     },
     "s8": {
       "title": "Livraison",
-      "intro": "Nous livrons dans toute la République mexicaine. Les délais de livraison estimés sont :",
-      "i1": "Zone standard : 2 à 5 jours ouvrables",
-      "i2": "Zone étendue : 3 à 7 jours ouvrables",
-      "i3": "Les délais peuvent être prolongés en cas de forte demande ou de causes indépendantes de Bijou Monde"
+      "intro": "Nous livrons partout au Canada. Les délais de livraison estimés sont :",
+      "i1": "Provinces : 2 à 7 jours ouvrables",
+      "i2": "Territoires : 5 à 12 jours ouvrables",
+      "i3": "Les délais peuvent être prolongés en cas de forte demande ou de causes indépendantes de Vesa Bijoux"
     },
     "s9": {
       "title": "Portée des Livraisons",
-      "intro": "Pour le moment, Bijou Monde livre uniquement au Mexique :",
-      "i1": "Les commandes avec une adresse de livraison hors du Mexique ne peuvent pas être traitées",
-      "i2": "Les frais de livraison dépendent de l'État de destination (zone standard ou étendue)",
-      "i3": "Livraison offerte pour les commandes de plus de {{threshold}} $ MXN"
+      "intro": "Pour le moment, Vesa Bijoux livre uniquement au Canada :",
+      "i1": "Les commandes avec une adresse de livraison à l'extérieur du Canada ne peuvent pas être traitées",
+      "i2": "Les frais de livraison dépendent de la destination (provinces ou territoires)",
+      "i3": "Livraison gratuite pour les commandes de plus de {{threshold}} $ CAD"
     },
     "s10": {
       "title": "Échanges et Retours",
-      "body": "Nous n'acceptons pas les retours pour changement d'avis ni sur les produits personnalisés. Les échanges sont acceptés uniquement pour défaut de fabrication. Pour demander un échange, signalez le défaut dans les 24 heures suivant la livraison. Bijou Monde examinera et validera chaque cas."
+      "body": "Nous n'acceptons pas les retours pour changement d'avis ni sur les produits personnalisés. Les échanges sont acceptés uniquement pour défaut de fabrication. Pour demander un échange, signalez le défaut dans les 24 heures suivant la livraison. Vesa Bijoux examinera et validera chaque cas."
     },
     "s11": {
       "title": "Garantie",
-      "intro": "Bijou Monde garantit l'authenticité de :",
+      "intro": "Vesa Bijoux garantit l'authenticité de :",
       "i1": "L'or",
       "i2": "L'argent 925",
       "i3": "L'acier inoxydable",
@@ -868,7 +801,7 @@
     },
     "s12": {
       "title": "Investissement en Or",
-      "body": "Les pièces de la ligne « Investissement » sont conçues comme une option de préservation de valeur. Bijou Monde ne garantit pas de rendements financiers, car la valeur de l'or dépend des marchés internationaux."
+      "body": "Les pièces de la ligne « Investissement » sont conçues comme une option de préservation de valeur. Vesa Bijoux ne garantit pas de rendements financiers, car la valeur de l'or dépend des marchés internationaux."
     },
     "s13": {
       "title": "Vente en Gros",
@@ -876,14 +809,14 @@
     },
     "s14": {
       "title": "Limitation de Responsabilité",
-      "intro": "Bijou Monde ne saurait être tenu responsable de :",
-      "i1": "Frais supplémentaires en douane",
+      "intro": "Vesa Bijoux ne saurait être tenu responsable de :",
+      "i1": "Les retards de livraison causés par une adresse inexacte ou incomplète",
       "i2": "Retards de livraison causés par des tiers",
       "i3": "Mauvaise utilisation des produits"
     },
     "s15": {
       "title": "Propriété Intellectuelle",
-      "body": "Tout le contenu de ce site — y compris les images, textes, logos et designs — est la propriété de Bijou Monde et ne peut être reproduit ou utilisé sans notre consentement écrit préalable."
+      "body": "Tout le contenu de ce site — y compris les images, textes, logos et designs — est la propriété de Vesa Bijoux et ne peut être reproduit ou utilisé sans notre consentement écrit préalable."
     },
     "s16": {
       "title": "Protection des Données",
@@ -891,7 +824,7 @@
     },
     "s17": {
       "title": "Droit Applicable",
-      "body": "Ces conditions sont régies par la législation mexicaine. Pour les opérations au Mexique, les litiges pourront être soumis à la PROFECO. Pour les opérations internationales, le client accepte les conditions générales du commerce international."
+      "body": "Les présentes conditions sont régies par les lois de la province de Québec et les lois fédérales du Canada qui s'y appliquent. Rien dans ces conditions ne limite les droits accordés aux consommateurs par la Loi sur la protection du consommateur du Québec."
     },
     "s18": {
       "title": "Modifications des Conditions",
@@ -902,11 +835,11 @@
     "title": "À propos de nous",
     "s1": {
       "title": "L'Excellence au Cœur du District Joaillier du Mexique",
-      "body": "Située au sein du prestigieux Magno Centro Joyero de Guadalajara, Bijou Monde est une entreprise spécialisée dans la sélection et la commercialisation de bijoux haut de gamme. Notre activité se distingue par une exigence rigoureuse en matière de qualité des matériaux, proposant des pièces exclusives en Or, Argent et Acier haute résistance pour une clientèle mondiale en quête de distinction et de durabilité."
+      "body": "Située au sein du prestigieux Magno Centro Joyero de Guadalajara, Vesa Bijoux est une entreprise spécialisée dans la sélection et la commercialisation de bijoux haut de gamme. Notre activité se distingue par une exigence rigoureuse en matière de qualité des matériaux, proposant des pièces exclusives en Or, Argent et Acier haute résistance pour une clientèle mondiale en quête de distinction et de durabilité."
     },
     "s2": {
       "title": "Notre Proposition",
-      "body": "Chez Bijou Monde, nous comprenons que la bijouterie est un investissement dans le style et le patrimoine. C'est pourquoi nous ne sommes pas de simples distributeurs ; nous sommes des sélectionneurs experts. Chaque pièce de notre catalogue a été choisie selon des critères stricts de design minimaliste et d'excellence technique, garantissant des finitions impeccables qui répondent aux attentes des marchés internationaux les plus exigeants."
+      "body": "Chez Vesa Bijoux, nous comprenons que la bijouterie est un investissement dans le style et le patrimoine. C'est pourquoi nous ne sommes pas de simples distributeurs ; nous sommes des sélectionneurs experts. Chaque pièce de notre catalogue a été choisie selon des critères stricts de design minimaliste et d'excellence technique, garantissant des finitions impeccables qui répondent aux attentes des marchés internationaux les plus exigeants."
     }
   },
   "footer": {
@@ -926,5 +859,17 @@
       "privacy": "Avis de Confidentialité",
       "terms": "Conditions d'Utilisation"
     }
+  },
+  "tax": {
+    "gst": "TPS ({{rate, number}} %)",
+    "hst": "TVH ({{rate, number}} %)",
+    "qst": "TVQ ({{rate, number}} %)",
+    "gstHst": "TPS/TVH"
+  },
+  "errors": {
+    "PROVINCE_INVALID": "Veuillez choisir une province ou un territoire.",
+    "POSTAL_CODE_INVALID": "Veuillez entrer un code postal canadien valide (ex. H2X 1Y4).",
+    "ADDRESS_REQUIRED": "Veuillez compléter votre adresse de livraison.",
+    "INSUFFICIENT_STOCK": "Désolé, un des articles de votre panier n'est plus en stock."
   }
 }

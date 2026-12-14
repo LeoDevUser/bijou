@@ -1,50 +1,46 @@
-export const US_STATES = [
-  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado',
-  'Connecticut', 'Delaware', 'District of Columbia', 'Florida', 'Georgia',
-  'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky',
-  'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota',
-  'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire',
-  'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
-  'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina',
-  'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia',
-  'Washington', 'West Virginia', 'Wisconsin', 'Wyoming',
+/**
+ * Vesa Bijoux ships within Canada only. The province code is what gets stored
+ * and sent to the backend as the address "state" (see backend Province.java).
+ */
+export interface ProvinceOption {
+  code: string;
+  nameEn: string;
+  nameFr: string;
+  /** HST province: the federal tax line reads HST instead of GST. */
+  hst: boolean;
+  /** GST or combined HST rate, as a percentage. */
+  gstHstRate: number;
+}
+
+export const PROVINCES: ProvinceOption[] = [
+  { code: 'AB', nameEn: 'Alberta',                   nameFr: 'Alberta',                    hst: false, gstHstRate: 5 },
+  { code: 'BC', nameEn: 'British Columbia',          nameFr: 'Colombie-Britannique',       hst: false, gstHstRate: 5 },
+  { code: 'MB', nameEn: 'Manitoba',                  nameFr: 'Manitoba',                   hst: false, gstHstRate: 5 },
+  { code: 'NB', nameEn: 'New Brunswick',             nameFr: 'Nouveau-Brunswick',          hst: true,  gstHstRate: 15 },
+  { code: 'NL', nameEn: 'Newfoundland and Labrador', nameFr: 'Terre-Neuve-et-Labrador',    hst: true,  gstHstRate: 15 },
+  { code: 'NS', nameEn: 'Nova Scotia',               nameFr: 'Nouvelle-Écosse',            hst: true,  gstHstRate: 14 },
+  { code: 'NT', nameEn: 'Northwest Territories',     nameFr: 'Territoires du Nord-Ouest',  hst: false, gstHstRate: 5 },
+  { code: 'NU', nameEn: 'Nunavut',                   nameFr: 'Nunavut',                    hst: false, gstHstRate: 5 },
+  { code: 'ON', nameEn: 'Ontario',                   nameFr: 'Ontario',                    hst: true,  gstHstRate: 13 },
+  { code: 'PE', nameEn: 'Prince Edward Island',      nameFr: 'Île-du-Prince-Édouard',      hst: true,  gstHstRate: 15 },
+  { code: 'QC', nameEn: 'Quebec',                    nameFr: 'Québec',                     hst: false, gstHstRate: 5 },
+  { code: 'SK', nameEn: 'Saskatchewan',              nameFr: 'Saskatchewan',               hst: false, gstHstRate: 5 },
+  { code: 'YT', nameEn: 'Yukon',                     nameFr: 'Yukon',                      hst: false, gstHstRate: 5 },
 ];
 
-export const CA_PROVINCES = [
-  'Alberta', 'British Columbia', 'Manitoba', 'New Brunswick',
-  'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia',
-  'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon',
-];
+export const QST_RATE = 9.975;
 
-export const MX_STATES = [
-  'Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche',
-  'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango',
-  'Estado de México', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco',
-  'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla',
-  'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora',
-  'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas',
-];
-
-export function getStateOptions(country: string): string[] {
-  if (country === 'UNITED_STATES') return US_STATES;
-  if (country === 'CANADA') return CA_PROVINCES;
-  if (country === 'MEXICO') return MX_STATES;
-  return [];
+export function findProvince(code: string | null | undefined): ProvinceOption | undefined {
+  return PROVINCES.find(p => p.code === code);
 }
 
-export function getPostalCodePattern(country: string): string {
-  if (country === 'UNITED_STATES') return '\\d{5}(-\\d{4})?';
-  if (country === 'CANADA') return '[A-Za-z]\\d[A-Za-z] ?\\d[A-Za-z]\\d';
-  return '\\d{5}';
+export function provinceName(code: string | null | undefined, lang: string): string {
+  const p = findProvince(code);
+  if (!p) return code ?? '';
+  return lang.startsWith('fr') ? p.nameFr : p.nameEn;
 }
 
-export function getPostalCodePlaceholder(country: string): string {
-  if (country === 'UNITED_STATES') return '12345';
-  if (country === 'CANADA') return 'A1A 1A1';
-  return '12345';
-}
-
-export function getPhonePlaceholder(country: string): string {
-  if (country === 'UNITED_STATES' || country === 'CANADA') return '+1 (555) 555-5555';
-  return '+52 (55) 5555-5555';
-}
+/** A1A 1A1 — the backend applies the stricter letter rules. */
+export const POSTAL_CODE_PATTERN = '[A-Za-z]\\d[A-Za-z] ?\\d[A-Za-z]\\d';
+export const POSTAL_CODE_PLACEHOLDER = 'H2X 1Y4';
+export const PHONE_PLACEHOLDER = '+1 (514) 555-5555';

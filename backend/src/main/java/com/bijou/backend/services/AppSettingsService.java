@@ -26,9 +26,10 @@ public class AppSettingsService {
 
     private AppSettingsView toView(AppSettings s) {
         return new AppSettingsView(
-            s.isSmtpRelayEnabled(), s.getDisabledReason(), s.isMsiEnabled(),
+            s.isSmtpRelayEnabled(), s.getDisabledReason(),
             s.isStripeLiveMode(), stripeModeService.liveConfigured(),
-            s.getStandardShippingFee(), s.getExtendedShippingFee(), s.getFreeShippingThreshold());
+            s.getStandardShippingFee(), s.getExtendedShippingFee(), s.getFreeShippingThreshold(),
+            s.isGstHstRegistered(), s.isQstRegistered());
     }
 
     @Transactional(readOnly = true)
@@ -36,13 +37,13 @@ public class AppSettingsService {
         return toView(load());
     }
 
-    /** Storefront view: shipping fees + MSI availability, no operational flags. */
+    /** Storefront view: shipping fees and tax registration, no operational flags. */
     @Transactional(readOnly = true)
     public PublicSettingsView getPublic() {
         AppSettings s = load();
         return new PublicSettingsView(
-            s.isMsiEnabled(),
-            s.getStandardShippingFee(), s.getExtendedShippingFee(), s.getFreeShippingThreshold());
+            s.getStandardShippingFee(), s.getExtendedShippingFee(), s.getFreeShippingThreshold(),
+            s.isGstHstRegistered(), s.isQstRegistered());
     }
 
     @Transactional(readOnly = true)
@@ -64,16 +65,24 @@ public class AppSettingsService {
     }
 
     @Transactional
-    public AppSettingsView setMsiEnabled(boolean enabled) {
+    public AppSettingsView setGstHstRegistered(boolean registered) {
         AppSettings s = load();
-        s.setMsiEnabled(enabled);
-        log.info("MSI installments {}", enabled ? "enabled" : "disabled");
+        s.setGstHstRegistered(registered);
+        log.info("GST/HST registration {}", registered ? "enabled" : "disabled");
+        return toView(repository.save(s));
+    }
+
+    @Transactional
+    public AppSettingsView setQstRegistered(boolean registered) {
+        AppSettings s = load();
+        s.setQstRegistered(registered);
+        log.info("QST registration {}", registered ? "enabled" : "disabled");
         return toView(repository.save(s));
     }
 
     @Transactional(readOnly = true)
-    public boolean isMsiEnabled() {
-        return load().isMsiEnabled();
+    public AppSettings taxConfig() {
+        return load();
     }
 
     @Transactional

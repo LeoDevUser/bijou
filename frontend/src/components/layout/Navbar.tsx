@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { key: 'nav.collections', to: '/collections' },
 ] as const;
 
-const LANGUAGES = ['es', 'en', 'fr'] as const;
+const LANGUAGES = ['fr', 'en', 'es'] as const;
 
 const LANGUAGE_FLAGS: Record<string, string> = { es: '🇲🇽', en: '🇺🇸🇨🇦', fr: '🇨🇦' };
 
@@ -69,7 +69,7 @@ export default function Navbar() {
 
           {/* Center: Logo */}
           <Link to="/" onClick={close} className="absolute left-1/2 -translate-x-1/2 font-serif text-2xl tracking-[0.22em] whitespace-nowrap bijou-nav-link">
-            BIJOU MONDE
+            VESA BIJOUX
           </Link>
 
           {/* Right: desktop account links + cart */}

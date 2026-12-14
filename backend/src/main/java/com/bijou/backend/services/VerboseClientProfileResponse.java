@@ -12,7 +12,6 @@ public record VerboseClientProfileResponse(
     String email,
     String addressLine1,
     String addressLine2,
-    String colonial,
     String city,
     String state,
     String postalCode,
@@ -23,7 +22,5 @@ public record VerboseClientProfileResponse(
     Role role,
     String stripeCustomerId,
     int nbSuccessfulOrders,
-    BigDecimal moneySpent,
-    String rfc,
-    String regimenFiscal
+    BigDecimal moneySpent
 ) {}

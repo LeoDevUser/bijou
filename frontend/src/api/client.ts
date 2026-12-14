@@ -1,4 +1,4 @@
-import type { ItemView, ItemViewVerbose, ItemRequest, ItemSizeRequest, OrderView, VerboseClient, LabelView, CategoryView, AnnouncementView, CollectionView, CollectionRequest, CollectionAssetRequest, CollectionSiteAssetView, SlotMediaVariant, CollectionThemeView, SalesStats, MaterialSalesStats, ThemeConfig, TaxPreview, AppSettings, PublicSettings, StripeConfig, BrevoQuota, CloudinaryResourcesPage, FiscalCatalog, Store } from '../types';
+import type { ItemView, ItemViewVerbose, ItemRequest, ItemSizeRequest, OrderView, VerboseClient, LabelView, CategoryView, AnnouncementView, CollectionView, CollectionRequest, CollectionAssetRequest, CollectionSiteAssetView, SlotMediaVariant, CollectionThemeView, SalesStats, MaterialSalesStats, ThemeConfig, TaxPreview, AppSettings, PublicSettings, StripeConfig, BrevoQuota, CloudinaryResourcesPage, Store } from '../types';
 import { getToken, setToken } from './tokenStore';
 
 interface LabelRequest { nameEn: string; nameFr: string; nameEs: string; }
@@ -68,7 +68,7 @@ export const api = {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       }).then(r => r.token),
-    register: (data: { firstName: string; lastName: string; email: string; password: string; addressLine1: string; addressLine2?: string; colonial?: string; city: string; state: string; postalCode: string; country: string; phoneNumber: string; language: string }) =>
+    register: (data: { firstName: string; lastName: string; email: string; password: string; addressLine1: string; addressLine2?: string; city: string; state: string; postalCode: string; phoneNumber: string; language: string }) =>
       request<{ token: string }>('/auth/register', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -84,7 +84,7 @@ export const api = {
       fetch(`${BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include' })
         .then(() => {}),
   },
-  metalPrices: () => request<{ goldMxnPerGram: number | null; silverMxnPerGram: number | null }>('/public/metal-prices'),
+  metalPrices: () => request<{ goldCadPerGram: number | null; silverCadPerGram: number | null }>('/public/metal-prices'),
   items: {
     list: () => request<ItemView[]>('/public/items'),
     trending: () => request<ItemView[]>('/public/items/trending'),
@@ -118,32 +118,22 @@ export const api = {
   stripe: {
     config: () => request<StripeConfig>('/public/stripe-config'),
   },
-  fiscal: {
-    catalog: () => request<FiscalCatalog>('/public/fiscal/catalog'),
-  },
   orders: {
     list: () => request<OrderView[]>('/api/orders'),
     create: (data: {
       items: { itemId: number; sizeId?: number | null; quantity: number }[];
       addressLine1: string;
       addressLine2?: string | null;
-      colonial?: string | null;
       city: string;
+      /** Province code, e.g. "QC". */
       state: string;
       postalCode: string;
-      country: string;
-      currency: string;
-      installments?: number | null;
-      facturaRequested?: boolean;
-      rfc?: string | null;
-      regimenFiscal?: string | null;
-      cfdiUso?: string | null;
     }) =>
       request<{ order: OrderView; clientSecret: string }>('/api/orders', {
         method: 'POST',
         body: JSON.stringify(data),
       }),
-    taxPreview: (data: { items: { itemId: number; sizeId?: number | null; quantity: number }[]; country: string; currency: string; state?: string | null; facturaRequested: boolean }) =>
+    taxPreview: (data: { items: { itemId: number; sizeId?: number | null; quantity: number }[]; state?: string | null }) =>
       request<TaxPreview>('/api/orders/preview', { method: 'POST', body: JSON.stringify(data) }),
     cancel: (id: number) =>
       request<void>(`/api/orders/${id}/cancel`, { method: 'PATCH' }),
@@ -153,12 +143,12 @@ export const api = {
   },
   account: {
     getProfile: () =>
-      request<{ firstName: string; lastName: string; email: string; addressLine1: string; addressLine2: string | null; colonial: string | null; city: string; state: string; postalCode: string; country: string; phoneNumber: string; language: string; rfc: string | null; regimenFiscal: string | null }>('/account/profile'),
+      request<{ firstName: string; lastName: string; email: string; addressLine1: string; addressLine2: string | null; city: string; state: string; postalCode: string; country: string; phoneNumber: string; language: string }>('/account/profile'),
     changePassword: (oldPassword: string, newPassword: string) =>
       request<void>('/account/password', { method: 'PATCH', body: JSON.stringify({ oldPassword, newPassword }) }),
     changeEmail: (password: string, newEmail: string) =>
       request<void>('/account/email', { method: 'PATCH', body: JSON.stringify({ password, newEmail }) }),
-    changeAddress: (req: { addressLine1: string; addressLine2?: string; colonial?: string; city: string; state: string; postalCode: string; country: string; phoneNumber: string }) =>
+    changeAddress: (req: { addressLine1: string; addressLine2?: string; city: string; state: string; postalCode: string; phoneNumber: string }) =>
       request<void>('/account/address', { method: 'PATCH', body: JSON.stringify(req) }),
     changeLanguage: (newLanguage: string) =>
       request<void>(`/account/language?newLanguage=${encodeURIComponent(newLanguage)}`, { method: 'PATCH' }),
@@ -343,25 +333,19 @@ export const api = {
       list: () => request<OrderView[]>(`/${ADMIN}/orders`),
       get: (id: number) => request<OrderView>(`/${ADMIN}/orders/${id}`),
       byStatus: (status: string) => request<OrderView[]>(`/${ADMIN}/orders/status/${status}`),
-      byCountry: (country: string) => request<OrderView[]>(`/${ADMIN}/orders/country/${country}`),
       changeStatus: (id: number, status: string) =>
         request<void>(`/${ADMIN}/orders/status`, { method: 'PATCH', body: JSON.stringify({ id, status }) }),
       setTracking: (id: number, tracking: string) =>
         request<void>(`/${ADMIN}/orders/tracking`, { method: 'PATCH', body: JSON.stringify({ id, tracking }) }),
-      sendFactura: (id: number) =>
-        request<void>(`/${ADMIN}/orders/${id}/factura/send`, { method: 'POST' }),
-      uploadFactura: async (id: number, file: File): Promise<OrderView> => {
-        const form = new FormData();
-        form.append('file', file);
-        return request(`/${ADMIN}/orders/${id}/factura`, { method: 'POST', body: form });
-      },
     },
     settings: {
       get: () => request<AppSettings>(`/${ADMIN}/settings`),
       setRelay: (enabled: boolean) =>
         request<AppSettings>(`/${ADMIN}/settings/relay`, { method: 'PATCH', body: JSON.stringify({ enabled }) }),
-      setMsi: (enabled: boolean) =>
-        request<AppSettings>(`/${ADMIN}/settings/msi`, { method: 'PATCH', body: JSON.stringify({ enabled }) }),
+      setGstHstRegistered: (enabled: boolean) =>
+        request<AppSettings>(`/${ADMIN}/settings/gst-hst`, { method: 'PATCH', body: JSON.stringify({ enabled }) }),
+      setQstRegistered: (enabled: boolean) =>
+        request<AppSettings>(`/${ADMIN}/settings/qst`, { method: 'PATCH', body: JSON.stringify({ enabled }) }),
       setStripeMode: (live: boolean) =>
         request<AppSettings>(`/${ADMIN}/settings/stripe-mode`, { method: 'PATCH', body: JSON.stringify({ enabled: live }) }),
       setShipping: (config: { standardShippingFee: number; extendedShippingFee: number; freeShippingThreshold: number }) =>

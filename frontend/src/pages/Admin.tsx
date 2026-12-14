@@ -6,6 +6,8 @@ import { pickLocale, variantLabel, isItemIncomplete, isLabelIncomplete, formatMo
 import { useTheme, THEME_DEFAULTS, mergeCollectionTheme } from '../context/ThemeContext';
 import { invalidatePublicSettings } from '../hooks/usePublicSettings';
 import { listItemDrafts, saveItemDraft, deleteItemDraft, newDraftId, MAX_ITEM_DRAFTS, type ItemDraft } from '../utils/itemDrafts';
+import { PROVINCES, provinceName } from '../data/addressOptions';
+import { gstHstLabel, qstLabel } from '../utils/taxLabels';
 
 // ── Media naming ──────────────────────────────────────────────────────────────
 
@@ -311,25 +313,21 @@ function AdminOrders() {
   const [orders, setOrders] = useState<OrderView[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
-  const [countryFilter, setCountryFilter] = useState('');
+  const [provinceFilter, setProvinceFilter] = useState('');
   const [search, setSearch] = useState('');
   const [dateFilter, setDateFilter] = useState('');
   const [expanded, setExpanded] = useState<number | null>(null);
   const [changingStatus, setChangingStatus] = useState<number | null>(null);
   const [trackingInput, setTrackingInput] = useState<Record<number, string>>({});
   const [savingTracking, setSavingTracking] = useState<number | null>(null);
-  const [uploadingFactura, setUploadingFactura] = useState<number | null>(null);
-  const [sendingFactura, setSendingFactura] = useState<number | null>(null);
-  const [facturaSent, setFacturaSent] = useState<number | null>(null);
 
-  useEffect(() => { load(); }, [statusFilter, countryFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); }, [statusFilter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function load() {
     setLoading(true);
     try {
       let data: OrderView[];
       if (statusFilter) data = await api.admin.orders.byStatus(statusFilter);
-      else if (countryFilter) data = await api.admin.orders.byCountry(countryFilter);
       else data = await api.admin.orders.list();
       setOrders(data);
     } finally {
@@ -339,6 +337,7 @@ function AdminOrders() {
 
   const filtered = orders.filter(o => {
     if (scope === 'mine' && store && !o.storeShares?.some(sh => sh.store === store)) return false;
+    if (provinceFilter && o.state !== provinceFilter) return false;
     if (search) {
       const q = search.toLowerCase();
       if (!String(o.id).includes(q) && !o.email.toLowerCase().includes(q)) return false;
@@ -357,7 +356,7 @@ function AdminOrders() {
         <div className="flex flex-wrap gap-3">
           <select
             value={statusFilter}
-            onChange={e => { setStatusFilter(e.target.value); setCountryFilter(''); }}
+            onChange={e => setStatusFilter(e.target.value)}
             className={selectClass}
           >
             <option value="">{t('admin.orders.allStatuses')}</option>
@@ -366,13 +365,13 @@ function AdminOrders() {
             ))}
           </select>
           <select
-            value={countryFilter}
-            onChange={e => { setCountryFilter(e.target.value); setStatusFilter(''); }}
+            value={provinceFilter}
+            onChange={e => setProvinceFilter(e.target.value)}
             className={selectClass}
           >
-            <option value="">{t('admin.orders.allCountries')}</option>
-            {['CANADA', 'UNITED_STATES', 'MEXICO'].map(c => (
-              <option key={c} value={c}>{c.replace('_', ' ')}</option>
+            <option value="">{t('admin.orders.allProvinces')}</option>
+            {PROVINCES.map(p => (
+              <option key={p.code} value={p.code}>{provinceName(p.code, i18n.language)}</option>
             ))}
           </select>
         </div>
@@ -415,6 +414,7 @@ function AdminOrders() {
                 <span className={`text-xs uppercase tracking-wider flex-shrink-0 ${STATUS_COLOR[o.status]}`}>
                   {o.status.replace('_', ' ')}
                 </span>
+                <span className="text-xs text-muted flex-shrink-0">{o.state}</span>
                 <span className="text-sm flex-shrink-0">${formatMoney(o.total)}</span>
                 <span className="text-xs text-muted hidden sm:block flex-shrink-0">{new Date(o.createdAt).toLocaleDateString()}</span>
               </button>
@@ -426,27 +426,17 @@ function AdminOrders() {
                       <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.address')}</p>
                       <p>{o.addressLine1}{o.addressLine2 ? `, ${o.addressLine2}` : ''}</p>
                     </div>
-                    {o.colonial && (
-                      <div>
-                        <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.colonial')}</p>
-                        <p>{o.colonial}</p>
-                      </div>
-                    )}
                     <div>
                       <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.city')}</p>
                       <p>{o.city}</p>
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.state')}</p>
-                      <p>{o.state}</p>
+                      <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('auth.province')}</p>
+                      <p>{provinceName(o.state, i18n.language)}</p>
                     </div>
                     <div>
                       <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.postalCode')}</p>
                       <p>{o.postalCode}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.country')}</p>
-                      <p>{o.country.replace('_', ' ')}</p>
                     </div>
                     {o.tracking && (
                       <div>
@@ -478,6 +468,28 @@ function AdminOrders() {
                           </div>
                         );
                       })}
+                    </div>
+                  </div>
+                  <div className="mt-3 border-t border-border pt-2 space-y-0.5 text-sm">
+                    <div className="flex justify-between text-muted">
+                      <span>{t('checkout.shippingFee')}</span>
+                      <span>${formatMoney(o.shippingFee ?? 0)}</span>
+                    </div>
+                    {!!o.gstHstAmount && (
+                      <div className="flex justify-between text-muted">
+                        <span>{gstHstLabel(t, o.state)}</span>
+                        <span>${formatMoney(o.gstHstAmount)}</span>
+                      </div>
+                    )}
+                    {!!o.qstAmount && (
+                      <div className="flex justify-between text-muted">
+                        <span>{qstLabel(t)}</span>
+                        <span>${formatMoney(o.qstAmount)}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between font-medium">
+                      <span>{t('cart.total')}</span>
+                      <span>${formatMoney(o.total)} CAD</span>
                     </div>
                   </div>
                   {o.storeShares && o.storeShares.length > 1 && (
@@ -555,68 +567,6 @@ function AdminOrders() {
                       {changingStatus === o.id && <span className="text-xs text-muted">...</span>}
                     </div>
                   )}
-                  {o.country === 'MEXICO' && o.facturaRequested && (
-                    <div className="mt-4 border border-border bg-[#F7F5F0] px-3 py-2 text-xs space-y-0.5">
-                      <p className="uppercase tracking-widest text-muted">{t('admin.orders.facturaRequested')}</p>
-                      <p><span className="text-muted">{t('admin.orders.rfc')}:</span> {o.rfc ?? '—'}</p>
-                      <p><span className="text-muted">{t('admin.orders.regimen')}:</span> {o.regimenFiscal?.replace(/^R/, '') ?? '—'}</p>
-                      <p><span className="text-muted">{t('admin.orders.uso')}:</span> {o.cfdiUso ?? '—'}</p>
-                    </div>
-                  )}
-                  {o.country === 'MEXICO' && (
-                    <div className="mt-4 flex flex-wrap items-center gap-3">
-                      <p className="text-xs uppercase tracking-widest text-muted">{t('admin.orders.factura')}</p>
-                      {o.facturaUrl && (
-                        <>
-                          <a
-                            href={o.facturaUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs underline text-muted hover:text-dark transition-colors"
-                          >
-                            {t('admin.orders.viewFactura')}
-                          </a>
-                          <button
-                            onClick={async () => {
-                              setSendingFactura(o.id);
-                              try {
-                                await api.admin.orders.sendFactura(o.id);
-                                setFacturaSent(o.id);
-                                setTimeout(() => setFacturaSent(null), 3000);
-                              } finally {
-                                setSendingFactura(null);
-                              }
-                            }}
-                            disabled={sendingFactura === o.id}
-                            className="border border-border px-3 py-1.5 text-xs hover:bg-[#F7F5F0] transition-colors disabled:opacity-50 cursor-pointer"
-                          >
-                            {sendingFactura === o.id ? '...' : facturaSent === o.id ? t('admin.orders.facturaSent') : t('admin.orders.sendFactura')}
-                          </button>
-                        </>
-                      )}
-                      <label className="border border-border px-3 py-1.5 text-xs hover:bg-[#F7F5F0] transition-colors cursor-pointer">
-                        {uploadingFactura === o.id ? '...' : o.facturaUrl ? t('admin.orders.replaceFactura') : t('admin.orders.uploadFactura')}
-                        <input
-                          type="file"
-                          accept="application/pdf"
-                          className="hidden"
-                          disabled={uploadingFactura === o.id}
-                          onChange={async e => {
-                            const file = e.target.files?.[0];
-                            if (!file) return;
-                            setUploadingFactura(o.id);
-                            try {
-                              const updated = await api.admin.orders.uploadFactura(o.id, file);
-                              setOrders(prev => prev.map(x => x.id === o.id ? updated : x));
-                            } finally {
-                              setUploadingFactura(null);
-                              e.target.value = '';
-                            }
-                          }}
-                        />
-                      </label>
-                    </div>
-                  )}
                 </div>
               )}
             </div>
@@ -632,15 +582,13 @@ function AdminOrders() {
 interface ItemFormData {
   nameEn: string; nameFr: string; nameEs: string;
   descriptionEn: string; descriptionFr: string; descriptionEs: string;
-  /** Always the number as shown under the current tax mode — see priceIncludesTax. */
+  /** CAD, before tax. */
   price: string;
-  priceIncludesTax: boolean;
   stock: string;
   discountPercent: string;
   categoryIds: number[];
   labelIds: number[];
   material: string;
-  usmcaQualified: boolean;
   weightGrams: string;
   pricingFormula: PricingFormula;
   pricingWork: string;
@@ -650,38 +598,18 @@ interface ItemFormData {
 const emptyForm: ItemFormData = {
   nameEn: '', nameFr: '', nameEs: '',
   descriptionEn: '', descriptionFr: '', descriptionEs: '',
-  price: '', priceIncludesTax: false, stock: '', discountPercent: '', categoryIds: [], labelIds: [],
-  material: 'SILVER', usmcaQualified: false, weightGrams: '',
+  price: '', stock: '', discountPercent: '', categoryIds: [], labelIds: [],
+  material: 'SILVER', weightGrams: '',
   pricingFormula: 'NONE', pricingWork: '', pricingMargin: '',
 };
-
-/** IVA the storefront assesses on domestic orders. Mirrors TaxService.MX_IVA_STANDARD. */
-const IVA_RATE = 0.16;
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
-
-/** Net (stored) price → the figure an admin working in tax-inclusive mode types. */
-const toGross = (net: number) => round2(net * (1 + IVA_RATE));
-
-/**
- * What checkout will actually bill for a tax-inclusive entry, rounding exactly as
- * the backend does. Backing IVA out and adding it again at 2 decimals can land a
- * cent below the entered figure ($500.00 → $431.03 net → $499.99), so the modal
- * shows the real breakdown rather than echoing what was typed.
- */
-function taxBreakdown(gross: number) {
-  const net = round2(gross / (1 + IVA_RATE));
-  const iva = round2(net * IVA_RATE);
-  return { net, iva, total: round2(net + iva) };
-}
 
 /** Default markup applied over wholesale cost when dynamic pricing is first enabled. */
 const DEFAULT_MARGIN_PERCENT = 83;
 
 /**
  * Mirror of the backend formula:
- *   wholesale = (mxnPorGramo × factor + w) × gramos
- *   precio    = ceil10(wholesale × (1 + m / 100))
+ *   wholesale = (cadPerGram × factor + w) × grams
+ *   price     = ceil(wholesale × (1 + m / 100))   (next whole CAD)
  */
 const PRICING_FACTORS: Record<Exclude<PricingFormula, 'NONE'>, { factor: number; metal: 'gold' | 'silver' }> = {
   GOLD_10K: { factor: 0.445, metal: 'gold' },
@@ -814,8 +742,8 @@ function SwatchField({ value, onChange }: { value: SizeForm; onChange: (f: SizeF
 
 // Module-scope so it isn't recreated each render (which would remount the inputs
 // and drop focus on every keystroke).
-function SizeFields({ value, onChange, isStatic, priceIncludesTax, heading, hideStock }: {
-  value: SizeForm; onChange: (f: SizeForm) => void; isStatic: boolean; priceIncludesTax?: boolean;
+function SizeFields({ value, onChange, isStatic, heading, hideStock }: {
+  value: SizeForm; onChange: (f: SizeForm) => void; isStatic: boolean;
   heading?: string; hideStock?: boolean;
 }) {
   const { t } = useTranslation();
@@ -860,9 +788,7 @@ function SizeFields({ value, onChange, isStatic, priceIncludesTax, heading, hide
         </div>
         {isStatic ? (
           <div className="col-span-2">
-            <label className="text-[11px] uppercase tracking-widest text-muted">
-              {priceIncludesTax ? t('admin.modal.priceWithTax') : t('admin.modal.price')}
-            </label>
+            <label className="text-[11px] uppercase tracking-widest text-muted">{t('admin.modal.price')}</label>
             <input type="number" min="0" step="0.01" value={value.price} onChange={e => onChange({ ...value, price: e.target.value })} className={inputClass} />
           </div>
         ) : (
@@ -1307,10 +1233,6 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
   const [error, setError] = useState<string | null>(null);
 
   const isStatic = pricingFormula === 'NONE';
-  // Size prices follow the item's tax mode: shown and typed with IVA when the item
-  // is priced that way, stored net either way (the backend strips it).
-  const withTax = isStatic && item.priceIncludesTax;
-  const showPrice = (net: number) => String(withTax ? toGross(net) : net);
 
   function apply(updated: ItemView) {
     setSizes(updated.sizes);
@@ -1350,7 +1272,7 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
         ...emptySizeForm,
         stock: String(item.stock),
         weightGrams: String(item.weightGrams),
-        price: isStatic ? showPrice(item.price) : '',
+        price: isStatic ? String(item.price) : '',
         descriptionEn: item.descriptionEn ?? '',
         descriptionFr: item.descriptionFr ?? '',
         descriptionEs: item.descriptionEs ?? '',
@@ -1376,7 +1298,7 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
       swatchImageId: s.swatchImageId,
       stock: String(s.stock),
       weightGrams: String(s.weightGrams),
-      price: isStatic ? showPrice(s.price) : '',
+      price: isStatic ? String(s.price) : '',
       descriptionEn: s.descriptionEn ?? '',
       descriptionFr: s.descriptionFr ?? '',
       descriptionEs: s.descriptionEs ?? '',
@@ -1494,7 +1416,7 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
                 </div>
                 {s.swatchImageUrl && <img src={s.swatchImageUrl} alt="" className="w-5 h-5 rounded-full object-cover flex-shrink-0" />}
                 <span className="font-medium">{variantLabel(s, i18n.language)}</span>
-                <span className="text-muted text-xs">· {s.stock} {t('admin.modal.stock').toLowerCase()} · {s.weightGrams} g · ${formatMoney(withTax ? toGross(s.price) : s.price)}{withTax ? ` ${t('admin.sizes.withTaxSuffix')}` : ''}</span>
+                <span className="text-muted text-xs">· {s.stock} {t('admin.modal.stock').toLowerCase()} · {s.weightGrams} g · ${formatMoney(s.price)}</span>
                 <div className="ml-auto flex gap-2">
                   <button type="button" onClick={() => startEdit(s)} className="text-xs uppercase tracking-widest text-muted hover:text-dark">{t('admin.products.edit')}</button>
                   <button type="button" onClick={() => remove(s.id)} disabled={busy} className="text-xs uppercase tracking-widest text-red-500 hover:text-red-600 disabled:opacity-50">{t('admin.products.delete')}</button>
@@ -1502,7 +1424,7 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
               </div>
               {mode === s.id && (
                 <div className="mt-1 space-y-2">
-                  <SizeFields value={form} onChange={setForm} isStatic={isStatic} priceIncludesTax={withTax} hideStock />
+                  <SizeFields value={form} onChange={setForm} isStatic={isStatic} hideStock />
                   <SizeMediaEditor itemId={item.id} size={s} itemAssets={itemAssets} onChanged={apply} />
                   <StockControls
                     stock={s.stock}
@@ -1527,7 +1449,7 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
 
       {mode === 'add' && (
         <div className="space-y-2">
-          <SizeFields value={form} onChange={setForm} isStatic={isStatic} priceIncludesTax={withTax} heading={t('admin.sizes.newHeading')} />
+          <SizeFields value={form} onChange={setForm} isStatic={isStatic} heading={t('admin.sizes.newHeading')} />
           <SizeMediaQueue media={media} onChange={setMedia} />
           <div className="flex gap-2">
             <button type="button" disabled={busy || !fieldsValid(form)} onClick={() => submitAdd([form], [media])} className={`${btn} border-dark bg-dark text-white hover:bg-gold`}>{t('admin.modal.save')}</button>
@@ -1539,9 +1461,9 @@ function ItemSizesPanel({ item, pricingFormula, itemAssets, onSizesChanged, onIt
       {mode === 'first' && (
         <div className="space-y-2">
           <p className="text-[11px] text-muted">{t('admin.sizes.firstHint')}</p>
-          <SizeFields value={origForm} onChange={setOrigForm} isStatic={isStatic} priceIncludesTax={withTax} heading={t('admin.sizes.originalHeading')} />
+          <SizeFields value={origForm} onChange={setOrigForm} isStatic={isStatic} heading={t('admin.sizes.originalHeading')} />
           <SizeMediaQueue media={origMedia} onChange={setOrigMedia} />
-          <SizeFields value={form} onChange={setForm} isStatic={isStatic} priceIncludesTax={withTax} heading={t('admin.sizes.newHeading')} />
+          <SizeFields value={form} onChange={setForm} isStatic={isStatic} heading={t('admin.sizes.newHeading')} />
           <SizeMediaQueue media={media} onChange={setMedia} />
           <div className="flex gap-2">
             <button
@@ -1578,13 +1500,11 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
       ? {
           nameEn: item.nameEn ?? '', nameFr: item.nameFr ?? '', nameEs: item.nameEs ?? '',
           descriptionEn: item.descriptionEn ?? '', descriptionFr: item.descriptionFr ?? '', descriptionEs: item.descriptionEs ?? '',
-          // Items store the net price; show it back the way it was entered.
-          price: String(item.priceIncludesTax ? toGross(item.price) : item.price),
-          priceIncludesTax: item.priceIncludesTax,
+          price: String(item.price),
           stock: String(item.stock),
           discountPercent: item.discountPercent != null ? String(item.discountPercent) : '',
           categoryIds: item.categories.map(c => c.id), labelIds: item.labels.map(l => l.id),
-          material: item.material ?? '', usmcaQualified: item.usmcaQualified ?? false,
+          material: item.material ?? '',
           weightGrams: item.weightGrams ? String(item.weightGrams) : '',
           pricingFormula: item.pricingFormula ?? 'NONE',
           pricingWork: item.pricingWork != null ? String(item.pricingWork) : '',
@@ -1609,7 +1529,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
   const [draftNotice, setDraftNotice] = useState<string | null>(null);
   const [currentAssets, setCurrentAssets] = useState(item?.assets ?? []);
   const [browsingMedia, setBrowsingMedia] = useState(false);
-  const [metalPrices, setMetalPrices] = useState<{ goldMxnPerGram: number | null; silverMxnPerGram: number | null } | null>(null);
+  const [metalPrices, setMetalPrices] = useState<{ goldCadPerGram: number | null; silverCadPerGram: number | null } | null>(null);
 
   useEffect(() => {
     api.metalPrices().then(setMetalPrices).catch(() => setMetalPrices(null));
@@ -1707,15 +1627,11 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
         nameEn: form.nameEn, nameFr: form.nameFr, nameEs: form.nameEs,
         descriptionEn: form.descriptionEn, descriptionFr: form.descriptionFr, descriptionEs: form.descriptionEs,
         price: form.price ? parseFloat(form.price) : 0,
-        // Formula-priced items compute a net price from metal cost — the tax mode
-        // never applies to them, so don't persist a flag the price doesn't honour.
-        priceIncludesTax: form.pricingFormula === 'NONE' && form.priceIncludesTax,
         stock: parseInt(form.stock),
         discountPercent: form.discountPercent ? parseInt(form.discountPercent) : null,
         categoryIds: form.categoryIds,
         labelIds: form.labelIds,
         material: form.material as JewelryMaterial,
-        usmcaQualified: form.usmcaQualified,
         weightGrams: weightInGrams(),
         pricingFormula: form.pricingFormula === 'NONE' ? null : form.pricingFormula,
         pricingWork: form.pricingFormula !== 'NONE' && form.pricingWork ? parseFloat(form.pricingWork) : null,
@@ -1793,7 +1709,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
           <div className="grid grid-cols-2 gap-4">
             <div className="col-span-2">
               <label className="block text-xs uppercase tracking-widest mb-2">
-                {form.priceIncludesTax ? t('admin.modal.priceWithTax') : t('admin.modal.price')}
+                {t('admin.modal.price')}
               </label>
               <input
                 type="number" step="0.01" min="0"
@@ -1804,46 +1720,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
                 className={`${inputClass} ${form.pricingFormula !== 'NONE' ? 'opacity-50' : ''}`}
               />
               {form.pricingFormula === 'NONE' && (
-                <>
-                  <label className="flex items-center gap-3 cursor-pointer select-none mt-2">
-                    <input
-                      type="checkbox"
-                      checked={form.priceIncludesTax}
-                      // Convert what's in the box so the toggle reads as a change of
-                      // units, not a change of price.
-                      onChange={e => setForm(f => {
-                        const on = e.target.checked;
-                        const v = parseFloat(f.price);
-                        return {
-                          ...f,
-                          priceIncludesTax: on,
-                          price: isNaN(v) ? f.price
-                            : String(on ? toGross(v) : taxBreakdown(v).net),
-                        };
-                      })}
-                      className="accent-dark"
-                    />
-                    <span className="text-xs uppercase tracking-widest">{t('admin.modal.priceIncludesTax')}</span>
-                  </label>
-                  {form.priceIncludesTax && (() => {
-                    const gross = parseFloat(form.price);
-                    if (isNaN(gross) || gross <= 0) {
-                      return <p className="text-xs text-muted mt-1">{t('admin.modal.priceTaxHint')}</p>;
-                    }
-                    const { net, iva, total } = taxBreakdown(gross);
-                    return (
-                      <div className="text-xs text-muted mt-1 space-y-0.5">
-                        <p>
-                          {t('admin.modal.priceNet')}: <span className="font-medium text-dark">${formatMoney(net)} MXN</span>
-                          {' '}+ {t('admin.modal.priceIva')} ${formatMoney(iva)} = <span className="font-medium text-dark">${formatMoney(total)} MXN</span>
-                        </p>
-                        {form.material === 'GOLD' && (
-                          <p>{t('admin.modal.priceGoldNote', { net: formatMoney(net) })}</p>
-                        )}
-                      </div>
-                    );
-                  })()}
-                </>
+                <p className="text-xs text-muted mt-1">{t('admin.modal.priceBeforeTax')}</p>
               )}
             </div>
             {/* Initial stock only when creating; existing items manage stock via the control below. */}
@@ -1963,7 +1840,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
             </div>
             {form.pricingFormula !== 'NONE' && (() => {
               const cfg = PRICING_FACTORS[form.pricingFormula as Exclude<PricingFormula, 'NONE'>];
-              const perGram = cfg.metal === 'gold' ? metalPrices?.goldMxnPerGram : metalPrices?.silverMxnPerGram;
+              const perGram = cfg.metal === 'gold' ? metalPrices?.goldCadPerGram : metalPrices?.silverCadPerGram;
               if (perGram == null) {
                 return <p className="text-xs text-muted mt-1">{t('admin.modal.dynamicPriceUnavailable')}</p>;
               }
@@ -1971,30 +1848,21 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
               const w = parseFloat(form.pricingWork) || 0;
               const m = parseFloat(form.pricingMargin) || 0;
               const wholesale = (perGram * cfg.factor + w) * grams;
-              const computed = Math.ceil(wholesale * (1 + m / 100) / 10) * 10;
+              const computed = Math.ceil(wholesale * (1 + m / 100));
               return (
                 <div className="text-xs text-muted mt-1 space-y-0.5">
                   <p>
-                    {t('admin.modal.dynamicWholesalePreview')}: <span className="font-medium text-dark">${formatMoney(wholesale)} MXN</span>
-                    {' '}({perGram.toFixed(2)} MXN/g × {cfg.factor} + {w}) × {grams} g
+                    {t('admin.modal.dynamicWholesalePreview')}: <span className="font-medium text-dark">${formatMoney(wholesale)} CAD</span>
+                    {' '}({perGram.toFixed(2)} CAD/g × {cfg.factor} + {w}) × {grams} g
                   </p>
                   <p>
-                    {t('admin.modal.dynamicPricePreview')}: <span className="font-medium text-dark">${formatMoney(computed)} MXN</span>
+                    {t('admin.modal.dynamicPricePreview')}: <span className="font-medium text-dark">${formatMoney(computed)} CAD</span>
                     {' '}(+{m}%)
                   </p>
                 </div>
               );
             })()}
           </div>
-          <label className="flex items-center gap-3 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={form.usmcaQualified}
-              onChange={e => setForm(f => ({ ...f, usmcaQualified: e.target.checked }))}
-              className="accent-dark"
-            />
-            <span className="text-xs uppercase tracking-widest">{t('admin.modal.usmcaQualified')}</span>
-          </label>
           <div>
             <label className="block text-xs uppercase tracking-widest mb-2">{t('admin.modal.categories')}</label>
             {allCategories.length === 0 ? (
@@ -2530,7 +2398,6 @@ function AdminProducts() {
                     {incomplete && <span className="text-[10px] uppercase tracking-widest border border-amber-400 text-amber-600 px-1.5 py-0.5">{t('admin.products.incomplete')}</span>}
                     {!!item.discountPercent && <span className="text-[10px] uppercase tracking-widest border border-gold text-gold px-1.5 py-0.5">-{item.discountPercent}%</span>}
                     {item.material && <span className="text-[10px] uppercase tracking-widest border border-border text-muted px-1.5 py-0.5">{item.material}</span>}
-                    {item.usmcaQualified && <span className="text-[10px] uppercase tracking-widest border border-green-600 text-green-700 px-1.5 py-0.5">USMCA</span>}
                   </div>
                   <p className="text-xs text-muted">{item.categories.map(c => pickLocale(c.nameEn, c.nameFr, c.nameEs, i18n.language)).join(', ')} · {item.discountPercent ? `$${formatMoney(Number(item.price) * (1 - item.discountPercent / 100))} ` : ''}<span className={item.discountPercent ? 'line-through' : ''}>${formatMoney(item.price)}</span> · {item.stock} {t('admin.products.inStock')}</p>
                   <p className="text-xs text-muted">
@@ -4234,18 +4101,12 @@ function VerboseRow({
               <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.address')}</p>
               <p>{u.addressLine1}{u.addressLine2 ? `, ${u.addressLine2}` : ''}</p>
             </div>
-            {u.colonial && (
-              <div>
-                <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.colonial')}</p>
-                <p>{u.colonial}</p>
-              </div>
-            )}
             <div>
               <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.city')}</p>
               <p>{u.city}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.state')}</p>
+              <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('auth.province')}</p>
               <p>{u.state}</p>
             </div>
             <div>
@@ -4255,10 +4116,6 @@ function VerboseRow({
             <div>
               <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.phone')}</p>
               <p>{u.phoneNumber}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.country')}</p>
-              <p>{u.country?.replace('_', ' ')}</p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-widest text-muted mb-1">{t('admin.detail.joined')}</p>
@@ -4744,8 +4601,10 @@ function AdminStats() {
       return b.totalSales - a.totalSales;
     });
 
-  const STRIPE_RATE = 0.036; // 3.6% — Stripe Mexico (MXN)
-  const STRIPE_FLAT = 3.00;  // MXN $3.00 flat fee per transaction
+  // Stripe Canada, domestic cards. International cards add 0.8 %, and a card in
+  // another currency a further 2 % — treat this as a floor, not an exact figure.
+  const STRIPE_RATE = 0.029; // 2.9 %
+  const STRIPE_FLAT = 0.30;  // CAD $0.30 per transaction
   const stripeFee = (amount: number, orders: number) =>
     amount * STRIPE_RATE + orders * STRIPE_FLAT;
 
@@ -5048,10 +4907,17 @@ function AdminSettings() {
     finally { setToggling(false); }
   }
 
-  async function handleMsiToggle() {
+  async function handleGstHstToggle() {
     if (!settings) return;
     setToggling(true);
-    try { setSettings(await api.admin.settings.setMsi(!settings.msiEnabled)); }
+    try { setSettings(await api.admin.settings.setGstHstRegistered(!settings.gstHstRegistered)); invalidatePublicSettings(); }
+    finally { setToggling(false); }
+  }
+
+  async function handleQstToggle() {
+    if (!settings) return;
+    setToggling(true);
+    try { setSettings(await api.admin.settings.setQstRegistered(!settings.qstRegistered)); invalidatePublicSettings(); }
     finally { setToggling(false); }
   }
 
@@ -5153,23 +5019,44 @@ function AdminSettings() {
             )}
           </div>
 
-          {/* MSI toggle */}
-          <div className="flex items-center justify-between border border-border p-4">
-            <div className="flex items-center gap-3">
-              <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${settings.msiEnabled ? 'bg-green-500' : 'bg-red-400'}`} />
-              <span className="text-sm">{settings.msiEnabled ? t('admin.settings.msiActive') : t('admin.settings.msiDisabled')}</span>
+          {/* Sales tax registration */}
+          <div className="border border-border p-4 space-y-3">
+            <p className="text-xs uppercase tracking-widest text-muted">{t('admin.settings.taxTitle')}</p>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${settings.gstHstRegistered ? 'bg-green-500' : 'bg-red-400'}`} />
+                <span className="text-sm">{settings.gstHstRegistered ? t('admin.settings.gstHstOn') : t('admin.settings.gstHstOff')}</span>
+              </div>
+              <button
+                onClick={handleGstHstToggle}
+                disabled={toggling}
+                className={`text-xs uppercase tracking-widest border px-4 py-2 transition-colors disabled:opacity-50 cursor-pointer ${
+                  settings.gstHstRegistered
+                    ? 'border-red-300 text-red-500 hover:border-red-500'
+                    : 'border-dark bg-dark text-white hover:bg-gold hover:border-gold'
+                }`}
+              >
+                {toggling ? '...' : settings.gstHstRegistered ? t('admin.settings.disable') : t('admin.settings.enable')}
+              </button>
             </div>
-            <button
-              onClick={handleMsiToggle}
-              disabled={toggling}
-              className={`text-xs uppercase tracking-widest border px-4 py-2 transition-colors disabled:opacity-50 cursor-pointer ${
-                settings.msiEnabled
-                  ? 'border-red-300 text-red-500 hover:border-red-500'
-                  : 'border-dark bg-dark text-white hover:bg-gold hover:border-gold'
-              }`}
-            >
-              {toggling ? '...' : settings.msiEnabled ? t('admin.settings.disable') : t('admin.settings.enable')}
-            </button>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${settings.qstRegistered ? 'bg-green-500' : 'bg-red-400'}`} />
+                <span className="text-sm">{settings.qstRegistered ? t('admin.settings.qstOn') : t('admin.settings.qstOff')}</span>
+              </div>
+              <button
+                onClick={handleQstToggle}
+                disabled={toggling}
+                className={`text-xs uppercase tracking-widest border px-4 py-2 transition-colors disabled:opacity-50 cursor-pointer ${
+                  settings.qstRegistered
+                    ? 'border-red-300 text-red-500 hover:border-red-500'
+                    : 'border-dark bg-dark text-white hover:bg-gold hover:border-gold'
+                }`}
+              >
+                {toggling ? '...' : settings.qstRegistered ? t('admin.settings.disable') : t('admin.settings.enable')}
+              </button>
+            </div>
+            <p className="text-xs text-muted">{t('admin.settings.taxHint')}</p>
           </div>
 
           {/* Stripe mode toggle (test / live) */}
@@ -5202,7 +5089,7 @@ function AdminSettings() {
             </p>
           </div>
 
-          {/* Shipping fees (MXN) */}
+          {/* Shipping fees (CAD) */}
           {shipForm && (
             <form onSubmit={handleShippingSave} className="border border-border p-4 space-y-4">
               <p className="text-xs uppercase tracking-widest text-muted">{t('admin.settings.shippingTitle')}</p>

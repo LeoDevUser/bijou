@@ -57,10 +57,8 @@ export interface ItemView {
   nameEn: string | null;
   nameFr: string | null;
   nameEs: string | null;
-  /** Net price — the taxable base. IVA is added per order at checkout. */
+  /** CAD, before tax — sales tax is added per order at checkout. */
   price: number;
-  /** The admin typed this item's static prices with IVA already applied. */
-  priceIncludesTax: boolean;
   labels: LabelView[];
   categories: CategoryView[];
   descriptionEn: string | null;
@@ -70,7 +68,6 @@ export interface ItemView {
   sizes: ItemSizeView[];
   discountPercent: number | null;
   material: JewelryMaterial | null;
-  usmcaQualified: boolean;
   weightGrams: number;
   pricingFormula: PricingFormula | null;
   pricingWork: number | null;
@@ -155,15 +152,16 @@ export type OrderStatus =
   | 'DELIVERED'
   | 'CANCELLED';
 
-export type Country = 'CANADA' | 'UNITED_STATES' | 'MEXICO';
+export type Country = 'CANADA';
+/** Display currency. Prices are stored and charged in CAD; USD and MXN are converted for display. */
 export type Currency = 'CAD' | 'USD' | 'MXN';
 
 export interface OrderView {
   id: number;
   addressLine1: string;
   addressLine2: string | null;
-  colonial: string | null;
   city: string;
+  /** Province code, e.g. "QC". */
   state: string;
   postalCode: string;
   email: string;
@@ -175,39 +173,13 @@ export interface OrderView {
   createdAt: string;
   status: OrderStatus;
   country: Country;
-  installments: number | null;
-  oxxo: boolean;
-  bankTransfer: boolean;
-  dutyAmount: number | null;
-  taxAmount: number | null;
-  handlingFee: number | null;
+  /** GST, or HST in participating provinces (CAD). */
+  gstHstAmount: number | null;
+  /** Quebec sales tax (CAD); zero outside Quebec. */
+  qstAmount: number | null;
   shippingFee: number | null;
-  facturaUrl: string | null;
-  facturaRequested: boolean;
-  cfdiUso: string | null;
-  rfc: string | null;
-  regimenFiscal: string | null;
   /** Admin views only. */
   storeShares: StoreShare[] | null;
-}
-
-export interface CfdiUsoOption {
-  code: string;
-  description: string;
-}
-
-export interface RegimenFiscalOption {
-  name: string;
-  code: string;
-  description: string;
-  fisica: boolean;
-  moral: boolean;
-  usos: string[];
-}
-
-export interface FiscalCatalog {
-  regimenes: RegimenFiscalOption[];
-  usos: CfdiUsoOption[];
 }
 
 export type JewelryMaterial = 'SILVER' | 'GOLD' | 'STEEL' | 'OTHER';
@@ -221,15 +193,13 @@ export interface ItemRequest {
   descriptionEn: string;
   descriptionFr: string;
   descriptionEs: string;
-  /** Sent as typed; the backend strips IVA when priceIncludesTax is set. */
+  /** CAD, before tax. */
   price: number;
-  priceIncludesTax: boolean;
   stock: number;
   categoryIds: number[];
   labelIds: number[];
   discountPercent: number | null;
   material: JewelryMaterial;
-  usmcaQualified: boolean;
   weightGrams: number;
   pricingFormula: PricingFormula | null;
   pricingWork: number | null;
@@ -262,7 +232,6 @@ export interface VerboseClient {
   email: string;
   addressLine1: string;
   addressLine2: string | null;
-  colonial: string | null;
   city: string;
   state: string;
   postalCode: string;
@@ -274,22 +243,15 @@ export interface VerboseClient {
   stripeCustomerId: string | null;
   nbSuccessfulOrders: number;
   moneySpent: number;
-  rfc: string | null;
-  regimenFiscal: string | null;
 }
 
+/** Checkout quote, in CAD. Taxes are zero until a province is chosen. */
 export interface TaxPreview {
   subtotal: number;
-  dutyAmount: number;
-  taxAmount: number;
-  handlingFee: number;
   shippingFee: number;
+  gstHstAmount: number;
+  qstAmount: number;
   total: number;
-  /**
-   * IVA on the cart's gold pieces — what requesting a factura saves, or what it
-   * already saved when one is requested. Zero when the cart holds no gold.
-   */
-  goldIvaWaivable: number;
 }
 
 export interface CartItem {
@@ -506,20 +468,23 @@ export interface ThemeConfig {
 export interface AppSettings {
   smtpRelayEnabled: boolean;
   disabledReason: string | null;
-  msiEnabled: boolean;
   stripeLiveMode: boolean;
   stripeLiveConfigured: boolean;
+  /** CAD. Extended = the territories (YT, NT, NU). */
   standardShippingFee: number;
   extendedShippingFee: number;
   freeShippingThreshold: number;
+  gstHstRegistered: boolean;
+  qstRegistered: boolean;
 }
 
 /** Storefront-visible slice of AppSettings (GET /public/settings). */
 export interface PublicSettings {
-  msiEnabled: boolean;
   standardShippingFee: number;
   extendedShippingFee: number;
   freeShippingThreshold: number;
+  gstHstRegistered: boolean;
+  qstRegistered: boolean;
 }
 
 export interface StripeConfig {

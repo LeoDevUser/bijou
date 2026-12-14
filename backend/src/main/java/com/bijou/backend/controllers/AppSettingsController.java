@@ -43,9 +43,14 @@ public class AppSettingsController {
         return ResponseEntity.ok(appSettingsService.setRelayEnabled(req.enabled()));
     }
 
-    @PatchMapping("/${ADMIN_PAGE}/settings/msi")
-    public ResponseEntity<AppSettingsView> toggleMsi(@RequestBody AppSettingsToggleRequest req) {
-        return ResponseEntity.ok(appSettingsService.setMsiEnabled(req.enabled()));
+    @PatchMapping("/${ADMIN_PAGE}/settings/gst-hst")
+    public ResponseEntity<AppSettingsView> toggleGstHst(@RequestBody AppSettingsToggleRequest req) {
+        return ResponseEntity.ok(appSettingsService.setGstHstRegistered(req.enabled()));
+    }
+
+    @PatchMapping("/${ADMIN_PAGE}/settings/qst")
+    public ResponseEntity<AppSettingsView> toggleQst(@RequestBody AppSettingsToggleRequest req) {
+        return ResponseEntity.ok(appSettingsService.setQstRegistered(req.enabled()));
     }
 
     @PatchMapping("/${ADMIN_PAGE}/settings/stripe-mode")

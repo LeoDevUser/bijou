@@ -39,15 +39,15 @@ public class Order {
     @Column(updatable = false, nullable = false)
     private LocalDateTime createdAt;
     @Column(nullable = false)
+    /** CAD, tax and shipping included. */
     private BigDecimal totalPrice;
     @Column(nullable = false)
     private String addressLine1;
     @Column
     private String addressLine2;
-    @Column
-    private String colonial;
     @Column(nullable = false)
     private String city;
+    /** Province code, e.g. "QC" — see {@link Province}. */
     @Column(nullable = false)
     private String state;
     @Column(nullable = false)
@@ -65,37 +65,14 @@ public class Order {
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Country country;
-    private Integer installments;
-    private boolean oxxo;
-    private boolean bankTransfer;
+    /** GST, or HST in participating provinces (CAD). */
     @Column
-    private BigDecimal dutyAmount;
+    private BigDecimal gstHstAmount;
+    /** Quebec sales tax (CAD); zero outside Quebec. */
     @Column
-    private BigDecimal taxAmount;
-    @Column
-    private BigDecimal handlingFee;
+    private BigDecimal qstAmount;
     @Column
     private BigDecimal shippingFee;
-    @Column
-    private String facturaUrl;
-    @Column
-    private String facturaId;
-    // Whether the client requested a factura (CFDI) for this order at checkout.
-    @Column(nullable = false)
-    private boolean facturaRequested;
-    // Uso de CFDI chosen for this order — only set when facturaRequested is true.
-    @Column
-    @Enumerated(EnumType.STRING)
-    private CfdiUso cfdiUso;
-    // Fiscal identity snapshotted onto the order at checkout, so the factura reflects
-    // the RFC / régimen as they were when the order was placed even if the client later
-    // changes them. Only set when facturaRequested is true. The live values also live on
-    // the Client (reused to prefill future orders).
-    @Column
-    private String rfc;
-    @Column
-    @Enumerated(EnumType.STRING)
-    private RegimenFiscal regimenFiscal;
 
     @PrePersist
     protected void onCreate(){

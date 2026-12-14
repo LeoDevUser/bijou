@@ -42,11 +42,11 @@ public class AdminSeeder implements ApplicationRunner {
             .city("N/A")
             .state("N/A")
             .postalCode("N/A")
-            .country(Country.MEXICO)
+            .country(Country.CANADA)
             .phoneNumber("N/A")
             .role(Role.ADMIN)
             .store(Store.K)
-            .language(Language.ES)
+            .language(Language.FR)
             .build();
 
         clientRepository.save(admin);

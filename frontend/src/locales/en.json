@@ -89,49 +89,16 @@
     "address": "Shipping Address",
     "useSavedAddress": "Use Saved Address",
     "enterNewAddress": "Enter Different Address",
-    "country": "Country",
     "currency": "Currency",
     "placeOrder": "Place Order",
     "processing": "Processing...",
     "orderSummary": "Order Summary",
     "error": "Something went wrong. Please try again.",
-    "currencyNotice": "Prices in USD and CAD are estimates. All transactions are processed in MXN at the exchange rate applied by Stripe at the time of payment. Your bank may charge additional foreign transaction fees.",
-    "duty": "Import Duty",
-    "tax": "Tax",
-    "handling": "International Handling",
-    "taxedSubtotal": "Subtotal (incl. taxes)",
-    "tooltip": {
-      "dutyUs": "Customs duty for U.S. shipments: material-based rate + 15% Section 122 surcharge on non-USMCA items. A 3% buffer is added to cover exchange rate fluctuations.",
-      "dutyCa": "8.5% MFN customs duty on non-USMCA items. A 3% buffer is added to cover exchange rate fluctuations.",
-      "taxMx": "16% IVA applies to silver and steel jewelry. Gold jewelry is exempt only when you request a factura (CFDI); without one it is taxed at 16% like any other piece.",
-      "taxCa": "13% GST/HST applied on the duty-inclusive value of your order.",
-      "handling": "This fee covers the guaranteed pre-payment of all border duties and taxes. By paying this now, your package will clear customs automatically with no additional bills or delays upon delivery."
-    },
-    "msi": {
-      "title": "Installment Plans",
-      "planCol": "Plan",
-      "cashCol": "Pay in Full",
-      "totalRow": "Total",
-      "monthlyRow": "Per Month",
-      "feeRow": "Fee",
-      "contado": "Pay in Full",
-      "months": "{{n}} months",
-      "summary": "Total: ${{total}} MXN · {{n}} payments of ${{monthly}} MXN",
-      "badge": "{{n}}-month installments"
-    },
+    "currencyNotice": "Prices in USD and MXN are estimates. All transactions are processed in Canadian dollars (CAD); your bank may convert the charge at its own exchange rate.",
     "shippingFee": "Shipping",
     "freeShipping": "Free",
-    "factura": {
-      "request": "Request a factura (CFDI)",
-      "notice": "Your RFC and tax regime will be saved for future orders. The factura will be emailed to you once your order is confirmed.",
-      "rfc": "RFC",
-      "regimen": "Tax Regime",
-      "uso": "CFDI Use",
-      "goldPrompt": "This order includes gold jewelry. Gold is IVA-exempt only against a factura — tick the box above and the {{amount}} of IVA on those pieces comes off your total.",
-      "goldWaived": "Gold jewelry is IVA-exempt against a factura: {{amount}} has been taken off this order."
-    },
-    "goldExemptNote": "Excludes {{amount}} of IVA on gold jewelry, exempt because you requested a factura.",
-    "goldTaxedNote": "Includes {{amount}} of IVA on gold jewelry. Request a factura above and it is exempt."
+    "canadaOnly": "We ship within Canada only.",
+    "taxesOnceProvince": "Sales taxes are calculated once you select your province."
   },
   "payment": {
     "title": "Payment",
@@ -139,23 +106,13 @@
     "pay": "Pay Now",
     "processing": "Processing...",
     "error": "Payment failed. Please try again.",
-    "msiPlan": "Plan: {{n}} months · ${{monthly}} MXN/month",
-    "oxxo": {
-      "pending": "OXXO voucher ready.",
-      "instructions": "Use the voucher shown above to pay at any OXXO store. Your order will be confirmed once payment is received."
-    },
-    "bankTransfer": {
-      "pending": "Bank transfer instructions ready.",
-      "instructions": "Use the account details shown above to complete your transfer. Your order will be confirmed once the funds arrive (usually 1–3 business days).",
-      "viewOrders": "View My Orders"
-    },
     "or": "or"
   },
   "auth": {
     "login": "Sign In",
     "loginSubtitle": "Welcome back",
     "register": "Create Account",
-    "registerSubtitle": "Join Bijou Monde",
+    "registerSubtitle": "Join Vesa Bijoux",
     "email": "Email Address",
     "password": "Password",
     "firstName": "First Name",
@@ -163,8 +120,6 @@
     "address": "Address",
     "addressLine1": "Street Address",
     "addressLine2": "Apt, Suite, Unit",
-    "colonial": "Neighborhood / Colonia",
-    "state": "State",
     "province": "Province",
     "phoneNumber": "Phone Number",
     "city": "City",
@@ -194,10 +149,6 @@
     "tracking": "Tracking",
     "pay": "Pay Now",
     "cancel": "Cancel Order",
-    "oxxo": {
-      "label": "Pay at OXXO",
-      "instructions": "Take your order to any OXXO store and pay with the voucher sent to your email."
-    },
     "status": {
       "AWAITING_PAYMENT": "Awaiting Payment",
       "PROCESSING": "Processing",
@@ -213,7 +164,7 @@
   },
   "admin": {
     "title": "Admin",
-    "subtitle": "Bijou Monde management console",
+    "subtitle": "Vesa Bijoux management console",
     "tabs": {
       "orders": "Orders",
       "products": "Products",
@@ -231,30 +182,17 @@
     },
     "orders": {
       "allStatuses": "All Statuses",
-      "allCountries": "All Countries",
       "empty": "No orders found.",
       "changeStatus": "Change Status",
       "setTracking": "Tracking Number",
       "trackingPlaceholder": "Enter tracking number",
       "save": "Save",
-      "factura": "Factura",
-      "viewFactura": "View PDF",
-      "uploadFactura": "Upload Factura",
-      "replaceFactura": "Replace Factura",
-      "sendFactura": "Send to Client",
-      "facturaSent": "Sent!",
-      "facturaRequested": "Factura Requested",
-      "rfc": "RFC",
-      "regimen": "Regime",
-      "uso": "CFDI Use"
+      "allProvinces": "All provinces"
     },
     "detail": {
       "address": "Address",
-      "colonial": "Neighborhood / Colonia",
       "city": "City",
-      "state": "State / Province",
       "postalCode": "Postal Code",
-      "country": "Country",
       "phone": "Phone",
       "tracking": "Tracking",
       "items": "Items",
@@ -306,7 +244,6 @@
       "newHeading": "New variant",
       "originalHeading": "Original — this product",
       "firstHint": "Adding a variant turns this product's current values into a variant too. Name it, then add the new one.",
-      "withTaxSuffix": "(IVA incl.)",
       "media": "Variant images",
       "mediaHint": "Optional. Leave empty and this variant shows the product's images.",
       "mediaInherited": "No images of its own — showing the product's:",
@@ -330,7 +267,7 @@
       "stripeFee": "Stripe ~${{amount}}",
       "taxes": "Taxes & fees ${{amount}}",
       "stripeNet": "Net ~${{amount}}",
-      "stripeNote": "* Stripe fees estimated at 3.6% + $3.00 MXN/transaction.",
+      "stripeNote": "* Stripe fees estimated at 2.9% + $0.30 CAD/transaction (domestic cards).",
       "materialTitle": "Sales by Metal",
       "materialNote": "All-time, across paid orders. Gold split by karat; grams are total weight sold.",
       "metalGold10k": "10k Gold",
@@ -360,7 +297,6 @@
       "materialSteel": "Steel (HTS 7117.19)",
       "materialOther": "Other (HTS 7119.00)",
       "weight": "Weight",
-      "usmcaQualified": "USMCA Qualified (0% duty)",
       "image": "Image",
       "media": "Media",
       "addMedia": "Upload",
@@ -376,14 +312,9 @@
       "dynamicMargin": "Margin (m, % markup)",
       "dynamicPricePreview": "Today's computed price",
       "dynamicPriceUnavailable": "Metal price feed unavailable — the fixed price will be used until it recovers.",
-      "dynamicWork": "Work (w, MXN/g)",
+      "dynamicWork": "Work (w, CAD/g)",
       "dynamicWholesalePreview": "Wholesale (before markup)",
-      "priceWithTax": "Price (IVA included)",
-      "priceIncludesTax": "Price entered with 16% IVA",
-      "priceTaxHint": "Enter the price the client pays with IVA included; the taxable base is stored.",
-      "priceNet": "Taxable base",
-      "priceIva": "IVA",
-      "priceGoldNote": "Gold: a client who requests a factura pays the ${{net}} base — IVA is only charged without one."
+      "priceBeforeTax": "Price in CAD, before tax. Sales tax is added at checkout based on the customer's province."
     },
     "users": {
       "sortByMoney": "By Money Spent",
@@ -563,8 +494,6 @@
       "title": "Email / SMTP Relay",
       "relayActive": "Relay active",
       "relayDisabled": "Relay disabled",
-      "msiActive": "MSI installments enabled",
-      "msiDisabled": "MSI installments disabled",
       "disable": "Disable",
       "enable": "Enable",
       "reasons": {
@@ -575,9 +504,9 @@
       "quotaRemaining": "{{count}} remaining",
       "quotaError": "Could not fetch quota from Brevo",
       "quotaLoading": "Loading quota...",
-      "shippingTitle": "Shipping fees (MXN)",
-      "shippingStandard": "Standard zone",
-      "shippingExtended": "Extended zone",
+      "shippingTitle": "Shipping fees (CAD)",
+      "shippingStandard": "Provinces",
+      "shippingExtended": "Territories",
       "shippingThreshold": "Free over",
       "shippingSave": "Save",
       "shippingSaved": "Saved",
@@ -587,7 +516,13 @@
       "stripeSwitchTest": "Back to test",
       "stripeTestHint": "Test mode — no real money moves. Cards are Stripe test cards.",
       "stripeLiveWarning": "Live mode is active. Real cards are charged real money.",
-      "stripeLiveNotConfigured": "Live mode unavailable: no live Stripe key is configured on the server."
+      "stripeLiveNotConfigured": "Live mode unavailable: no live Stripe key is configured on the server.",
+      "taxTitle": "Sales tax registration",
+      "gstHstOn": "Registered for GST/HST — charged at checkout",
+      "gstHstOff": "Not registered for GST/HST — not charged",
+      "qstOn": "Registered for QST — charged on Quebec orders",
+      "qstOff": "Not registered for QST — not charged",
+      "taxHint": "Turn these on only once the business is registered. A small supplier (under $30,000 in sales over four consecutive quarters) doesn't have to register and must not charge these taxes."
     },
     "stock": {
       "current": "Current stock",
@@ -670,43 +605,43 @@
     "title": "Frequently Asked Questions",
     "q1": {
       "q": "Are the materials authentic?",
-      "a": "Absolutely. At Bijou Monde we work with real materials: .925 Sterling Silver, 10K and 14K gold with a purity hallmark, and 316L surgical stainless steel — resistant and hypoallergenic.\n\nEvery piece is carefully selected to offer you quality, durability, and safety in what you wear."
+      "a": "Absolutely. At Vesa Bijoux we work with real materials: .925 Sterling Silver, 10K and 14K gold with a purity hallmark, and 316L surgical stainless steel — resistant and hypoallergenic.\n\nEvery piece is carefully selected to offer you quality, durability, and safety in what you wear."
     },
     "q2": {
-      "q": "Do you ship throughout Mexico?",
-      "a": "Yes, we ship to every state in Mexico with insured carriers and real-time tracking. Estimated delivery is 2 to 5 business days once your order is processed. We do not currently offer international shipping."
+      "q": "Do you ship across Canada?",
+      "a": "Yes, we ship to every province and territory with tracked carriers. Delivery usually takes 2 to 7 business days once your order is processed (longer in the territories). We do not currently ship outside Canada."
     },
     "q3": {
       "q": "How do I know my ring size?",
       "chartLink": "View Size Guide",
-      "a": "At Bijou Monde we want your piece to fit perfectly from the very first moment. To find your ideal size, we recommend following our Size Guide, where you can use two simple and accurate methods:\n\n• Diameter method: Use a ring that fits you well and measure its inner diameter with a millimeter ruler.\n• Consult the chart: Compare the measurement in millimeters with our equivalence table to identify your size.\n\nTip: If you are between two sizes, we recommend choosing the larger one for greater comfort, especially for thicker designs."
+      "a": "At Vesa Bijoux we want your piece to fit perfectly from the very first moment. To find your ideal size, we recommend following our Size Guide, where you can use two simple and accurate methods:\n\n• Diameter method: Use a ring that fits you well and measure its inner diameter with a millimeter ruler.\n• Consult the chart: Compare the measurement in millimeters with our equivalence table to identify your size.\n\nTip: If you are between two sizes, we recommend choosing the larger one for greater comfort, especially for thicker designs."
     },
     "q4": {
       "q": "Do prices include taxes?",
-      "a": "Applicable VAT (IVA, 16%) is calculated and itemized at checkout before you confirm payment. Gold jewelry is exempt from IVA only when you request a factura (CFDI) at checkout; without one it is taxed at the standard 16%. Since all shipments are domestic, there are no customs fees or import duties."
+      "a": "Prices are shown before tax. Any applicable sales taxes (GST/HST, plus QST on orders shipped to Quebec) are calculated from your province and itemized at checkout before you confirm payment. All orders ship within Canada, so there are no customs fees or import duties."
     },
     "q5": {
       "q": "What payment methods do you accept?",
-      "a": "We accept a range of secure payment methods, all processed through Stripe with buyer protection and bank-level data encryption:\n• Credit and debit cards (Visa, Mastercard, and other major cards)\n• Digital wallets (Apple Pay and Google Pay)\n• Bank transfer (SPEI)\n• Cash at any OXXO store (for orders under $10,000 MXN)"
+      "a": "We accept secure payment methods, all processed through Stripe with buyer protection and bank-level data encryption:\n• Credit and debit cards (Visa, Mastercard, American Express, and other major cards)\n• Digital wallets (Apple Pay and Google Pay)"
     },
     "q7": {
       "q": "How do I care for my jewelry?",
       "careLink": "View Care Guide",
-      "a": "Caring for your Bijou Monde pieces is simpler than it seems.\n\nTo keep their shine and appearance for longer, we recommend:\n• Cleaning them occasionally with a soft cloth\n• Avoiding contact with perfumes, creams, and chemicals\n• Removing them before bathing, swimming, or exercising\n• Storing them in a dry place and separated to avoid scratches\n\nWith these basic steps, your jewelry will stay in excellent condition and ready to wear every day."
+      "a": "Caring for your Vesa Bijoux pieces is simpler than it seems.\n\nTo keep their shine and appearance for longer, we recommend:\n• Cleaning them occasionally with a soft cloth\n• Avoiding contact with perfumes, creams, and chemicals\n• Removing them before bathing, swimming, or exercising\n• Storing them in a dry place and separated to avoid scratches\n\nWith these basic steps, your jewelry will stay in excellent condition and ready to wear every day."
     },
     "q6": {
       "q": "Do pieces tarnish or lose their shine?",
-      "a": "Like any jewelry, our pieces may show slight changes with wear and time. Materials like silver can darken, and the shine of gold or steel may soften slightly depending on daily use.\n\nThe good news is that this can be easily prevented and maintained.\n\nTo keep your pieces in top condition, we recommend:\n• Avoiding contact with perfumes, creams, and chemicals such as chlorine\n• Removing them before bathing or exercising\n• Storing them in a dry place, separate from other pieces\n• Cleaning them occasionally with a soft cloth\n\nWith these simple steps, your Bijou Monde jewelry can maintain its shine and elegance for much longer.\n\nBecause it's not just about having a piece of jewelry… it's about keeping it flawless every time you choose to wear it."
+      "a": "Like any jewelry, our pieces may show slight changes with wear and time. Materials like silver can darken, and the shine of gold or steel may soften slightly depending on daily use.\n\nThe good news is that this can be easily prevented and maintained.\n\nTo keep your pieces in top condition, we recommend:\n• Avoiding contact with perfumes, creams, and chemicals such as chlorine\n• Removing them before bathing or exercising\n• Storing them in a dry place, separate from other pieces\n• Cleaning them occasionally with a soft cloth\n\nWith these simple steps, your Vesa Bijoux jewelry can maintain its shine and elegance for much longer.\n\nBecause it's not just about having a piece of jewelry… it's about keeping it flawless every time you choose to wear it."
     }
   },
   "shipping": {
     "title": "Shipping Policy",
     "s1": {
       "title": "Shipping Coverage",
-      "intro": "At Bijou Monde we ship throughout Mexico, with coverage in:",
-      "i1": "Standard zone: Mexico City and most of the country",
-      "i2": "Extended zone: the peninsulas and south/southeast (Baja California, Baja California Sur, Sonora, Chihuahua, Chiapas, Guerrero, Oaxaca, Quintana Roo, and Yucatán)",
-      "note": "We work with trusted carriers such as DHL, FedEx, and Estafeta, ensuring security, tracking, and reliability on every shipment."
+      "intro": "At Vesa Bijoux we ship across Canada:",
+      "i1": "Provinces: standard shipping rate",
+      "i2": "Territories (Yukon, Northwest Territories, and Nunavut): extended shipping rate",
+      "note": "We work with trusted carriers, ensuring security, tracking, and reliability on every shipment."
     },
     "s2": {
       "title": "Processing Times",
@@ -716,19 +651,19 @@
     },
     "s3": {
       "title": "Delivery Times",
-      "mx": {
-        "title": "Mexico",
-        "i1": "Express: 1 to 2 business days",
-        "i2": "Standard: 2 to 5 business days"
-      },
-      "note": "Delivery may take longer in extended zones or during periods of high demand."
+      "note": "Delivery may take longer in remote areas or during periods of high demand.",
+      "ca": {
+        "title": "Canada",
+        "i1": "Provinces: 2 to 7 business days",
+        "i2": "Territories: 5 to 12 business days"
+      }
     },
     "s4": {
       "title": "Shipping Costs",
-      "body": "Shipping cost is calculated automatically at checkout based on the destination state:",
-      "i1": "Standard zone: ${{standard}} MXN",
-      "i2": "Extended zone: ${{extended}} MXN",
-      "i3": "Free shipping on orders over ${{threshold}} MXN",
+      "body": "Shipping cost is calculated automatically at checkout based on the destination province or territory:",
+      "i1": "Provinces: ${{standard}} CAD",
+      "i2": "Territories: ${{extended}} CAD",
+      "i3": "Free shipping on orders over ${{threshold}} CAD",
       "i4": "Secure packaging and tracking number included",
       "note": "The exact amount is always shown at checkout before you confirm your order."
     },
@@ -738,7 +673,7 @@
     },
     "s7": {
       "title": "Shipment Security",
-      "intro": "At Bijou Monde, we take care of every detail:",
+      "intro": "At Vesa Bijoux, we take care of every detail:",
       "i1": "Secure and discreet packaging",
       "i2": "Protection against damage",
       "i3": "Pre-shipment verification"
@@ -749,12 +684,12 @@
     },
     "s9": {
       "title": "Lost or Damaged Package",
-      "body": "In the event of an incident, an investigation process will be initiated with the carrier. The resolution time will depend on the logistics provider. Bijou Monde will provide support throughout the process."
+      "body": "In the event of an incident, an investigation process will be initiated with the carrier. The resolution time will depend on the logistics provider. Vesa Bijoux will provide support throughout the process."
     },
     "s10": {
       "title": "Important Considerations",
       "i1": "Delivery times are estimates, not guarantees",
-      "i2": "External factors (weather, customs, logistics) may affect deliveries",
+      "i2": "External factors (weather, carrier delays, logistics) may affect deliveries",
       "i3": "During peak seasons, delivery times may increase"
     }
   },
@@ -763,7 +698,7 @@
     "updated": "Last updated: April 2026",
     "s1": {
       "title": "Identity of the Controller",
-      "body": "Bijou Monde is responsible for the processing of personal data collected through its website, social media, and contact channels."
+      "body": "Vesa Bijoux is responsible for the processing of personal data collected through its website, social media, and contact channels."
     },
     "s2": {
       "title": "Personal Data Collected",
@@ -783,15 +718,15 @@
     },
     "s6": {
       "title": "Data Protection",
-      "body": "Bijou Monde implements administrative, technical, and physical security measures to protect personal data against damage, loss, alteration, or unauthorized access."
+      "body": "Vesa Bijoux implements administrative, technical, and physical security measures to protect personal data against damage, loss, alteration, or unauthorized access."
     },
     "s7": {
-      "title": "ARCO Rights",
-      "body": "The user has the right to Access, Rectify, Cancel, or Object to the use of their personal data. To exercise these rights, the user must submit a request through the official contact channels."
+      "title": "Your Rights",
+      "body": "You may request access to or correction of your personal information, ask for it to be deleted, or withdraw your consent at any time by writing to contact@vesabijoux.ca."
     },
     "s8": {
       "title": "Changes to This Notice",
-      "body": "Bijou Monde reserves the right to modify this notice at any time. Updates will be published on the website."
+      "body": "Vesa Bijoux reserves the right to modify this notice at any time. Updates will be published on the website."
     },
     "s9": {
       "title": "Consent",
@@ -803,11 +738,11 @@
     "updated": "Last updated: April 2026",
     "s1": {
       "title": "General Information",
-      "body": "This document establishes the terms and conditions applicable to the use of the Bijou Monde website and the purchase of products offered through it. By accessing, browsing, or placing an order, the user expressly accepts these terms and conditions."
+      "body": "This document establishes the terms and conditions applicable to the use of the Vesa Bijoux website and the purchase of products offered through it. By accessing, browsing, or placing an order, the user expressly accepts these terms and conditions."
     },
     "s2": {
       "title": "Brand Identity",
-      "intro": "Bijou Monde is a brand dedicated to the commercialization of jewelry in:",
+      "intro": "Vesa Bijoux is a brand dedicated to the commercialization of jewelry in:",
       "i1": "10K and 14K gold (Italian and domestic)",
       "i2": "Sterling silver 925",
       "i3": "316 surgical stainless steel"
@@ -821,7 +756,7 @@
     },
     "s4": {
       "title": "Products and Pricing",
-      "body": "All prices are displayed in the currency selected at checkout (MXN, USD, or CAD) for your convenience. All transactions are processed in Mexican Pesos (MXN). If you pay in USD or CAD, the final charge will be converted to MXN at the exchange rate applied by Stripe at the time of payment. Your bank may also apply additional foreign transaction fees. Bijou Monde is not responsible for exchange rate fluctuations or bank-imposed fees. We reserve the right to modify prices at any time."
+      "body": "All prices are set and charged in Canadian dollars (CAD), before applicable sales taxes. Prices shown in USD or MXN are estimates for your convenience; your bank may apply its own exchange rate and fees."
     },
     "s5": {
       "title": "Orders and Payment",
@@ -832,35 +767,33 @@
       "intro": "The following payment methods are accepted, all processed securely through our payment provider (Stripe) with bank-level data encryption:",
       "i1": "Credit and debit cards (Visa, Mastercard, and other major cards)",
       "i2": "Digital wallets (Apple Pay and Google Pay)",
-      "i3": "Bank transfer via SPEI",
-      "i4": "Cash at any OXXO store (for orders under $10,000 MXN)",
-      "note": "All transactions are charged in Mexican Pesos (MXN). International cards may be subject to bank fees or foreign exchange charges, which are the customer's responsibility."
+      "note": "All transactions are charged in Canadian dollars (CAD). Cards issued outside Canada may be subject to bank fees or foreign exchange charges, which are the customer's responsibility."
     },
     "s7": {
       "title": "Billing",
-      "body": "Invoicing is available in accordance with Mexican tax legislation and applies primarily to payments made from Mexico. International customers will receive digital purchase receipts."
+      "body": "A receipt itemizing any applicable sales taxes is emailed with every order."
     },
     "s8": {
       "title": "Shipping",
-      "intro": "We ship throughout Mexico. Estimated delivery times are:",
-      "i1": "Standard zone: 2–5 business days",
-      "i2": "Extended zone: 3–7 business days",
-      "i3": "Times may be extended due to high demand or causes beyond Bijou Monde's control"
+      "intro": "We ship across Canada. Estimated delivery times are:",
+      "i1": "Provinces: 2–7 business days",
+      "i2": "Territories: 5–12 business days",
+      "i3": "Times may be extended due to high demand or causes beyond Vesa Bijoux's control"
     },
     "s9": {
       "title": "Shipping Scope",
-      "intro": "At this time, Bijou Monde ships only within Mexico:",
-      "i1": "Orders with a delivery address outside Mexico cannot be processed",
-      "i2": "Shipping cost depends on the destination state (standard or extended zone)",
-      "i3": "Free shipping on orders over ${{threshold}} MXN"
+      "intro": "At this time, Vesa Bijoux ships only within Canada:",
+      "i1": "Orders with a delivery address outside Canada cannot be processed",
+      "i2": "Shipping cost depends on the destination (provinces or territories)",
+      "i3": "Free shipping on orders over ${{threshold}} CAD"
     },
     "s10": {
       "title": "Returns and Exchanges",
-      "body": "We do not accept returns due to change of mind or on personalized products. Exchanges are accepted only for manufacturing defects. To request an exchange, report the defect within 24 hours of delivery. Bijou Monde will review and validate each case."
+      "body": "We do not accept returns due to change of mind or on personalized products. Exchanges are accepted only for manufacturing defects. To request an exchange, report the defect within 24 hours of delivery. Vesa Bijoux will review and validate each case."
     },
     "s11": {
       "title": "Warranty",
-      "intro": "Bijou Monde guarantees the authenticity of:",
+      "intro": "Vesa Bijoux guarantees the authenticity of:",
       "i1": "Gold",
       "i2": "Silver 925",
       "i3": "Stainless steel",
@@ -868,7 +801,7 @@
     },
     "s12": {
       "title": "Gold Investment",
-      "body": "Pieces from the \"Investment\" line are designed as a value preservation option. Bijou Monde does not guarantee financial returns, as the value of gold depends on international markets."
+      "body": "Pieces from the \"Investment\" line are designed as a value preservation option. Vesa Bijoux does not guarantee financial returns, as the value of gold depends on international markets."
     },
     "s13": {
       "title": "Wholesale",
@@ -876,14 +809,14 @@
     },
     "s14": {
       "title": "Limitation of Liability",
-      "intro": "Bijou Monde shall not be held liable for:",
-      "i1": "Additional charges at customs",
+      "intro": "Vesa Bijoux shall not be held liable for:",
+      "i1": "Delivery delays caused by an incorrect or incomplete address",
       "i2": "Shipping delays caused by third parties",
       "i3": "Misuse of products"
     },
     "s15": {
       "title": "Intellectual Property",
-      "body": "All content on this website — including images, text, logos, and designs — is the property of Bijou Monde and may not be reproduced, distributed, or used without our prior written consent."
+      "body": "All content on this website — including images, text, logos, and designs — is the property of Vesa Bijoux and may not be reproduced, distributed, or used without our prior written consent."
     },
     "s16": {
       "title": "Data Protection",
@@ -891,7 +824,7 @@
     },
     "s17": {
       "title": "Governing Law",
-      "body": "These terms are governed by the laws of the United Mexican States. For operations in Mexico, disputes may be brought before PROFECO. For international operations, the customer accepts the general conditions of international trade."
+      "body": "These terms are governed by the laws of the Province of Quebec and the federal laws of Canada applicable therein. Nothing in these terms limits the rights granted to consumers by the Quebec Consumer Protection Act."
     },
     "s18": {
       "title": "Changes to These Terms",
@@ -902,11 +835,11 @@
     "title": "About Us",
     "s1": {
       "title": "Excellence at the Heart of Mexico's Jewelry District",
-      "body": "Located in the prestigious Magno Centro Joyero of Guadalajara, Bijou Monde is a firm specializing in the selection and commercialization of high-end jewelry. Our operation is distinguished by a rigorous focus on material quality, offering exclusive pieces in Gold, Silver, and high-resistance Steel for a global audience seeking distinction and durability."
+      "body": "Located in the prestigious Magno Centro Joyero of Guadalajara, Vesa Bijoux is a firm specializing in the selection and commercialization of high-end jewelry. Our operation is distinguished by a rigorous focus on material quality, offering exclusive pieces in Gold, Silver, and high-resistance Steel for a global audience seeking distinction and durability."
     },
     "s2": {
       "title": "Our Proposition",
-      "body": "At Bijou Monde, we understand that jewelry is an investment in style and legacy. That is why we are not simply distributors; we are expert selectors. Every piece in our catalog has been chosen under strict standards of minimalist design and technical excellence, guaranteeing flawless finishes that meet the expectations of the most discerning international market."
+      "body": "At Vesa Bijoux, we understand that jewelry is an investment in style and legacy. That is why we are not simply distributors; we are expert selectors. Every piece in our catalog has been chosen under strict standards of minimalist design and technical excellence, guaranteeing flawless finishes that meet the expectations of the most discerning international market."
     }
   },
   "footer": {
@@ -926,5 +859,17 @@
       "privacy": "Privacy Policy",
       "terms": "Terms of Service"
     }
+  },
+  "tax": {
+    "gst": "GST ({{rate, number}}%)",
+    "hst": "HST ({{rate, number}}%)",
+    "qst": "QST ({{rate, number}}%)",
+    "gstHst": "GST/HST"
+  },
+  "errors": {
+    "PROVINCE_INVALID": "Please select a province or territory.",
+    "POSTAL_CODE_INVALID": "Please enter a valid Canadian postal code (e.g. H2X 1Y4).",
+    "ADDRESS_REQUIRED": "Please complete your shipping address.",
+    "INSUFFICIENT_STOCK": "Sorry, one of the items in your cart is no longer in stock."
   }
 }

@@ -14,7 +14,7 @@ import com.bijou.backend.services.MetalPriceService;
 import lombok.RequiredArgsConstructor;
 
 /**
- * Daily metal spot prices in MXN per gram (pure metal), for the admin panel's
+ * Daily metal spot prices in CAD per gram (pure metal), for the admin panel's
  * dynamic-pricing preview. Values may be null if the feed has never responded.
  */
 @RestController
@@ -26,8 +26,8 @@ public class MetalPricesController {
     @GetMapping("/public/metal-prices")
     public ResponseEntity<Map<String, BigDecimal>> getPrices() {
         Map<String, BigDecimal> out = new HashMap<>();
-        out.put("goldMxnPerGram", metalPriceService.mxnPerGram(MetalKind.GOLD).orElse(null));
-        out.put("silverMxnPerGram", metalPriceService.mxnPerGram(MetalKind.SILVER).orElse(null));
+        out.put("goldCadPerGram", metalPriceService.cadPerGram(MetalKind.GOLD).orElse(null));
+        out.put("silverCadPerGram", metalPriceService.cadPerGram(MetalKind.SILVER).orElse(null));
         return ResponseEntity.ok(out);
     }
 }

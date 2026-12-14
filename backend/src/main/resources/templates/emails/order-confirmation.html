@@ -16,18 +16,6 @@
             text-transform: uppercase;
             font-family: 'Georgia', serif;
         }
-        .oxxo-button {
-            display: inline-block;
-            padding: 14px 36px;
-            background-color: #e8232a;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-family: 'Georgia', serif;
-            font-weight: bold;
-        }
     </style>
 </head>
 <body style="margin:0;padding:0;background-color:#111111;font-family:'Georgia',serif;color:#ffffff;">
@@ -40,7 +28,7 @@
                     <!-- Brand -->
                     <tr>
                         <td align="center" style="padding-bottom:40px;">
-                            <h1 style="font-size:22px;letter-spacing:10px;text-transform:uppercase;margin:0;font-weight:normal;color:#ffffff;">BIJOU MONDE</h1>
+                            <h1 style="font-size:22px;letter-spacing:10px;text-transform:uppercase;margin:0;font-weight:normal;color:#ffffff;">VESA BIJOUX</h1>
                         </td>
                     </tr>
 
@@ -64,38 +52,10 @@
                     <!-- Body text -->
                     <tr>
                         <td align="center" style="padding:0 60px 40px 60px;">
-                            <p th:if="${isOxxo}" style="font-size:15px;line-height:1.8;color:#aaaaaa;margin:0;text-align:center;"
-                               th:text="#{mail.order.body.oxxo}">
-                                Your order has been placed.
-                            </p>
-                            <p th:if="${isBankTransfer}" style="font-size:15px;line-height:1.8;color:#aaaaaa;margin:0;text-align:center;"
-                               th:text="#{mail.order.body.banktransfer}">
-                                Your bank transfer has cleared.
-                            </p>
-                            <p th:if="${!isOxxo and !isBankTransfer}" style="font-size:15px;line-height:1.8;color:#aaaaaa;margin:0;text-align:center;"
+                            <p style="font-size:15px;line-height:1.8;color:#aaaaaa;margin:0;text-align:center;"
                                th:text="#{mail.order.body.card}">
                                 Your payment has been received.
                             </p>
-                        </td>
-                    </tr>
-
-                    <!-- OXXO Voucher -->
-                    <tr th:if="${isOxxo}">
-                        <td align="center" style="padding:0 40px 40px 40px;">
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0"
-                                   style="border:1px solid #e8232a;">
-                                <tr>
-                                    <td align="center" style="padding:24px 30px;">
-                                        <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e8232a;margin:0 0 16px 0;"
-                                           th:text="#{mail.order.voucher.title}">OXXO Payment Voucher</p>
-                                        <a th:href="${oxxoVoucherUrl}" class="oxxo-button"
-                                           style="display:inline-block;padding:14px 36px;background-color:#e8232a;color:#ffffff;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-family:'Georgia',serif;font-weight:bold;"
-                                           th:text="#{mail.order.voucher.cta}">View &amp; Print Voucher</a>
-                                        <p style="font-size:11px;color:#888888;margin:16px 0 0 0;line-height:1.6;"
-                                           th:text="#{mail.order.voucher.note}">Voucher expires in 3 days.</p>
-                                    </td>
-                                </tr>
-                            </table>
                         </td>
                     </tr>
 
@@ -109,51 +69,8 @@
                                         <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#666666;margin:0 0 10px 0;"
                                            th:text="#{mail.payment.method}">Payment Method</p>
 
-                                        <!-- OXXO voucher email -->
-                                        <p th:if="${isOxxo}" style="font-size:13px;color:#e8232a;font-weight:bold;margin:0 0 4px 0;"
-                                           th:text="#{mail.payment.oxxo}">OXXO</p>
-
-                                        <!-- OXXO completed (payment received at store) -->
-                                        <p th:if="${!isOxxo and oxxoPayment}" style="font-size:13px;color:#cccccc;margin:0 0 4px 0;"
-                                           th:text="#{mail.payment.oxxo}">OXXO</p>
-                                        <p th:if="${!isOxxo and oxxoPayment}" style="font-size:11px;color:#888888;margin:0 0 4px 0;"
-                                           th:text="#{mail.payment.oxxo.completed}">Payment received at store.</p>
-
-                                        <!-- MSI card -->
-                                        <p th:if="${hasMsi}" style="font-size:13px;color:#cccccc;margin:0 0 10px 0;"
-                                           th:text="#{mail.payment.msi(${installments})}">X-month plan</p>
-                                        <table th:if="${hasMsi}" width="100%" border="0" cellspacing="0" cellpadding="0"
-                                               style="border-top:1px solid #333333;margin-bottom:10px;">
-                                            <tr style="border-bottom:1px solid #222222;">
-                                                <td style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#666666;padding:8px 0 4px 0;"
-                                                    th:text="#{mail.payment.msi.installments}">Installments</td>
-                                                <td style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#666666;padding:8px 0 4px 0;"
-                                                    th:text="#{mail.payment.msi.monthly}">Monthly</td>
-                                                <td align="right" style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#666666;padding:8px 0 4px 0;"
-                                                    th:text="#{mail.order.total}">Total</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="font-size:13px;color:#cccccc;padding:6px 0;"
-                                                    th:text="${installments}">12</td>
-                                                <td style="font-size:13px;color:#cccccc;padding:6px 0;"
-                                                    th:text="'$' + ${#numbers.formatDecimal(monthlyPayment, 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</td>
-                                                <td align="right" style="font-size:13px;color:#cccccc;padding:6px 0;"
-                                                    th:text="'$' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</td>
-                                            </tr>
-                                        </table>
-                                        <p th:if="${hasMsi}" style="font-size:11px;color:#888888;margin:0 0 4px 0;"
-                                           th:text="#{mail.payment.msi.fee(${msiFeePct})}">Includes fee.</p>
-                                        <p th:if="${hasMsi}" style="font-size:11px;color:#888888;margin:0;"
-                                           th:text="#{mail.payment.msi.stripe}">Stripe handles your installments.</p>
-
-                                        <!-- Bank Transfer (confirmed) -->
-                                        <p th:if="${isBankTransfer}" style="font-size:13px;color:#cccccc;margin:0 0 4px 0;"
-                                           th:text="#{mail.payment.banktransfer}">Bank Transfer</p>
-                                        <p th:if="${isBankTransfer}" style="font-size:11px;color:#888888;margin:0 0 4px 0;"
-                                           th:text="#{mail.payment.banktransfer.completed}">Transfer received and confirmed.</p>
-
-                                        <!-- Regular card -->
-                                        <p th:if="${!isOxxo and !oxxoPayment and !hasMsi and !isBankTransfer}" style="font-size:13px;color:#cccccc;margin:0 0 4px 0;"
+                                        <!-- Card -->
+                                        <p style="font-size:13px;color:#cccccc;margin:0 0 4px 0;"
                                            th:text="#{mail.payment.card}">Credit / Debit Card</p>
 
                                         <p style="font-size:11px;color:#555555;margin:8px 0 0 0;"
@@ -192,7 +109,7 @@
                                         <td style="font-size:13px;color:#cccccc;padding:10px 0;" th:text="${item.name()}">Item name</td>
                                         <td align="center" style="font-size:13px;color:#cccccc;padding:10px 0;" th:text="${item.quantity()}">1</td>
                                         <td align="right" style="font-size:13px;color:#cccccc;padding:10px 0;"
-                                            th:text="'$' + ${#numbers.formatDecimal(item.unitPrice(), 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</td>
+                                            th:text="'$' + ${#numbers.formatDecimal(item.unitPrice(), 1, 'COMMA', 2, 'POINT')} + ' CAD'">$0.00 CAD</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -210,66 +127,37 @@
                                               th:text="#{mail.order.subtotal}">Subtotal</span>
                                         &nbsp;&nbsp;
                                         <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'$' + ${#numbers.formatDecimal(itemsSubtotal, 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</span>
+                                              th:text="'$' + ${#numbers.formatDecimal(itemsSubtotal, 1, 'COMMA', 2, 'POINT')} + ' CAD'">$0.00 CAD</span>
                                     </td>
                                 </tr>
-                                <!-- Import duty -->
-                                <tr th:if="${hasDuty}">
-                                    <td align="right" style="padding-bottom:4px;">
-                                        <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666666;"
-                                              th:text="#{mail.order.duty}">Import Duty</span>
-                                        &nbsp;&nbsp;
-                                        <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'+$' + ${#numbers.formatDecimal(dutyAmount, 1, 'COMMA', 2, 'POINT')} + ' MXN'">+$0.00 MXN</span>
-                                    </td>
-                                </tr>
-                                <!-- Tax / IVA / GST -->
-                                <tr th:if="${hasTax}">
-                                    <td align="right" style="padding-bottom:4px;">
-                                        <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666666;"
-                                              th:text="#{mail.order.tax}">Tax</span>
-                                        &nbsp;&nbsp;
-                                        <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'+$' + ${#numbers.formatDecimal(taxAmount, 1, 'COMMA', 2, 'POINT')} + ' MXN'">+$0.00 MXN</span>
-                                    </td>
-                                </tr>
-                                <!-- International handling fee -->
-                                <tr th:if="${hasHandlingFee}">
-                                    <td align="right" style="padding-bottom:4px;">
-                                        <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666666;"
-                                              th:text="#{mail.order.handling}">International Handling</span>
-                                        &nbsp;&nbsp;
-                                        <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'+$' + ${#numbers.formatDecimal(handlingFee, 1, 'COMMA', 2, 'POINT')} + ' MXN'">+$0.00 MXN</span>
-                                    </td>
-                                </tr>
-                                <!-- Domestic shipping -->
+                                <!-- Shipping -->
                                 <tr th:if="${hasShippingFee}">
                                     <td align="right" style="padding-bottom:4px;">
                                         <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666666;"
                                               th:text="#{mail.order.shippingFee}">Shipping</span>
                                         &nbsp;&nbsp;
                                         <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'+$' + ${#numbers.formatDecimal(shippingFee, 1, 'COMMA', 2, 'POINT')} + ' MXN'">+$0.00 MXN</span>
+                                              th:text="'+$' + ${#numbers.formatDecimal(shippingFee, 1, 'COMMA', 2, 'POINT')} + ' CAD'">+$0.00 CAD</span>
                                     </td>
                                 </tr>
-                                <!-- MSI pre-fee subtotal (only show when no tax breakdown; otherwise items subtotal is already shown above) -->
-                                <tr th:if="${hasMsi and !hasTaxBreakdown}">
-                                    <td align="right" style="border-top:1px solid #333333;padding-top:10px;padding-bottom:4px;">
+                                <!-- GST / HST -->
+                                <tr th:if="${hasGstHst}">
+                                    <td align="right" style="padding-bottom:4px;">
                                         <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666666;"
-                                              th:text="#{mail.order.subtotal}">Subtotal</span>
+                                              th:text="${isHst} ? #{mail.order.hst(${gstHstRate})} : #{mail.order.gst(${gstHstRate})}">GST (5%)</span>
                                         &nbsp;&nbsp;
                                         <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'$' + ${#numbers.formatDecimal(originalTotal, 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</span>
+                                              th:text="'+$' + ${#numbers.formatDecimal(gstHstAmount, 1, 'COMMA', 2, 'POINT')} + ' CAD'">+$0.00 CAD</span>
                                     </td>
                                 </tr>
-                                <tr th:if="${hasMsi}">
-                                    <td align="right" style="padding-bottom:8px;">
+                                <!-- QST (Quebec only) -->
+                                <tr th:if="${hasQst}">
+                                    <td align="right" style="padding-bottom:4px;">
                                         <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#666666;"
-                                              th:text="#{mail.payment.msi.feeRow(${msiFeePct})}">MSI fee</span>
+                                              th:text="#{mail.order.qst(${qstRate})}">QST (9.975%)</span>
                                         &nbsp;&nbsp;
                                         <span style="font-size:13px;color:#aaaaaa;"
-                                              th:text="'+$' + ${#numbers.formatDecimal(msiFeeAmount, 1, 'COMMA', 2, 'POINT')} + ' MXN'">+$0.00 MXN</span>
+                                              th:text="'+$' + ${#numbers.formatDecimal(qstAmount, 1, 'COMMA', 2, 'POINT')} + ' CAD'">+$0.00 CAD</span>
                                     </td>
                                 </tr>
                                 <tr>
@@ -278,7 +166,7 @@
                                               th:text="#{mail.order.total}">Total</span>
                                         &nbsp;&nbsp;
                                         <span style="font-size:15px;color:#ffffff;"
-                                              th:text="'$' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</span>
+                                              th:text="'$' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')} + ' CAD'">$0.00 CAD</span>
                                     </td>
                                 </tr>
                             </table>
@@ -292,8 +180,8 @@
                                th:text="#{mail.order.shipping}">Shipping Address</p>
                             <p style="font-size:13px;color:#aaaaaa;margin:0;line-height:1.8;">
                                 <span th:text="${address}"></span><br>
-                                <span th:text="${city}"></span>, <span th:text="${postalCode}"></span><br>
-                                <span th:text="${country}"></span>
+                                <span th:text="${city}"></span> <span th:text="${province}"></span>&nbsp;&nbsp;<span th:text="${postalCode}"></span><br>
+                                Canada
                             </p>
                         </td>
                     </tr>
@@ -301,7 +189,7 @@
                     <!-- CTA -->
                     <tr>
                         <td align="center" style="padding-bottom:60px;">
-                            <a href="https://bijou.mx/orders" class="button"
+                            <a href="https://vesabijoux.ca/orders" class="button"
                                style="display:inline-block;border:1px solid #ffffff;color:#ffffff;padding:14px 36px;text-decoration:none;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-family:'Georgia',serif;"
                                th:text="#{mail.order.cta}">View My Orders</a>
                         </td>
@@ -314,7 +202,7 @@
                                 <tr><td style="border-top:1px solid #333333;font-size:0;line-height:0;">&nbsp;</td></tr>
                             </table>
                             <p style="font-size:10px;color:#555555;letter-spacing:2px;text-transform:uppercase;margin:20px 0 0 0;">
-                                &copy; 2026 BIJOU MONDE
+                                &copy; 2026 VESA BIJOUX
                             </p>
                         </td>
                     </tr>

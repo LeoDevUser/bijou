@@ -39,9 +39,9 @@ public class DefaultCollectionSeeder implements ApplicationRunner {
         if (collectionRepository.findByIsMainTrue().isPresent()) return;
 
         Collection defaultCollection = Collection.builder()
-                .headerEn("Bijou Monde")
-                .headerFr("Bijou Monde")
-                .headerEs("Bijou Monde")
+                .headerEn("Vesa Bijoux")
+                .headerFr("Vesa Bijoux")
+                .headerEs("Vesa Bijoux")
                 .subheaderEn("Fine jewellery for every moment")
                 .subheaderFr("Bijoux fins pour chaque moment")
                 .subheaderEs("Joyería fina para cada momento")

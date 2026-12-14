@@ -45,59 +45,20 @@ public class PaymentService {
     private final java.util.concurrent.locks.ReentrantLock customerCreationLock =
             new java.util.concurrent.locks.ReentrantLock();
 
-    public String createPaymentIntent(Client client, Order order, Currency currency) {
+    public String createPaymentIntent(Client client, Order order) {
         try {
             String customerId = resolveCustomer(client);
-            long amountCents = order.getTotalPrice().multiply(BigDecimal.valueOf(100)).longValue();
-            boolean isMsi = order.getInstallments() != null;
+            long amountCents = order.getTotalPrice().movePointRight(2).longValueExact();
 
+            // Card only — the Payment Element also offers Apple Pay / Google Pay through
+            // the card method when the browser supports them.
             PaymentIntentCreateParams.Builder paramsBuilder = PaymentIntentCreateParams.builder()
                 .setAmount(amountCents)
-                .setCurrency("mxn")
+                .setCurrency("cad")
                 .setCustomer(customerId)
-                .putMetadata("orderId", order.getId().toString());
-
-            if (isMsi) {
-                paramsBuilder
-                    .addPaymentMethodType("card")
-                    .setPaymentMethodOptions(
-                        PaymentIntentCreateParams.PaymentMethodOptions.builder()
-                            .setCard(
-                                PaymentIntentCreateParams.PaymentMethodOptions.Card.builder()
-                                    .setInstallments(
-                                        PaymentIntentCreateParams.PaymentMethodOptions.Card.Installments.builder()
-                                            .setEnabled(true)
-                                            .build()
-                                    )
-                                    .build()
-                            )
-                            .build()
-                    );
-            } else {
-                // All charges are MXN — always offer card and bank transfer
-                paramsBuilder
-                    .addPaymentMethodType("card")
-                    .addPaymentMethodType("customer_balance")
-                    .setPaymentMethodOptions(
-                        PaymentIntentCreateParams.PaymentMethodOptions.builder()
-                            .setCustomerBalance(
-                                PaymentIntentCreateParams.PaymentMethodOptions.CustomerBalance.builder()
-                                    .setFundingType(PaymentIntentCreateParams.PaymentMethodOptions.CustomerBalance.FundingType.BANK_TRANSFER)
-                                    .setBankTransfer(
-                                        PaymentIntentCreateParams.PaymentMethodOptions.CustomerBalance.BankTransfer.builder()
-                                            .setType(PaymentIntentCreateParams.PaymentMethodOptions.CustomerBalance.BankTransfer.Type.MX_BANK_TRANSFER)
-                                            .build()
-                                    )
-                                    .build()
-                            )
-                            .build()
-                    );
-
-                // OXXO has a hard 10,000 MXN limit enforced by Stripe at intent creation
-                if (amountCents <= 1_000_000L) {
-                    paramsBuilder.addPaymentMethodType("oxxo");
-                }
-            }
+                .addPaymentMethodType("card")
+                .putMetadata("orderId", order.getId().toString())
+                .putMetadata("store", "vesabijoux");
 
             PaymentIntent intent = PaymentIntent.create(paramsBuilder.build());
             order.setStripePaymentIntentId(intent.getId());
@@ -171,8 +132,6 @@ public class PaymentService {
 
         switch (event.getType()) {
             case "payment_intent.succeeded"       -> handleSuccess(intent);
-            case "payment_intent.requires_action" -> handleRequiresAction(intent);
-            case "payment_intent.processing"      -> handleProcessing(intent);
             case "payment_intent.payment_failed"  -> handleFailure(intent);
             case "payment_intent.created"         -> log.info("payment intent created");
             default -> log.info("unhandled stripe event type: {}", event.getType());
@@ -214,137 +173,60 @@ public class PaymentService {
         Client client = clientRepository.findById(order.getClient().getId())
             .orElseThrow(() -> new AppException(HttpStatus.INTERNAL_SERVER_ERROR, "CLIENT_NOT_FOUND"));
 
-        // For card payments, send order received first (OXXO/bank transfer already got it earlier)
-        if (!order.isOxxo() && !order.isBankTransfer()) {
-            eventPublisher.publishEvent(buildReceivedEvent(client, order));
-        }
-
-        // Payment confirmed email for all payment types
-        eventPublisher.publishEvent(buildConfirmationEvent(client, order, null));
+        eventPublisher.publishEvent(buildReceivedEvent(client, order));
+        eventPublisher.publishEvent(buildConfirmationEvent(client, order));
 
         // Atomic SQL increment — avoids lost-update if two orders for the same client
-        // succeed concurrently (e.g., simultaneous OXXO + bank-transfer webhooks).
+        // succeed concurrently.
         clientRepository.incrementStats(client.getId(), order.getTotalPrice());
         eventPublisher.publishEvent(new PaymentSuccessEvent(client, order.getId()));
         log.info("updated stats for client {} after successful payment", client.getEmail());
     }
 
-    private void handleRequiresAction(PaymentIntent intent) {
-        if (intent.getNextAction() == null) return;
-
-        Order order = findOrderOrLog(intent.getId());
-        if (order == null) return;
-        if (order.getStatus() != Status.AWAITING_PAYMENT) return;
-
-        Client client = clientRepository.findById(order.getClient().getId())
-            .orElseThrow(() -> new AppException(HttpStatus.INTERNAL_SERVER_ERROR, "CLIENT_NOT_FOUND"));
-
-        if (intent.getNextAction().getOxxoDisplayDetails() != null) {
-            String voucherUrl = intent.getNextAction().getOxxoDisplayDetails().getHostedVoucherUrl();
-            order.setOxxo(true);
-            orderRepository.save(order);
-            log.info("OXXO voucher generated for order #{} — client {}", order.getId(), client.getEmail());
-            eventPublisher.publishEvent(buildConfirmationEvent(client, order, voucherUrl));
-        } else if (intent.getNextAction().getDisplayBankTransferInstructions() != null) {
-            order.setBankTransfer(true);
-            orderRepository.save(order);
-            log.info("bank transfer instructions issued for order #{} — client {}", order.getId(), client.getEmail());
-            eventPublisher.publishEvent(buildBankTransferEvent(client, order, intent));
-        }
-    }
-
-    private void handleProcessing(PaymentIntent intent) {
-        Order order = findOrderOrLog(intent.getId());
-        if (order == null) return;
-        log.info("bank transfer processing for order #{} — funds received by Stripe, awaiting settlement", order.getId());
-    }
-
     private OrderReceivedEvent buildReceivedEvent(Client client, Order order) {
-        List<OrderReceivedEvent.ItemLine> lines = order.getOrderItems().stream()
-            .map(oi -> {
-                String en = oi.getItem().getNameEn();
-                String fr = oi.getItem().getNameFr();
-                String es = oi.getItem().getNameEs();
-                String name = switch (client.getLanguage()) {
-                    case FR -> fr != null ? fr : (en != null ? en : es);
-                    case ES -> es != null ? es : (en != null ? en : fr);
-                    default -> en != null ? en : (fr != null ? fr : es);
-                };
-                return new OrderReceivedEvent.ItemLine(name, oi.getQuantity(), oi.getUnitPrice());
-            }).toList();
-
         return new OrderReceivedEvent(
             client.getEmail(),
             client.getFirstName(),
             client.getLanguage(),
             order.getId(),
-            lines,
+            itemLines(client, order, OrderReceivedEvent.ItemLine::new),
             order.getTotalPrice(),
-            order.getDutyAmount()   != null ? order.getDutyAmount()   : BigDecimal.ZERO,
-            order.getTaxAmount()    != null ? order.getTaxAmount()    : BigDecimal.ZERO,
-            order.getHandlingFee()  != null ? order.getHandlingFee()  : BigDecimal.ZERO,
-            order.getShippingFee()  != null ? order.getShippingFee()  : BigDecimal.ZERO,
+            nz(order.getGstHstAmount()),
+            nz(order.getQstAmount()),
+            nz(order.getShippingFee()),
             order.getAddressLine1(),
             order.getCity(),
-            order.getPostalCode(),
-            order.getCountry(),
-            order.getInstallments(),
-            order.isBankTransfer()
+            order.getState(),
+            order.getPostalCode()
         );
     }
 
-    private OrderConfirmationEvent buildConfirmationEvent(Client client, Order order, String oxxoVoucherUrl) {
-        List<OrderConfirmationEvent.ItemLine> lines = order.getOrderItems().stream()
-            .map(oi -> {
-                String en = oi.getItem().getNameEn();
-                String fr = oi.getItem().getNameFr();
-                String es = oi.getItem().getNameEs();
-                String name = switch (client.getLanguage()) {
-                    case FR -> fr != null ? fr : (en != null ? en : es);
-                    case ES -> es != null ? es : (en != null ? en : fr);
-                    default -> en != null ? en : (fr != null ? fr : es);
-                };
-                return new OrderConfirmationEvent.ItemLine(name, oi.getQuantity(), oi.getUnitPrice());
-            }).toList();
-
+    private OrderConfirmationEvent buildConfirmationEvent(Client client, Order order) {
         return new OrderConfirmationEvent(
             client.getEmail(),
             client.getFirstName(),
             client.getLanguage(),
             order.getId(),
-            lines,
+            itemLines(client, order, OrderConfirmationEvent.ItemLine::new),
             order.getTotalPrice(),
-            order.getDutyAmount()   != null ? order.getDutyAmount()   : BigDecimal.ZERO,
-            order.getTaxAmount()    != null ? order.getTaxAmount()    : BigDecimal.ZERO,
-            order.getHandlingFee()  != null ? order.getHandlingFee()  : BigDecimal.ZERO,
-            order.getShippingFee()  != null ? order.getShippingFee()  : BigDecimal.ZERO,
+            nz(order.getGstHstAmount()),
+            nz(order.getQstAmount()),
+            nz(order.getShippingFee()),
             order.getAddressLine1(),
             order.getCity(),
-            order.getPostalCode(),
-            order.getCountry(),
-            oxxoVoucherUrl,
-            order.getInstallments(),
-            order.isOxxo(),
-            order.isBankTransfer()
+            order.getState(),
+            order.getPostalCode()
         );
     }
 
-    private BankTransferInstructionsEvent buildBankTransferEvent(Client client, Order order, PaymentIntent intent) {
-        var instructions = intent.getNextAction().getDisplayBankTransferInstructions();
+    @FunctionalInterface
+    private interface LineFactory<T> {
+        T create(String name, int quantity, BigDecimal unitPrice);
+    }
 
-        String clabe = null;
-        String bankName = null;
-        if (instructions.getFinancialAddresses() != null) {
-            for (var addr : instructions.getFinancialAddresses()) {
-                if ("spei".equals(addr.getType()) && addr.getSpei() != null) {
-                    clabe    = addr.getSpei().getClabe();
-                    bankName = addr.getSpei().getBankName();
-                    break;
-                }
-            }
-        }
-
-        List<BankTransferInstructionsEvent.ItemLine> lines = order.getOrderItems().stream()
+    /** Order lines named in the client's language, falling back to any other. */
+    private static <T> List<T> itemLines(Client client, Order order, LineFactory<T> factory) {
+        return order.getOrderItems().stream()
             .map(oi -> {
                 String en = oi.getItem().getNameEn();
                 String fr = oi.getItem().getNameFr();
@@ -354,29 +236,12 @@ public class PaymentService {
                     case ES -> es != null ? es : (en != null ? en : fr);
                     default -> en != null ? en : (fr != null ? fr : es);
                 };
-                return new BankTransferInstructionsEvent.ItemLine(name, oi.getQuantity(), oi.getUnitPrice());
+                return factory.create(name, oi.getQuantity(), oi.getUnitPrice());
             }).toList();
+    }
 
-        return new BankTransferInstructionsEvent(
-            client.getEmail(),
-            client.getFirstName(),
-            client.getLanguage(),
-            order.getId(),
-            lines,
-            order.getTotalPrice(),
-            order.getDutyAmount()  != null ? order.getDutyAmount()  : BigDecimal.ZERO,
-            order.getTaxAmount()   != null ? order.getTaxAmount()   : BigDecimal.ZERO,
-            order.getHandlingFee() != null ? order.getHandlingFee() : BigDecimal.ZERO,
-            order.getShippingFee() != null ? order.getShippingFee() : BigDecimal.ZERO,
-            order.getAddressLine1(),
-            order.getCity(),
-            order.getPostalCode(),
-            order.getCountry(),
-            clabe,
-            bankName,
-            instructions.getReference(),
-            instructions.getHostedInstructionsUrl()
-        );
+    private static BigDecimal nz(BigDecimal v) {
+        return v == null ? BigDecimal.ZERO : v;
     }
 
     private void handleFailure(PaymentIntent intent) {

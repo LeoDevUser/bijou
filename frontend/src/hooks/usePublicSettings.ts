@@ -3,7 +3,7 @@ import { api } from '../api/client';
 import { formatMoney, type PublicSettings } from '../types';
 
 /**
- * Live storefront settings (shipping fees, MSI availability) as configured in
+ * Live storefront settings (shipping fees, tax registration) as configured in
  * the admin panel. Shared across pages through a module-level promise so the
  * endpoint is hit once per page load no matter how many components ask.
  */
@@ -24,7 +24,7 @@ export function invalidatePublicSettings(): void {
   cached = null;
 }
 
-/** Whole pesos read cleanly; cents only appear when the admin actually set some. */
+/** Whole dollars read cleanly; cents only appear when the admin actually set some. */
 export function formatSettingsAmount(value: number): string {
   return formatMoney(value, Number.isInteger(value) ? 0 : 2);
 }
