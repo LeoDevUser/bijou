@@ -3,29 +3,29 @@
 @import "tailwindcss";
 
 :root {
-  --bijou-navbar-bg: #FAFAF8;
-  --bijou-navbar-text: #1C1C1C;
+  --bijou-navbar-bg: #FCF7F6;
+  --bijou-navbar-text: #3D2A30;
   --bijou-navbar-selected: #C9A96E;
-  --bijou-navbar-inactive: #6b6b70;
-  --bijou-navbar-separator: #E8E4DC;
-  --bijou-announcement-bg: #1C1C1C;
-  --bijou-announcement-text: #FFFFFF;
-  --bijou-site-bg: #FAFAF8;
-  --bijou-site-text: #1C1C1C;
-  --bijou-site-text-muted: #6b6b70;
+  --bijou-navbar-inactive: #76606A;
+  --bijou-navbar-separator: #EEDFDD;
+  --bijou-announcement-bg: #F2D5D8;
+  --bijou-announcement-text: #3D2A30;
+  --bijou-site-bg: #FCF7F6;
+  --bijou-site-text: #3D2A30;
+  --bijou-site-text-muted: #76606A;
   --bijou-site-text-accent: #C9A96E;
-  --bijou-site-separator: #E8E4DC;
-  --bijou-card-text: #1C1C1C;
-  --bijou-card-button-bg: #1C1C1C;
+  --bijou-site-separator: #EEDFDD;
+  --bijou-card-text: #3D2A30;
+  --bijou-card-button-bg: #3D2A30;
   --bijou-card-button-text: #FFFFFF;
 }
 
 @theme {
-  --color-cream: #FAFAF8;
+  --color-cream: #FCF7F6;
   --color-gold: var(--bijou-site-text-accent);
   --color-border: var(--bijou-site-separator);
   --color-muted: var(--bijou-site-text-muted);
-  --color-dark: #1C1C1C;
+  --color-dark: #3D2A30;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: Jost, system-ui, sans-serif;

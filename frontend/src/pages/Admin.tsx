@@ -98,17 +98,17 @@ function RgbaModal({ value, onApply, onClose }: { value: string; onApply: (v: st
   return (
     <div className="fixed inset-0 z-[999] flex items-center justify-center" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40" />
-      <div className="relative bg-[#FAFAF8] border border-[#E8E4DC] p-5 w-72 shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="relative bg-[#FCF7F6] border border-[#EEDFDD] p-5 w-72 shadow-xl" onClick={e => e.stopPropagation()}>
 
         {/* Preview */}
         <div className="flex items-center gap-3 mb-5">
           <div
-            className="w-12 h-12 border border-[#E8E4DC] flex-shrink-0"
+            className="w-12 h-12 border border-[#EEDFDD] flex-shrink-0"
             style={{ background: `linear-gradient(${preview}, ${preview}), repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8px` }}
           />
           <div>
             <p className="text-xs font-mono">{preview}</p>
-            <p className="text-xs text-[#9C9C9C] mt-0.5">{toHex6(rVal,gVal,bVal)} · A: {Math.round(aVal*100)}%</p>
+            <p className="text-xs text-[#76606A] mt-0.5">{toHex6(rVal,gVal,bVal)} · A: {Math.round(aVal*100)}%</p>
           </div>
         </div>
 
@@ -116,7 +116,7 @@ function RgbaModal({ value, onApply, onClose }: { value: string; onApply: (v: st
         <div className="space-y-3">
           {sliders.map(s => (
             <div key={s.label} className="flex items-center gap-2">
-              <span className="text-[11px] font-mono text-[#9C9C9C] w-4 flex-shrink-0">{s.label}</span>
+              <span className="text-[11px] font-mono text-[#76606A] w-4 flex-shrink-0">{s.label}</span>
               <div className="relative flex-1 h-5 flex items-center">
                 {/* Gradient track */}
                 <div className="absolute left-0 right-0 h-2 rounded-sm" style={{ background: s.gradient }} />
@@ -134,7 +134,7 @@ function RgbaModal({ value, onApply, onClose }: { value: string; onApply: (v: st
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
               </div>
-              <span className="text-[11px] font-mono text-[#9C9C9C] w-8 text-right flex-shrink-0">
+              <span className="text-[11px] font-mono text-[#76606A] w-8 text-right flex-shrink-0">
                 {s.label === 'A' ? Math.round(aVal * 100) + '%' : Math.round(s.val)}
               </span>
             </div>
@@ -145,13 +145,13 @@ function RgbaModal({ value, onApply, onClose }: { value: string; onApply: (v: st
         <div className="flex gap-2 mt-5">
           <button
             onClick={() => { onApply(preview); onClose(); }}
-            className="flex-1 text-xs uppercase tracking-widest border border-[#1C1C1C] bg-[#1C1C1C] text-white px-4 py-2 hover:bg-[#C9A96E] hover:border-[#C9A96E] transition-colors cursor-pointer"
+            className="flex-1 text-xs uppercase tracking-widest border border-[#3D2A30] bg-[#3D2A30] text-white px-4 py-2 hover:bg-[#C9A96E] hover:border-[#C9A96E] transition-colors cursor-pointer"
           >
             Apply
           </button>
           <button
             onClick={onClose}
-            className="text-xs uppercase tracking-widest border border-[#E8E4DC] px-4 py-2 hover:border-[#1C1C1C] transition-colors cursor-pointer"
+            className="text-xs uppercase tracking-widest border border-[#EEDFDD] px-4 py-2 hover:border-[#3D2A30] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -174,23 +174,23 @@ function ColorInput({ value: rawValue, onChange, placeholder, className: cls }: 
             value={value}
             onChange={e => onChange(e.target.value)}
             placeholder={placeholder || '#000000'}
-            className="border border-[#E8E4DC] bg-[#FAFAF8] px-3 py-2 text-sm outline-none focus:border-[#1C1C1C] transition-colors w-full pr-10"
+            className="border border-[#EEDFDD] bg-[#FCF7F6] px-3 py-2 text-sm outline-none focus:border-[#3D2A30] transition-colors w-full pr-10"
           />
           {value && (
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-sm border border-[#E8E4DC]" style={{ background: value }} />
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-sm border border-[#EEDFDD]" style={{ background: value }} />
           )}
         </div>
         <input
           type="color"
           value={toHex6Safe(value)}
           onChange={e => onChange(e.target.value)}
-          className="w-10 h-9 border border-[#E8E4DC] cursor-pointer bg-[#FAFAF8] p-0.5 flex-shrink-0"
+          className="w-10 h-9 border border-[#EEDFDD] cursor-pointer bg-[#FCF7F6] p-0.5 flex-shrink-0"
           title="Pick color"
         />
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="text-[10px] uppercase tracking-widest border border-[#E8E4DC] px-2 h-9 hover:border-[#1C1C1C] transition-colors flex-shrink-0 text-[#9C9C9C] hover:text-[#1C1C1C] cursor-pointer"
+          className="text-[10px] uppercase tracking-widest border border-[#EEDFDD] px-2 h-9 hover:border-[#3D2A30] transition-colors flex-shrink-0 text-[#76606A] hover:text-[#3D2A30] cursor-pointer"
           title="RGBA sliders"
         >
           RGBA
@@ -247,7 +247,7 @@ function StoreScopeToggle() {
     <button
       onClick={() => setScope(value)}
       className={`text-xs uppercase tracking-widest px-4 py-2 transition-colors ${
-        scope === value ? 'bg-dark text-white' : 'hover:bg-[#F7F5F0]'
+        scope === value ? 'bg-dark text-white' : 'hover:bg-[#FAEFEE]'
       }`}
     >
       {label}
@@ -393,7 +393,7 @@ function AdminOrders() {
 
       {loading ? (
         <div className="space-y-2">
-          {[...Array(5)].map((_, i) => <div key={i} className="h-12 bg-[#F0EDE8] animate-pulse" />)}
+          {[...Array(5)].map((_, i) => <div key={i} className="h-12 bg-[#F7E8E8] animate-pulse" />)}
         </div>
       ) : filtered.length === 0 ? (
         <p className="text-muted text-center py-16">{t('admin.orders.empty')}</p>
@@ -402,7 +402,7 @@ function AdminOrders() {
           {filtered.map(o => (
             <div key={o.id} className="border border-border">
               <button
-                className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-[#F7F5F0] transition-colors"
+                className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-[#FAEFEE] transition-colors"
                 onClick={() => setExpanded(expanded === o.id ? null : o.id)}
               >
                 <span className="text-xs text-muted w-8 flex-shrink-0">#{o.id}</span>
@@ -455,9 +455,9 @@ function AdminOrders() {
                             <div className="flex items-center gap-2 min-w-0">
                               {item.imageUrl
                                 ? item.resourceType === 'video'
-                                  ? <video src={item.imageUrl} className="w-10 h-10 object-cover bg-[#F0EDE8] flex-shrink-0" autoPlay muted loop playsInline />
-                                  : <img src={item.imageUrl} alt={name} className="w-10 h-10 object-cover bg-[#F0EDE8] flex-shrink-0" />
-                                : <div className="w-10 h-10 bg-[#F0EDE8] flex-shrink-0" />
+                                  ? <video src={item.imageUrl} className="w-10 h-10 object-cover bg-[#F7E8E8] flex-shrink-0" autoPlay muted loop playsInline />
+                                  : <img src={item.imageUrl} alt={name} className="w-10 h-10 object-cover bg-[#F7E8E8] flex-shrink-0" />
+                                : <div className="w-10 h-10 bg-[#F7E8E8] flex-shrink-0" />
                               }
                               <div className="min-w-0">
                                 <p className="text-sm truncate">{name}{item.sizeLabel ? ` · ${item.sizeLabel}` : ''}</p>
@@ -493,7 +493,7 @@ function AdminOrders() {
                     </div>
                   </div>
                   {o.storeShares && o.storeShares.length > 1 && (
-                    <div className="mt-4 border border-amber-500/60 bg-[#F7F5F0] px-3 py-2 text-xs space-y-0.5">
+                    <div className="mt-4 border border-amber-500/60 bg-[#FAEFEE] px-3 py-2 text-xs space-y-0.5">
                       <p className="uppercase tracking-widest text-muted">{t('admin.store.splitTitle')}</p>
                       {o.storeShares.map(sh => (
                         <p key={sh.store} className={sh.store === store ? 'font-medium' : ''}>
@@ -528,7 +528,7 @@ function AdminOrders() {
                           }
                         }}
                         disabled={savingTracking === o.id}
-                        className="border border-border px-3 py-1.5 text-xs hover:bg-[#F7F5F0] transition-colors disabled:opacity-50"
+                        className="border border-border px-3 py-1.5 text-xs hover:bg-[#FAEFEE] transition-colors disabled:opacity-50"
                       >
                         {t('admin.orders.save')}
                       </button>
@@ -709,7 +709,7 @@ function SwatchField({ value, onChange }: { value: SizeForm; onChange: (f: SizeF
         {preview ? (
           <img src={preview} alt="" className="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-border" />
         ) : (
-          <span className="w-10 h-10 rounded-full bg-[#F0EDE8] border border-border flex-shrink-0" />
+          <span className="w-10 h-10 rounded-full bg-[#F7E8E8] border border-border flex-shrink-0" />
         )}
         <input
           ref={fileRef}
@@ -956,7 +956,7 @@ function MediaThumb({ url, resourceType, badge, actions, dim }: {
   return (
     <div className={`relative group w-16 h-16 flex-shrink-0 ${badge ? 'ring-1 ring-gold' : ''} ${dim ? 'opacity-50' : ''}`}>
       {resourceType === 'video' ? (
-        <div className="w-16 h-16 bg-[#F0EDE8] flex items-center justify-center text-[10px] text-muted uppercase tracking-widest">video</div>
+        <div className="w-16 h-16 bg-[#F7E8E8] flex items-center justify-center text-[10px] text-muted uppercase tracking-widest">video</div>
       ) : (
         <img src={url} alt="" className="w-16 h-16 object-cover" />
       )}
@@ -1918,7 +1918,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
                 {currentAssets.map(asset => (
                   <div key={asset.id} className="relative group w-20 h-20">
                     {asset.resourceType === 'video' ? (
-                      <div className="w-20 h-20 bg-[#F0EDE8] flex items-center justify-center text-xs text-muted uppercase tracking-widest">video</div>
+                      <div className="w-20 h-20 bg-[#F7E8E8] flex items-center justify-center text-xs text-muted uppercase tracking-widest">video</div>
                     ) : (
                       <img src={asset.imageUrl ?? ''} alt="" className="w-20 h-20 object-cover" />
                     )}
@@ -1934,7 +1934,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
                 {pendingFiles.map((pf, idx) => (
                   <div key={pf.url} className="relative group w-20 h-20 ring-1 ring-gold">
                     {pf.file.type.startsWith('video') ? (
-                      <div className="w-20 h-20 bg-[#F0EDE8] flex items-center justify-center text-xs text-muted uppercase tracking-widest">video</div>
+                      <div className="w-20 h-20 bg-[#F7E8E8] flex items-center justify-center text-xs text-muted uppercase tracking-widest">video</div>
                     ) : (
                       <img src={pf.url} alt={pf.name} className="w-20 h-20 object-cover" />
                     )}
@@ -1949,7 +1949,7 @@ function ItemModal({ item, allLabels, allCategories, onClose, onSaved, draft, on
                 {pendingPicks.map((pick, idx) => (
                   <div key={pick.publicId} className="relative group w-20 h-20 ring-1 ring-gold">
                     {pick.resourceType === 'video' ? (
-                      <div className="w-20 h-20 bg-[#F0EDE8] flex items-center justify-center text-xs text-muted uppercase tracking-widest">video</div>
+                      <div className="w-20 h-20 bg-[#F7E8E8] flex items-center justify-center text-xs text-muted uppercase tracking-widest">video</div>
                     ) : (
                       <img src={pick.secureUrl} alt="" className="w-20 h-20 object-cover" />
                     )}
@@ -2370,7 +2370,7 @@ function AdminProducts() {
 
       {loading ? (
         <div className="space-y-2">
-          {[...Array(4)].map((_, i) => <div key={i} className="h-16 bg-[#F0EDE8] animate-pulse" />)}
+          {[...Array(4)].map((_, i) => <div key={i} className="h-16 bg-[#F7E8E8] animate-pulse" />)}
         </div>
       ) : sorted.length === 0 ? (
         <p className="text-muted text-center py-16">{t('admin.products.empty')}</p>
@@ -2388,7 +2388,7 @@ function AdminProducts() {
                   ? item.assets[0].resourceType === 'video'
                     ? <video src={item.assets[0].imageUrl!} className="w-12 h-12 object-cover flex-shrink-0" autoPlay muted loop playsInline />
                     : <img src={item.assets[0].imageUrl!} alt={displayName} className="w-12 h-12 object-cover flex-shrink-0" />
-                  : <div className="w-12 h-12 bg-[#F0EDE8] flex-shrink-0" />
+                  : <div className="w-12 h-12 bg-[#F7E8E8] flex-shrink-0" />
                 }
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -2841,17 +2841,17 @@ function CloudinaryBrowserModal({ onSelect, onClose, selected = [], numbered = t
     <div className="fixed inset-0 z-[999] flex items-center justify-center" onClick={onClose}>
       <div className="absolute inset-0 bg-black/50" />
       <div
-        className="relative bg-[#FAFAF8] border border-[#E8E4DC] w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl"
+        className="relative bg-[#FCF7F6] border border-[#EEDFDD] w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-[#E8E4DC]">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[#EEDFDD]">
           <p className="text-xs uppercase tracking-widest font-medium">{t('admin.site.browseTitle')}</p>
           <button onClick={onClose} className="text-muted hover:text-dark text-lg leading-none">✕</button>
         </div>
 
         {/* Tabs + Search */}
-        <div className="flex items-center gap-3 px-5 py-3 border-b border-[#E8E4DC]">
+        <div className="flex items-center gap-3 px-5 py-3 border-b border-[#EEDFDD]">
           <div className="flex gap-1">
             {(['image', 'video'] as const).map(type => (
               <button
@@ -2928,7 +2928,7 @@ function CloudinaryBrowserModal({ onSelect, onClose, selected = [], numbered = t
 
         {/* Load more */}
         {page?.nextCursor && (
-          <div className="px-5 py-3 border-t border-[#E8E4DC]">
+          <div className="px-5 py-3 border-t border-[#EEDFDD]">
             <button
               onClick={() => load(tab, page.nextCursor!)}
               disabled={loading}
@@ -3056,9 +3056,9 @@ function SlotTextPlacer({ asset, form, onChange }: {
   const header = pickLocale(form.headerEn, form.headerFr, form.headerEs, i18n.language);
   const subheader = pickLocale(form.subheaderEn, form.subheaderFr, form.subheaderEs, i18n.language);
   const tagline = pickLocale(form.taglineEn, form.taglineFr, form.taglineEs, i18n.language);
-  const fallbackColor = (asset.imageUrl || asset.imageUrlMobile) ? '#FFFFFF' : '#1C1C1C';
+  const fallbackColor = (asset.imageUrl || asset.imageUrlMobile) ? '#FFFFFF' : '#3D2A30';
   const ctaColor = isHero
-    ? (form.baseTextColor || '#1C1C1C')
+    ? (form.baseTextColor || '#3D2A30')
     : (form.taglineTextColor || form.baseTextColor || fallbackColor);
   const hasCta = form.ctaCategoryIds.length > 0 || form.ctaLabelIds.length > 0 || form.ctaCollectionIds.length > 0;
   const empty = !header && !subheader && !tagline;
@@ -3085,7 +3085,7 @@ function SlotTextPlacer({ asset, form, onChange }: {
       </div>
       <div
         ref={frameRef}
-        className={`relative overflow-hidden bg-[#F0EDE8] w-full ${mode === 'desktop' ? 'max-w-sm' : 'max-w-[220px]'}`}
+        className={`relative overflow-hidden bg-[#F7E8E8] w-full ${mode === 'desktop' ? 'max-w-sm' : 'max-w-[220px]'}`}
         style={{ aspectRatio: frameSpec.ratio }}
       >
         {frameUrl && (frameResourceType === 'video'
@@ -3152,7 +3152,7 @@ function SlotMediaRow({ asset, variant, busy, onUpload, onBrowse, onRemove }: {
 
   return (
     <div className="flex items-center gap-3">
-      <div className={`${mobile ? 'w-10 h-14' : 'w-20 h-14'} bg-[#F0EDE8] shrink-0 overflow-hidden flex items-center justify-center`}>
+      <div className={`${mobile ? 'w-10 h-14' : 'w-20 h-14'} bg-[#F7E8E8] shrink-0 overflow-hidden flex items-center justify-center`}>
         {url
           ? resourceType === 'video'
             ? <video src={url} className="w-full h-full object-cover" autoPlay muted loop playsInline />
@@ -3343,7 +3343,7 @@ function CollectionAssetsPanel({ collectionId, siteAssets, labels, categories, c
   const slotMap = Object.fromEntries(siteAssets.map(a => [a.slot, a]));
 
   return (
-    <div className="border-t border-border bg-[#FAF9F7] space-y-2 p-4">
+    <div className="border-t border-border bg-[#FCF5F4] space-y-2 p-4">
       <p className="text-xs uppercase tracking-widest text-muted mb-2">{t('admin.collections.assets')}</p>
       {COLLECTION_ASSET_SLOTS.map(slot => {
         const asset = slotMap[slot];
@@ -3622,7 +3622,7 @@ function CollectionThemePanel({ collectionId, currentTheme, onUpdate }: {
   }
 
   return (
-    <div className="border-t border-border bg-[#FAF9F7] p-4 space-y-4">
+    <div className="border-t border-border bg-[#FCF5F4] p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs uppercase tracking-widest text-muted">{t('admin.collections.theme.title')}</p>
         <button
@@ -3723,7 +3723,7 @@ function CollectionOrderPanel({ collectionId, onUpdate }: {
   }
 
   return (
-    <div className="border-t border-border bg-[#FAF9F7] p-4 space-y-3">
+    <div className="border-t border-border bg-[#FCF5F4] p-4 space-y-3">
       <div>
         <p className="text-xs uppercase tracking-widest text-muted">{t('admin.collections.order.title')}</p>
         <p className="text-xs text-muted mt-1">{t('admin.collections.order.hint')}</p>
@@ -3918,7 +3918,7 @@ function AdminCollections() {
                         ? c.resourceType === 'video'
                           ? <video src={c.imageUrl} className="w-16 h-12 object-cover" autoPlay muted loop playsInline />
                           : <img src={c.imageUrl} alt={header || labelNames} className="w-16 h-12 object-cover" />
-                        : <div className="w-16 h-12 bg-[#F0EDE8]" />
+                        : <div className="w-16 h-12 bg-[#F7E8E8]" />
                       }
                     </div>
                     <div className="flex-1 min-w-0">
@@ -4079,7 +4079,7 @@ function VerboseRow({
   return (
     <div className="border border-border">
       <button
-        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F7F5F0] transition-colors"
+        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#FAEFEE] transition-colors"
         onClick={onToggle}
       >
         <div className="flex items-center gap-4 min-w-0 flex-1">
@@ -4225,7 +4225,7 @@ function AdminUsers() {
 
       {loading ? (
         <div className="space-y-2">
-          {[...Array(5)].map((_, i) => <div key={i} className="h-12 bg-[#F0EDE8] animate-pulse" />)}
+          {[...Array(5)].map((_, i) => <div key={i} className="h-12 bg-[#F7E8E8] animate-pulse" />)}
         </div>
       ) : sorted.length === 0 ? (
         <p className="text-muted text-center py-16">{t('admin.users.empty')}</p>
@@ -4317,7 +4317,7 @@ function AdminAdmins() {
 
       {loading ? (
         <div className="space-y-2">
-          {[...Array(3)].map((_, i) => <div key={i} className="h-12 bg-[#F0EDE8] animate-pulse" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="h-12 bg-[#F7E8E8] animate-pulse" />)}
         </div>
       ) : filtered.length === 0 ? (
         <p className="text-muted text-center py-16">{t('admin.admins.empty')}</p>
@@ -4515,7 +4515,7 @@ function AdminSite() {
       <h2 className="text-xs uppercase tracking-widest text-muted mb-6">{t('admin.site.announcementsTitle')}</h2>
 
       {loading ? (
-        <div className="space-y-2">{[...Array(3)].map((_, i) => <div key={i} className="h-12 bg-[#F0EDE8] animate-pulse" />)}</div>
+        <div className="space-y-2">{[...Array(3)].map((_, i) => <div key={i} className="h-12 bg-[#F7E8E8] animate-pulse" />)}</div>
       ) : announcements.length === 0 ? (
         <p className="text-muted text-center py-8">{t('admin.site.empty')}</p>
       ) : (
@@ -4635,7 +4635,7 @@ function AdminStats() {
     </button>
   );
 
-  if (loading) return <div className="space-y-2">{[...Array(3)].map((_, i) => <div key={i} className="h-16 bg-[#F0EDE8] animate-pulse" />)}</div>;
+  if (loading) return <div className="space-y-2">{[...Array(3)].map((_, i) => <div key={i} className="h-16 bg-[#F7E8E8] animate-pulse" />)}</div>;
 
   return (
     <div className="space-y-10">
@@ -4710,7 +4710,7 @@ function AdminStats() {
                     ? item.assets[0].resourceType === 'video'
                       ? <video src={item.assets[0].imageUrl!} className="w-8 h-8 object-cover flex-shrink-0" autoPlay muted loop playsInline />
                       : <img src={item.assets[0].imageUrl!} alt={name} className="w-8 h-8 object-cover flex-shrink-0" />
-                    : <div className="w-8 h-8 bg-[#F0EDE8] flex-shrink-0" />
+                    : <div className="w-8 h-8 bg-[#F7E8E8] flex-shrink-0" />
                   }
                   <div className="min-w-0">
                     <p className="truncate">{name}{!mine && <> <StoreBadge store={item.store} /></>}</p>
@@ -4836,7 +4836,7 @@ function AdminTheme() {
   return (
     <div className="space-y-8">
       {homeCollection === undefined ? (
-        <div className="h-4 w-48 bg-[#F0EDE8] animate-pulse" />
+        <div className="h-4 w-48 bg-[#F7E8E8] animate-pulse" />
       ) : homeCollection === null ? (
         <p className="text-xs uppercase tracking-widest text-muted">{t('admin.theme.noHome')}</p>
       ) : (
@@ -4971,7 +4971,7 @@ function AdminSettings() {
       <p className="text-xs uppercase tracking-widest text-muted">{t('admin.settings.title')}</p>
 
       {loading ? (
-        <div className="space-y-3">{[...Array(3)].map((_, i) => <div key={i} className="h-8 bg-[#F0EDE8] animate-pulse" />)}</div>
+        <div className="space-y-3">{[...Array(3)].map((_, i) => <div key={i} className="h-8 bg-[#F7E8E8] animate-pulse" />)}</div>
       ) : !settings ? null : (
         <>
           {/* Status + toggle */}
@@ -5009,7 +5009,7 @@ function AdminSettings() {
                   <span>{t('admin.settings.quotaSent', { sent: quota.sentToday, limit: quota.dailyLimit })}</span>
                   <span>{t('admin.settings.quotaRemaining', { count: quota.remaining })}</span>
                 </div>
-                <div className="h-1.5 bg-[#F0EDE8] w-full">
+                <div className="h-1.5 bg-[#F7E8E8] w-full">
                   <div
                     className={`h-full transition-all ${quotaPct >= 100 ? 'bg-red-400' : quotaPct >= 80 ? 'bg-amber-400' : 'bg-green-500'}`}
                     style={{ width: `${quotaPct}%` }}

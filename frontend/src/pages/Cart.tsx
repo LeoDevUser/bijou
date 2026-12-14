@@ -35,7 +35,7 @@ export default function Cart() {
         <div className="space-y-6">
           {items.map(item => (
             <div key={cartLineKey(item)} className="flex gap-4 border-b border-border pb-6">
-              <Link to={`/shop/${item.id}`} className="w-24 h-24 bg-[#F0EDE8] flex-shrink-0 overflow-hidden">
+              <Link to={`/shop/${item.id}`} className="w-24 h-24 bg-[#F7E8E8] flex-shrink-0 overflow-hidden">
                 {item.imageUrl && (
                   item.resourceType === 'video'
                     ? <AutoplayVideo src={item.imageUrl} className="w-full h-full object-cover" />
@@ -54,14 +54,14 @@ export default function Cart() {
                   <div className="flex items-center border border-border">
                     <button
                       onClick={() => updateQuantity(cartLineKey(item), item.quantity - 1)}
-                      className="px-3 py-1 text-sm hover:bg-[#F0EDE8] transition-colors cursor-pointer"
+                      className="px-3 py-1 text-sm hover:bg-[#F7E8E8] transition-colors cursor-pointer"
                     >
                       −
                     </button>
                     <span className="px-3 py-1 text-sm border-x border-border">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(cartLineKey(item), item.quantity + 1)}
-                      className="px-3 py-1 text-sm hover:bg-[#F0EDE8] transition-colors cursor-pointer"
+                      className="px-3 py-1 text-sm hover:bg-[#F7E8E8] transition-colors cursor-pointer"
                     >
                       +
                     </button>

@@ -3,21 +3,21 @@ import { api } from '../api/client';
 import type { ThemeConfig, CollectionThemeView } from '../types';
 
 const DEFAULTS: ThemeConfig = {
-  navbarBg: '#FAFAF8',
-  navbarText: '#1C1C1C',
+  navbarBg: '#FCF7F6',
+  navbarText: '#3D2A30',
   navbarTextSelected: '#C9A96E',
-  navbarTextInactive: '#6b6b70',
-  announcementBg: '#1C1C1C',
-  announcementText: '#FFFFFF',
-  siteBg: '#FAFAF8',
-  siteText: '#1C1C1C',
-  cardText: '#1C1C1C',
-  cardButtonBg: '#1C1C1C',
+  navbarTextInactive: '#76606A',
+  announcementBg: '#F2D5D8',
+  announcementText: '#3D2A30',
+  siteBg: '#FCF7F6',
+  siteText: '#3D2A30',
+  cardText: '#3D2A30',
+  cardButtonBg: '#3D2A30',
   cardButtonText: '#FFFFFF',
-  navbarSeparator: '#E8E4DC',
-  siteTextMuted: '#6b6b70',
+  navbarSeparator: '#EEDFDD',
+  siteTextMuted: '#76606A',
   siteTextAccent: '#C9A96E',
-  siteSeparator: '#E8E4DC',
+  siteSeparator: '#EEDFDD',
 };
 
 function applyTheme(theme: ThemeConfig) {

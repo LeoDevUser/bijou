@@ -303,11 +303,11 @@ export default function ProductDetail() {
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-12 md:gap-8 lg:gap-12 md:items-start">
-        <div className="bg-[#F0EDE8] aspect-square animate-pulse w-full md:mx-auto md:max-w-[min(100%,26rem,60vh)] lg:max-w-[min(100%,32rem,68vh)]" />
+        <div className="bg-[#F7E8E8] aspect-square animate-pulse w-full md:mx-auto md:max-w-[min(100%,26rem,60vh)] lg:max-w-[min(100%,32rem,68vh)]" />
         <div className="space-y-4 pt-4">
-          <div className="h-4 bg-[#F0EDE8] w-1/4 rounded animate-pulse" />
-          <div className="h-8 bg-[#F0EDE8] w-2/3 rounded animate-pulse" />
-          <div className="h-6 bg-[#F0EDE8] w-1/5 rounded animate-pulse" />
+          <div className="h-4 bg-[#F7E8E8] w-1/4 rounded animate-pulse" />
+          <div className="h-8 bg-[#F7E8E8] w-2/3 rounded animate-pulse" />
+          <div className="h-6 bg-[#F7E8E8] w-1/5 rounded animate-pulse" />
         </div>
       </div>
     );
@@ -323,7 +323,7 @@ export default function ProductDetail() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-8 lg:gap-12 md:items-start">
           {/* Carousel */}
           <div className="flex flex-col gap-3 min-w-0 w-full md:mx-auto md:max-w-[min(100%,26rem,60vh)] lg:max-w-[min(100%,32rem,68vh)]">
-            <div className="group relative bg-[#F0EDE8] aspect-square overflow-hidden">
+            <div className="group relative bg-[#F7E8E8] aspect-square overflow-hidden">
               {currentAsset ? (
                 currentAsset.resourceType === 'video' ? (
                   <AutoplayVideo
@@ -368,7 +368,7 @@ export default function ProductDetail() {
                   <button
                     key={asset.id}
                     onClick={() => goTo(i)}
-                    className={`flex-shrink-0 w-16 h-16 bg-[#F0EDE8] overflow-hidden border-2 transition-colors cursor-pointer ${i === assetIndex ? 'border-dark' : 'border-transparent'}`}
+                    className={`flex-shrink-0 w-16 h-16 bg-[#F7E8E8] overflow-hidden border-2 transition-colors cursor-pointer ${i === assetIndex ? 'border-dark' : 'border-transparent'}`}
                   >
                     {asset.resourceType === 'video' ? (
                       <div className="w-full h-full flex items-center justify-center text-[10px] text-muted uppercase tracking-widest">vid</div>

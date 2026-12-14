@@ -77,7 +77,7 @@ export default function Orders() {
       {loading ? (
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-28 bg-[#F0EDE8] animate-pulse" />
+            <div key={i} className="h-28 bg-[#F7E8E8] animate-pulse" />
           ))}
         </div>
       ) : orders.length === 0 ? (
@@ -115,9 +115,9 @@ export default function Orders() {
                     <div className="flex items-center gap-2">
                       {item.imageUrl
                         ? item.resourceType === 'video'
-                          ? <AutoplayVideo src={item.imageUrl} className="w-10 h-10 object-cover bg-[#F0EDE8] flex-shrink-0" />
-                          : <img src={optimizedImageUrl(item.imageUrl)} alt={name} className="w-10 h-10 object-cover bg-[#F0EDE8] flex-shrink-0" />
-                        : <div className="w-10 h-10 bg-[#F0EDE8] flex-shrink-0" />
+                          ? <AutoplayVideo src={item.imageUrl} className="w-10 h-10 object-cover bg-[#F7E8E8] flex-shrink-0" />
+                          : <img src={optimizedImageUrl(item.imageUrl)} alt={name} className="w-10 h-10 object-cover bg-[#F7E8E8] flex-shrink-0" />
+                        : <div className="w-10 h-10 bg-[#F7E8E8] flex-shrink-0" />
                       }
                       <div>
                         <p className="text-xs">{name}{item.sizeLabel ? ` · ${item.sizeLabel}` : ''}</p>

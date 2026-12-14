@@ -24,7 +24,7 @@ export function CollectionCard({ c }: { c: CollectionView }) {
   return (
     <Link
       to={`/collections/${c.id}`}
-      className="group block relative overflow-hidden aspect-[4/3] bg-[#E8E4DC]"
+      className="group block relative overflow-hidden aspect-[4/3] bg-[#EEDFDD]"
     >
       <CollectionMedia c={c} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
 
@@ -69,7 +69,7 @@ export default function Collections() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="animate-pulse">
-              <div className="bg-[#F0EDE8] aspect-[4/3] mb-3" />
+              <div className="bg-[#F7E8E8] aspect-[4/3] mb-3" />
             </div>
           ))}
         </div>

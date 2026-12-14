@@ -129,7 +129,7 @@ export default function Payment() {
           <PaymentForm />
         </Elements>
       ) : (
-        <div className="h-40 bg-[#F0EDE8] animate-pulse" />
+        <div className="h-40 bg-[#F7E8E8] animate-pulse" />
       )}
     </div>
   );

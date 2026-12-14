@@ -67,7 +67,7 @@ export default function ProductCard({ item }: { item: ItemView }) {
 
   return (
     <Link to={`/shop/${item.id}`} className="group block">
-      <div className="relative bg-[#F0EDE8] aspect-square overflow-hidden mb-3">
+      <div className="relative bg-[#F7E8E8] aspect-square overflow-hidden mb-3">
         {/* Current asset */}
         {currentAsset ? (
           currentAsset.resourceType === 'video' ? (

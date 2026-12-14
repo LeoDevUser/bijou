@@ -229,7 +229,7 @@ export default function CollectionPage({ id: propId, onError }: { id?: number; o
     return (
       <div className="max-w-7xl mx-auto px-6 py-24 text-center">
         <div className="animate-pulse space-y-4">
-          <div className="h-[55vh] bg-[#F0EDE8]" />
+          <div className="h-[55vh] bg-[#F7E8E8]" />
         </div>
       </div>
     );
@@ -244,7 +244,7 @@ export default function CollectionPage({ id: propId, onError }: { id?: number; o
   return (
     <div>
       {/* Hero */}
-      <section className="relative w-full h-[55vh] md:h-[85vh] bg-[#D8D4CC] flex items-end overflow-hidden">
+      <section className="relative w-full h-[55vh] md:h-[85vh] bg-[#EBCFD3] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           {assetHasMedia(hero)
             ? <SlotMedia entry={hero} alt={collectionName || 'Collection'} className="w-full h-full object-cover" />
@@ -283,7 +283,7 @@ export default function CollectionPage({ id: propId, onError }: { id?: number; o
             <CtaLink
               to={ctaHref(hero, collection.id)}
               className="inline-block border px-10 py-3 text-xs uppercase tracking-widest"
-              styles={ctaStyles(hero, { border: hero?.baseTextColor ?? '#1C1C1C' })}
+              styles={ctaStyles(hero, { border: hero?.baseTextColor ?? '#3D2A30' })}
             >
               {t('home.hero.cta')}
             </CtaLink>
@@ -318,14 +318,14 @@ export default function CollectionPage({ id: propId, onError }: { id?: number; o
       {/* Editorials — 2×2 grid */}
       <section className="grid md:grid-cols-2">
         {([ed1, ed2, ed3, ed4] as const).map((ed, i) => {
-          const placeholderBg = ['#E0DDD8', '#F5F0EA', '#EAE8E4', '#D0CCC8'][i];
+          const placeholderBg = ['#EDD3D6', '#FAEFEE', '#F5E6E4', '#E3C3C8'][i];
           const header    = pickLocale(ed?.headerEn,    ed?.headerFr,    ed?.headerEs,    i18n.language);
           const subheader = pickLocale(ed?.subheaderEn, ed?.subheaderFr, ed?.subheaderEs, i18n.language);
           const tagline   = pickLocale(ed?.taglineEn,   ed?.taglineFr,   ed?.taglineEs,   i18n.language);
           const hasCta    = assetHasCta(ed);
           const hasText   = header || subheader || (tagline && hasCta);
           const hasMedia  = assetHasMedia(ed);
-          const fallbackColor = hasMedia ? '#FFFFFF' : '#1C1C1C';
+          const fallbackColor = hasMedia ? '#FFFFFF' : '#3D2A30';
           const ctaColor  = ed?.taglineTextColor ?? ed?.baseTextColor ?? fallbackColor;
           const ctaStyle  = ctaStyles(ed, { text: ctaColor, border: ctaColor });
           const placement = textPlacement(ed);

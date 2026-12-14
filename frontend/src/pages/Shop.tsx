@@ -344,9 +344,9 @@ export default function Shop() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="animate-pulse">
-              <div className="bg-[#F0EDE8] aspect-square mb-3" />
-              <div className="h-3.5 bg-[#F0EDE8] w-3/4 mb-2 rounded" />
-              <div className="h-3.5 bg-[#F0EDE8] w-1/4 rounded" />
+              <div className="bg-[#F7E8E8] aspect-square mb-3" />
+              <div className="h-3.5 bg-[#F7E8E8] w-3/4 mb-2 rounded" />
+              <div className="h-3.5 bg-[#F7E8E8] w-1/4 rounded" />
             </div>
           ))}
         </div>

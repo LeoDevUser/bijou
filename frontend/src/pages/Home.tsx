@@ -102,7 +102,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative w-full h-[55vh] md:h-[85vh] bg-[#D8D4CC] flex items-end overflow-hidden">
+      <section className="relative w-full h-[55vh] md:h-[85vh] bg-[#EBCFD3] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           {hasMedia(hero)
             ? <SlotMedia entry={hero} alt="Hero" className="w-full h-full object-cover" />
@@ -119,7 +119,7 @@ export default function Home() {
           <Link
             to={ctaHref(hero)}
             className="inline-block border px-10 py-3 text-xs uppercase tracking-widest hover:opacity-75 transition-opacity"
-            style={{ borderColor: hero?.baseTextColor ?? '#1C1C1C' }}
+            style={{ borderColor: hero?.baseTextColor ?? '#3D2A30' }}
           >
             {t('home.hero.cta')}
           </Link>
@@ -138,7 +138,7 @@ export default function Home() {
             const href = hasCta ? ctaHref(entry) : `/shop?category=${cat.value}`;
             return (
               <Link key={cat.key} to={href} className="group block">
-                <div className="bg-[#F0EDE8] aspect-square mb-3 overflow-hidden group-hover:bg-[#E8E4DC] transition-colors">
+                <div className="bg-[#F7E8E8] aspect-square mb-3 overflow-hidden group-hover:bg-[#EEDFDD] transition-colors">
                   {hasMedia(entry)
                     ? <SlotMedia entry={entry} alt={t(cat.key)} className="w-full h-full object-cover" />
                     : <div className="w-full h-full flex items-center justify-center"><span className="text-muted text-xs uppercase tracking-widest">{t(cat.key)}</span></div>
@@ -173,13 +173,13 @@ export default function Home() {
 
       {/* Editorial 1 */}
       <section className="grid md:grid-cols-2">
-        <div className="bg-[#E0DDD8] min-h-[440px] overflow-hidden">
+        <div className="bg-[#EDD3D6] min-h-[440px] overflow-hidden">
           {hasMedia(ed1)
             ? <SlotMedia entry={ed1} alt="Editorial 1" className="w-full h-full object-cover" />
             : <div className="w-full h-full min-h-[440px] flex items-center justify-center"><p className="text-muted text-xs uppercase tracking-widest">{t('home.editorial1.imagePlaceholder')}</p></div>
           }
         </div>
-        <div className="bg-[#F5F0EA] flex items-center justify-center p-12 md:p-20 min-h-[440px]">
+        <div className="bg-[#FAEFEE] flex items-center justify-center p-12 md:p-20 min-h-[440px]">
           <div className="text-center max-w-xs" style={ed1?.baseTextColor ? { color: ed1.baseTextColor } : undefined}>
             <p className="text-xs uppercase tracking-widest mb-4">{pickLocale(ed1?.subheaderEn, ed1?.subheaderFr, ed1?.subheaderEs, i18n.language) || t('home.editorial1.label')}</p>
             <h2 className="font-serif text-4xl md:text-5xl italic font-light mb-6 leading-tight">
@@ -188,7 +188,7 @@ export default function Home() {
             <Link
               to={ctaHref(ed1)}
               className="text-xs uppercase tracking-widest border-b pb-0.5 hover:opacity-75 transition-opacity"
-              style={{ borderColor: ed1?.baseTextColor ?? '#1C1C1C' }}
+              style={{ borderColor: ed1?.baseTextColor ?? '#3D2A30' }}
             >
               {t('home.editorial1.cta')}
             </Link>
@@ -198,7 +198,7 @@ export default function Home() {
 
       {/* Editorial 2 */}
       <section className="grid md:grid-cols-2">
-        <div className="bg-[#EAE8E4] flex items-center justify-center p-12 md:p-20 min-h-[440px] order-2 md:order-1">
+        <div className="bg-[#F5E6E4] flex items-center justify-center p-12 md:p-20 min-h-[440px] order-2 md:order-1">
           <div className="text-center max-w-xs" style={ed2?.baseTextColor ? { color: ed2.baseTextColor } : undefined}>
             <p className="text-xs uppercase tracking-widest mb-4">{pickLocale(ed2?.subheaderEn, ed2?.subheaderFr, ed2?.subheaderEs, i18n.language) || t('home.editorial2.label')}</p>
             <h2 className="font-serif text-4xl md:text-5xl italic font-light mb-6 leading-tight">
@@ -207,13 +207,13 @@ export default function Home() {
             <Link
               to={ctaHref(ed2)}
               className="text-xs uppercase tracking-widest border-b pb-0.5 hover:opacity-75 transition-opacity"
-              style={{ borderColor: ed2?.baseTextColor ?? '#1C1C1C' }}
+              style={{ borderColor: ed2?.baseTextColor ?? '#3D2A30' }}
             >
               {t('home.editorial2.cta')}
             </Link>
           </div>
         </div>
-        <div className="bg-[#D0CCC8] min-h-[440px] overflow-hidden order-1 md:order-2">
+        <div className="bg-[#E3C3C8] min-h-[440px] overflow-hidden order-1 md:order-2">
           {hasMedia(ed2)
             ? <SlotMedia entry={ed2} alt="Editorial 2" className="w-full h-full object-cover" />
             : <div className="w-full h-full min-h-[440px] flex items-center justify-center"><p className="text-muted text-xs uppercase tracking-widest">{t('home.editorial2.imagePlaceholder')}</p></div>
