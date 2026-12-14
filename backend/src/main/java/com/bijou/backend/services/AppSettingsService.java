@@ -29,7 +29,35 @@ public class AppSettingsService {
             s.isSmtpRelayEnabled(), s.getDisabledReason(),
             s.isStripeLiveMode(), stripeModeService.liveConfigured(),
             s.getStandardShippingFee(), s.getExtendedShippingFee(), s.getFreeShippingThreshold(),
-            s.isGstHstRegistered(), s.isQstRegistered());
+            s.isGstHstRegistered(), s.isQstRegistered(), contactEmail(s));
+    }
+
+    /** Used until the admin saves one; the column is null on databases created before it existed. */
+    public static final String DEFAULT_CONTACT_EMAIL = "veronica_salazar18@gmail.com";
+
+    private static final java.util.regex.Pattern EMAIL =
+        java.util.regex.Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+
+    private static String contactEmail(AppSettings s) {
+        String e = s.getContactEmail();
+        return e == null || e.isBlank() ? DEFAULT_CONTACT_EMAIL : e;
+    }
+
+    @Transactional(readOnly = true)
+    public String contactEmail() {
+        return contactEmail(load());
+    }
+
+    @Transactional
+    public AppSettingsView setContactEmail(String email) {
+        String e = email == null ? "" : email.trim();
+        if (e.length() > 254 || !EMAIL.matcher(e).matches()) {
+            throw new AppException(HttpStatus.BAD_REQUEST, "CONTACT_EMAIL_INVALID");
+        }
+        AppSettings s = load();
+        s.setContactEmail(e);
+        log.info("contact email updated");
+        return toView(repository.save(s));
     }
 
     @Transactional(readOnly = true)
@@ -43,7 +71,7 @@ public class AppSettingsService {
         AppSettings s = load();
         return new PublicSettingsView(
             s.getStandardShippingFee(), s.getExtendedShippingFee(), s.getFreeShippingThreshold(),
-            s.isGstHstRegistered(), s.isQstRegistered());
+            s.isGstHstRegistered(), s.isQstRegistered(), contactEmail(s));
     }
 
     @Transactional(readOnly = true)

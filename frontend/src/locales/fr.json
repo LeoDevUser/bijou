@@ -522,7 +522,9 @@
       "gstHstOff": "Non inscrit à la TPS/TVH — non perçue",
       "qstOn": "Inscrit à la TVQ — perçue sur les commandes livrées au Québec",
       "qstOff": "Non inscrit à la TVQ — non perçue",
-      "taxHint": "Activez-les seulement une fois l'entreprise inscrite. Un petit fournisseur (moins de 30 000 $ de ventes sur quatre trimestres consécutifs) n'est pas tenu de s'inscrire et ne doit pas percevoir ces taxes."
+      "taxHint": "Activez-les seulement une fois l'entreprise inscrite. Un petit fournisseur (moins de 30 000 $ de ventes sur quatre trimestres consécutifs) n'est pas tenu de s'inscrire et ne doit pas percevoir ces taxes.",
+      "contactTitle": "Courriel de contact",
+      "contactHint": "Affiché aux clients dans la FAQ, les pages de livraison, de conditions et de confidentialité, ainsi que dans les courriels de compte."
     },
     "stock": {
       "current": "Stock actuel",
@@ -635,7 +637,7 @@
     },
     "q8": {
       "q": "Quelle est votre politique de retour?",
-      "a": "Vous pouvez retourner les articles non portés, dans leur état et leur emballage d'origine, dans les 30 jours suivant la livraison pour un remboursement complet du prix de l'article. Écrivez-nous simplement à contact@vesabijoux.ca avec votre numéro de commande.\n\n• Les frais de retour sont à votre charge, sauf si l'article est défectueux ou si nous avons fait une erreur\n• Les boucles d'oreilles pour oreilles percées ne peuvent être retournées, sauf si elles sont défectueuses (pour des raisons d'hygiène)\n• Le remboursement est fait sur votre mode de paiement initial dans les 10 jours ouvrables suivant la réception du retour"
+      "a": "Vous pouvez retourner les articles non portés, dans leur état et leur emballage d'origine, dans les 30 jours suivant la livraison pour un remboursement complet du prix de l'article. Écrivez-nous simplement à {{email}} avec votre numéro de commande.\n\n• Les frais de retour sont à votre charge, sauf si l'article est défectueux ou si nous avons fait une erreur\n• Les boucles d'oreilles pour oreilles percées ne peuvent être retournées, sauf si elles sont défectueuses (pour des raisons d'hygiène)\n• Le remboursement est fait sur votre mode de paiement initial dans les 10 jours ouvrables suivant la réception du retour"
     }
   },
   "shipping": {
@@ -688,7 +690,7 @@
     },
     "s9": {
       "title": "Perte ou Dommage du Colis",
-      "body": "Si votre colis est perdu ou arrive endommagé, écrivez-nous à contact@vesabijoux.ca avec votre numéro de commande (et des photos, s'il est endommagé). Nous ouvrirons une réclamation auprès de Postes Canada et vous accompagnerons jusqu'à la résolution, par un remplacement ou un remboursement."
+      "body": "Si votre colis est perdu ou arrive endommagé, écrivez-nous à {{email}} avec votre numéro de commande (et des photos, s'il est endommagé). Nous ouvrirons une réclamation auprès de Postes Canada et vous accompagnerons jusqu'à la résolution, par un remplacement ou un remboursement."
     },
     "s10": {
       "title": "Considérations Importantes",
@@ -702,7 +704,7 @@
     "updated": "Dernière mise à jour : décembre 2026",
     "s1": {
       "title": "Qui nous sommes",
-      "body": "Vesa Bijoux, boutique en ligne établie à Montréal, au Québec, est responsable des renseignements personnels recueillis par son site Web, ses réseaux sociaux et ses canaux de communication. La personne responsable de la protection des renseignements personnels est Veronica Salazar, propriétaire de Vesa Bijoux, que vous pouvez joindre à contact@vesabijoux.ca."
+      "body": "Vesa Bijoux, boutique en ligne établie à Montréal, au Québec, est responsable des renseignements personnels recueillis par son site Web, ses réseaux sociaux et ses canaux de communication. La personne responsable de la protection des renseignements personnels est Veronica Salazar, propriétaire de Vesa Bijoux, que vous pouvez joindre à {{email}}."
     },
     "s2": {
       "title": "Données Personnelles Collectées",
@@ -726,7 +728,7 @@
     },
     "s7": {
       "title": "Vos droits",
-      "body": "Vous pouvez demander l'accès à vos renseignements personnels ou leur rectification, en demander la suppression ou retirer votre consentement en tout temps en écrivant à contact@vesabijoux.ca."
+      "body": "Vous pouvez demander l'accès à vos renseignements personnels ou leur rectification, en demander la suppression ou retirer votre consentement en tout temps en écrivant à {{email}}."
     },
     "s8": {
       "title": "Modifications de l'Avis",
@@ -793,7 +795,7 @@
     },
     "s10": {
       "title": "Retours et échanges",
-      "body": "Vous pouvez retourner les articles non portés, dans leur état et leur emballage d'origine, dans les 30 jours suivant la livraison, pour un remboursement sur le mode de paiement initial. Pour faire un retour, écrivez à contact@vesabijoux.ca en indiquant votre numéro de commande. Les frais de retour sont à la charge du client, sauf si l'article est défectueux ou si nous avons envoyé le mauvais article. Pour des raisons d'hygiène, les boucles d'oreilles pour oreilles percées ne peuvent être retournées, sauf si elles sont défectueuses. Le remboursement est émis dans les 10 jours ouvrables suivant la réception et l'inspection du retour; les frais de livraison initiaux ne sont pas remboursés. Pour un échange, retournez l'article et passez une nouvelle commande."
+      "body": "Vous pouvez retourner les articles non portés, dans leur état et leur emballage d'origine, dans les 30 jours suivant la livraison, pour un remboursement sur le mode de paiement initial. Pour faire un retour, écrivez à {{email}} en indiquant votre numéro de commande. Les frais de retour sont à la charge du client, sauf si l'article est défectueux ou si nous avons envoyé le mauvais article. Pour des raisons d'hygiène, les boucles d'oreilles pour oreilles percées ne peuvent être retournées, sauf si elles sont défectueuses. Le remboursement est émis dans les 10 jours ouvrables suivant la réception et l'inspection du retour; les frais de livraison initiaux ne sont pas remboursés. Pour un échange, retournez l'article et passez une nouvelle commande."
     },
     "s11": {
       "title": "Garantie",
@@ -874,6 +876,7 @@
     "PROVINCE_INVALID": "Veuillez choisir une province ou un territoire.",
     "POSTAL_CODE_INVALID": "Veuillez entrer un code postal canadien valide (ex. H2X 1Y4).",
     "ADDRESS_REQUIRED": "Veuillez compléter votre adresse de livraison.",
-    "INSUFFICIENT_STOCK": "Désolé, un des articles de votre panier n'est plus en stock."
+    "INSUFFICIENT_STOCK": "Désolé, un des articles de votre panier n'est plus en stock.",
+    "CONTACT_EMAIL_INVALID": "Veuillez entrer une adresse courriel valide."
   }
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useContactEmail } from '../hooks/usePublicSettings';
 
 function FaqItem({ question, answer, linkHref, linkLabel }: {
   question: string;
@@ -38,6 +39,7 @@ function FaqItem({ question, answer, linkHref, linkLabel }: {
 
 export default function Faq() {
   const { t, i18n } = useTranslation();
+  const email = useContactEmail();
 
   const lang = i18n.language.startsWith('fr') ? 'fr' : i18n.language.startsWith('es') ? 'es' : 'en';
   const sizingChart = `/sizing_chart_${lang}.jpg`;
@@ -50,7 +52,7 @@ export default function Faq() {
     { q: t('faq.q5.q'), a: t('faq.q5.a') },
     { q: t('faq.q6.q'), a: t('faq.q6.a') },
     { q: t('faq.q7.q'), a: t('faq.q7.a'), linkHref: `/care_${lang}.jpg`, linkLabel: t('faq.q7.careLink') },
-    { q: t('faq.q8.q'), a: t('faq.q8.a') },
+    { q: t('faq.q8.q'), a: t('faq.q8.a', { email }) },
   ];
 
   return (

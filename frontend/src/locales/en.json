@@ -522,7 +522,9 @@
       "gstHstOff": "Not registered for GST/HST — not charged",
       "qstOn": "Registered for QST — charged on Quebec orders",
       "qstOff": "Not registered for QST — not charged",
-      "taxHint": "Turn these on only once the business is registered. A small supplier (under $30,000 in sales over four consecutive quarters) doesn't have to register and must not charge these taxes."
+      "taxHint": "Turn these on only once the business is registered. A small supplier (under $30,000 in sales over four consecutive quarters) doesn't have to register and must not charge these taxes.",
+      "contactTitle": "Contact email",
+      "contactHint": "Shown to customers on the FAQ, shipping, terms and privacy pages, and in account emails."
     },
     "stock": {
       "current": "Current stock",
@@ -635,7 +637,7 @@
     },
     "q8": {
       "q": "What is your return policy?",
-      "a": "You can return unworn items in their original condition and packaging within 30 days of delivery for a full refund of the item price. Just write to contact@vesabijoux.ca with your order number.\n\n• Return shipping is at your expense, unless the item is defective or we made a mistake\n• Pierced earrings can't be returned unless defective (for hygiene reasons)\n• Refunds go back to your original payment method within 10 business days of receiving the return"
+      "a": "You can return unworn items in their original condition and packaging within 30 days of delivery for a full refund of the item price. Just write to {{email}} with your order number.\n\n• Return shipping is at your expense, unless the item is defective or we made a mistake\n• Pierced earrings can't be returned unless defective (for hygiene reasons)\n• Refunds go back to your original payment method within 10 business days of receiving the return"
     }
   },
   "shipping": {
@@ -688,7 +690,7 @@
     },
     "s9": {
       "title": "Lost or Damaged Package",
-      "body": "If your package is lost or arrives damaged, contact us at contact@vesabijoux.ca with your order number (and photos, if damaged). We will open a claim with Canada Post and support you until the matter is resolved, with a replacement or a refund."
+      "body": "If your package is lost or arrives damaged, contact us at {{email}} with your order number (and photos, if damaged). We will open a claim with Canada Post and support you until the matter is resolved, with a replacement or a refund."
     },
     "s10": {
       "title": "Important Considerations",
@@ -702,7 +704,7 @@
     "updated": "Last updated: December 2026",
     "s1": {
       "title": "Who We Are",
-      "body": "Vesa Bijoux, an online store based in Montreal, Quebec, is responsible for the personal information collected through its website, social media, and contact channels. The person in charge of the protection of personal information is Veronica Salazar, owner of Vesa Bijoux, who can be reached at contact@vesabijoux.ca."
+      "body": "Vesa Bijoux, an online store based in Montreal, Quebec, is responsible for the personal information collected through its website, social media, and contact channels. The person in charge of the protection of personal information is Veronica Salazar, owner of Vesa Bijoux, who can be reached at {{email}}."
     },
     "s2": {
       "title": "Personal Data Collected",
@@ -726,7 +728,7 @@
     },
     "s7": {
       "title": "Your Rights",
-      "body": "You may request access to or correction of your personal information, ask for it to be deleted, or withdraw your consent at any time by writing to contact@vesabijoux.ca."
+      "body": "You may request access to or correction of your personal information, ask for it to be deleted, or withdraw your consent at any time by writing to {{email}}."
     },
     "s8": {
       "title": "Changes to This Notice",
@@ -793,7 +795,7 @@
     },
     "s10": {
       "title": "Returns and Exchanges",
-      "body": "You may return unworn items in their original condition and packaging within 30 days of delivery for a refund to the original payment method. To start a return, write to contact@vesabijoux.ca with your order number. Return shipping is at the customer's expense, unless the item is defective or we sent the wrong item. For hygiene reasons, pierced earrings cannot be returned unless defective. Refunds are issued within 10 business days of receiving and inspecting the return; the original shipping fee is not refunded. For an exchange, return the item and place a new order."
+      "body": "You may return unworn items in their original condition and packaging within 30 days of delivery for a refund to the original payment method. To start a return, write to {{email}} with your order number. Return shipping is at the customer's expense, unless the item is defective or we sent the wrong item. For hygiene reasons, pierced earrings cannot be returned unless defective. Refunds are issued within 10 business days of receiving and inspecting the return; the original shipping fee is not refunded. For an exchange, return the item and place a new order."
     },
     "s11": {
       "title": "Warranty",
@@ -874,6 +876,7 @@
     "PROVINCE_INVALID": "Please select a province or territory.",
     "POSTAL_CODE_INVALID": "Please enter a valid Canadian postal code (e.g. H2X 1Y4).",
     "ADDRESS_REQUIRED": "Please complete your shipping address.",
-    "INSUFFICIENT_STOCK": "Sorry, one of the items in your cart is no longer in stock."
+    "INSUFFICIENT_STOCK": "Sorry, one of the items in your cart is no longer in stock.",
+    "CONTACT_EMAIL_INVALID": "Please enter a valid email address."
   }
 }

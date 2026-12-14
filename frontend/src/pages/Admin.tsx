@@ -4962,6 +4962,32 @@ function AdminSettings() {
     }
   }
 
+  const [contactEmail, setContactEmail] = useState<string | null>(null);
+  const [contactSaving, setContactSaving] = useState(false);
+  const [contactSaved, setContactSaved] = useState(false);
+  const [contactError, setContactError] = useState(false);
+
+  useEffect(() => {
+    if (settings && contactEmail === null) setContactEmail(settings.contactEmail ?? '');
+  }, [settings, contactEmail]);
+
+  async function handleContactSave(e: React.FormEvent) {
+    e.preventDefault();
+    if (contactEmail === null) return;
+    setContactSaving(true);
+    setContactSaved(false);
+    setContactError(false);
+    try {
+      setSettings(await api.admin.settings.setContactEmail(contactEmail.trim()));
+      invalidatePublicSettings();
+      setContactSaved(true);
+    } catch {
+      setContactError(true);
+    } finally {
+      setContactSaving(false);
+    }
+  }
+
   const quotaPct = quota && quota !== 'error'
     ? Math.min(100, (quota.sentToday / quota.dailyLimit) * 100)
     : 0;
@@ -5119,6 +5145,31 @@ function AdminSettings() {
                   {shipSaving ? '...' : t('admin.settings.shippingSave')}
                 </button>
                 {shipSaved && <span className="text-xs text-green-600">{t('admin.settings.shippingSaved')}</span>}
+              </div>
+            </form>
+          )}
+
+          {/* Public contact email */}
+          {contactEmail !== null && (
+            <form onSubmit={handleContactSave} className="border border-border p-4 space-y-4">
+              <p className="text-xs uppercase tracking-widest text-muted">{t('admin.settings.contactTitle')}</p>
+              <input
+                type="email" required
+                value={contactEmail}
+                onChange={e => { setContactSaved(false); setContactError(false); setContactEmail(e.target.value); }}
+                className="w-full border border-border bg-cream px-3 py-2 text-sm outline-none focus:border-dark transition-colors"
+              />
+              <p className="text-xs text-muted">{t('admin.settings.contactHint')}</p>
+              <div className="flex items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={contactSaving}
+                  className="text-xs uppercase tracking-widest border border-dark bg-dark text-white px-4 py-2 hover:bg-gold hover:border-gold transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  {contactSaving ? '...' : t('admin.settings.shippingSave')}
+                </button>
+                {contactSaved && <span className="text-xs text-green-600">{t('admin.settings.shippingSaved')}</span>}
+                {contactError && <span className="text-xs text-red-600">{t('errors.CONTACT_EMAIL_INVALID')}</span>}
               </div>
             </form>
           )}

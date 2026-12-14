@@ -48,4 +48,7 @@ public class AppSettings {
 
     /** Registered for QST: charged on orders shipped to Quebec. */
     private boolean qstRegistered;
+
+    /** Public customer-service address shown on the policy pages and in emails. */
+    private String contactEmail;
 }

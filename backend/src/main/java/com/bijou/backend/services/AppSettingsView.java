@@ -11,5 +11,6 @@ public record AppSettingsView(
     BigDecimal extendedShippingFee,
     BigDecimal freeShippingThreshold,
     boolean gstHstRegistered,
-    boolean qstRegistered
+    boolean qstRegistered,
+    String contactEmail
 ) {}

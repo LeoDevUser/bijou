@@ -476,6 +476,7 @@ export interface AppSettings {
   freeShippingThreshold: number;
   gstHstRegistered: boolean;
   qstRegistered: boolean;
+  contactEmail: string;
 }
 
 /** Storefront-visible slice of AppSettings (GET /public/settings). */
@@ -485,6 +486,8 @@ export interface PublicSettings {
   freeShippingThreshold: number;
   gstHstRegistered: boolean;
   qstRegistered: boolean;
+  /** Public customer-service address, editable in the admin settings. */
+  contactEmail: string;
 }
 
 export interface StripeConfig {

@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import { useContactEmail } from '../hooks/usePublicSettings';
 
 export default function Privacy() {
   const { t } = useTranslation();
-  const p = (key: string) => t(`privacy.${key}`);
+  const email = useContactEmail();
+  const p = (key: string) => t(`privacy.${key}`, { email });
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">

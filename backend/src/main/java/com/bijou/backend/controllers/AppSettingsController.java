@@ -12,6 +12,7 @@ import com.bijou.backend.services.AppSettingsToggleRequest;
 import com.bijou.backend.services.AppSettingsView;
 import com.bijou.backend.services.BrevoEmailService;
 import com.bijou.backend.services.BrevoQuotaView;
+import com.bijou.backend.services.ContactEmailRequest;
 import com.bijou.backend.services.PublicSettingsView;
 import com.bijou.backend.services.ShippingConfigRequest;
 
@@ -51,6 +52,11 @@ public class AppSettingsController {
     @PatchMapping("/${ADMIN_PAGE}/settings/qst")
     public ResponseEntity<AppSettingsView> toggleQst(@RequestBody AppSettingsToggleRequest req) {
         return ResponseEntity.ok(appSettingsService.setQstRegistered(req.enabled()));
+    }
+
+    @PatchMapping("/${ADMIN_PAGE}/settings/contact-email")
+    public ResponseEntity<AppSettingsView> updateContactEmail(@RequestBody ContactEmailRequest req) {
+        return ResponseEntity.ok(appSettingsService.setContactEmail(req.contactEmail()));
     }
 
     @PatchMapping("/${ADMIN_PAGE}/settings/stripe-mode")

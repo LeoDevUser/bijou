@@ -350,6 +350,8 @@ export const api = {
         request<AppSettings>(`/${ADMIN}/settings/stripe-mode`, { method: 'PATCH', body: JSON.stringify({ enabled: live }) }),
       setShipping: (config: { standardShippingFee: number; extendedShippingFee: number; freeShippingThreshold: number }) =>
         request<AppSettings>(`/${ADMIN}/settings/shipping`, { method: 'PATCH', body: JSON.stringify(config) }),
+      setContactEmail: (contactEmail: string) =>
+        request<AppSettings>(`/${ADMIN}/settings/contact-email`, { method: 'PATCH', body: JSON.stringify({ contactEmail }) }),
       brevoQuota: () => request<BrevoQuota>(`/${ADMIN}/settings/brevo-quota`),
     },
     users: {

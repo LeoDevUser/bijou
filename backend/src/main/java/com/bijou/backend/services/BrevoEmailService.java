@@ -220,6 +220,7 @@ public class BrevoEmailService {
         Context ctx = new Context(locale);
         ctx.setVariable("firstName", event.firstName());
         ctx.setVariable("email", event.email());
+        ctx.setVariable("contactEmail", appSettingsService.contactEmail());
 
         String subject = messageSource.getMessage("mail.password.subject", null, locale);
         send(event.email(), subject, templateEngine.process("emails/password-changed", ctx));

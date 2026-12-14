@@ -84,7 +84,7 @@ export default function Shipping() {
 
         <section>
           <h2 className="font-serif text-xl font-light text-dark mb-3">{p('s9.title')}</h2>
-          <p>{p('s9.body')}</p>
+          <p>{p('s9.body', { email: settings?.contactEmail ?? '' })}</p>
         </section>
 
         <section>

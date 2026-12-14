@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import com.bijou.backend.entities.AppSettings;
 import com.bijou.backend.repositories.AppSettingsRepository;
+import com.bijou.backend.services.AppSettingsService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -32,6 +33,7 @@ public class AppSettingsSeeder implements ApplicationRunner {
             // Off until the client confirms they are registered (small-supplier rule).
             .gstHstRegistered(false)
             .qstRegistered(false)
+            .contactEmail(AppSettingsService.DEFAULT_CONTACT_EMAIL)
             .build());
     }
 }

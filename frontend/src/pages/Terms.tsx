@@ -86,7 +86,7 @@ export default function Terms() {
 
         <section>
           <h2 className="font-serif text-xl font-light text-dark mb-3">{p('s10.title')}</h2>
-          <p>{p('s10.body')}</p>
+          <p>{p('s10.body', { email: settings?.contactEmail ?? '' })}</p>
         </section>
 
         <section>

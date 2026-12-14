@@ -522,7 +522,9 @@
       "gstHstOff": "No registrado para GST/HST — no se cobra",
       "qstOn": "Registrado para QST — se cobra en pedidos a Quebec",
       "qstOff": "No registrado para QST — no se cobra",
-      "taxHint": "Actívalos solo cuando el negocio esté registrado. Un pequeño proveedor (menos de $30,000 en ventas en cuatro trimestres consecutivos) no está obligado a registrarse y no debe cobrar estos impuestos."
+      "taxHint": "Actívalos solo cuando el negocio esté registrado. Un pequeño proveedor (menos de $30,000 en ventas en cuatro trimestres consecutivos) no está obligado a registrarse y no debe cobrar estos impuestos.",
+      "contactTitle": "Correo de contacto",
+      "contactHint": "Se muestra a los clientes en las preguntas frecuentes, las páginas de envío, términos y privacidad, y en los correos de cuenta."
     },
     "stock": {
       "current": "Existencias actuales",
@@ -635,7 +637,7 @@
     },
     "q8": {
       "q": "¿Cuál es su política de devoluciones?",
-      "a": "Puedes devolver artículos sin usar, en su estado y empaque original, dentro de los 30 días posteriores a la entrega para un reembolso completo del precio del artículo. Solo escríbenos a contact@vesabijoux.ca con tu número de pedido.\n\n• El envío de la devolución corre por tu cuenta, salvo que el artículo esté defectuoso o hayamos cometido un error\n• Los aretes para orejas perforadas no admiten devolución, salvo defecto (por higiene)\n• El reembolso se hace a tu método de pago original dentro de los 10 días hábiles siguientes a recibir la devolución"
+      "a": "Puedes devolver artículos sin usar, en su estado y empaque original, dentro de los 30 días posteriores a la entrega para un reembolso completo del precio del artículo. Solo escríbenos a {{email}} con tu número de pedido.\n\n• El envío de la devolución corre por tu cuenta, salvo que el artículo esté defectuoso o hayamos cometido un error\n• Los aretes para orejas perforadas no admiten devolución, salvo defecto (por higiene)\n• El reembolso se hace a tu método de pago original dentro de los 10 días hábiles siguientes a recibir la devolución"
     }
   },
   "shipping": {
@@ -688,7 +690,7 @@
     },
     "s9": {
       "title": "Pérdida o Daño del Paquete",
-      "body": "Si tu paquete se pierde o llega dañado, escríbenos a contact@vesabijoux.ca con tu número de pedido (y fotos, si está dañado). Abriremos una reclamación con Canada Post y te acompañaremos hasta resolverlo, con un reemplazo o un reembolso."
+      "body": "Si tu paquete se pierde o llega dañado, escríbenos a {{email}} con tu número de pedido (y fotos, si está dañado). Abriremos una reclamación con Canada Post y te acompañaremos hasta resolverlo, con un reemplazo o un reembolso."
     },
     "s10": {
       "title": "Consideraciones Importantes",
@@ -702,7 +704,7 @@
     "updated": "Última actualización: diciembre de 2026",
     "s1": {
       "title": "Quiénes somos",
-      "body": "Vesa Bijoux, tienda en línea con sede en Montreal, Quebec, es responsable de los datos personales recabados a través de su sitio web, redes sociales y canales de contacto. La persona responsable de la protección de los datos personales es Veronica Salazar, propietaria de Vesa Bijoux, a quien puedes contactar en contact@vesabijoux.ca."
+      "body": "Vesa Bijoux, tienda en línea con sede en Montreal, Quebec, es responsable de los datos personales recabados a través de su sitio web, redes sociales y canales de contacto. La persona responsable de la protección de los datos personales es Veronica Salazar, propietaria de Vesa Bijoux, a quien puedes contactar en {{email}}."
     },
     "s2": {
       "title": "Datos Personales que se Recaban",
@@ -726,7 +728,7 @@
     },
     "s7": {
       "title": "Tus derechos",
-      "body": "Puedes solicitar el acceso a tus datos personales o su corrección, pedir que se eliminen o retirar tu consentimiento en cualquier momento escribiendo a contact@vesabijoux.ca."
+      "body": "Puedes solicitar el acceso a tus datos personales o su corrección, pedir que se eliminen o retirar tu consentimiento en cualquier momento escribiendo a {{email}}."
     },
     "s8": {
       "title": "Cambios al Aviso de Privacidad",
@@ -793,7 +795,7 @@
     },
     "s10": {
       "title": "Devoluciones y cambios",
-      "body": "Puedes devolver artículos sin usar, en su estado y empaque original, dentro de los 30 días posteriores a la entrega, con reembolso al método de pago original. Para iniciar una devolución, escribe a contact@vesabijoux.ca con tu número de pedido. El envío de la devolución corre por cuenta del cliente, salvo que el artículo esté defectuoso o hayamos enviado un artículo equivocado. Por higiene, los aretes para orejas perforadas no admiten devolución, salvo defecto. El reembolso se emite dentro de los 10 días hábiles siguientes a recibir e inspeccionar la devolución; el costo de envío original no es reembolsable. Para un cambio, devuelve el artículo y realiza un nuevo pedido."
+      "body": "Puedes devolver artículos sin usar, en su estado y empaque original, dentro de los 30 días posteriores a la entrega, con reembolso al método de pago original. Para iniciar una devolución, escribe a {{email}} con tu número de pedido. El envío de la devolución corre por cuenta del cliente, salvo que el artículo esté defectuoso o hayamos enviado un artículo equivocado. Por higiene, los aretes para orejas perforadas no admiten devolución, salvo defecto. El reembolso se emite dentro de los 10 días hábiles siguientes a recibir e inspeccionar la devolución; el costo de envío original no es reembolsable. Para un cambio, devuelve el artículo y realiza un nuevo pedido."
     },
     "s11": {
       "title": "Garantía",
@@ -874,6 +876,7 @@
     "PROVINCE_INVALID": "Selecciona una provincia o territorio.",
     "POSTAL_CODE_INVALID": "Ingresa un código postal canadiense válido (p. ej. H2X 1Y4).",
     "ADDRESS_REQUIRED": "Completa tu dirección de envío.",
-    "INSUFFICIENT_STOCK": "Lo sentimos, uno de los artículos de tu carrito ya no está disponible."
+    "INSUFFICIENT_STOCK": "Lo sentimos, uno de los artículos de tu carrito ya no está disponible.",
+    "CONTACT_EMAIL_INVALID": "Ingresa un correo electrónico válido."
   }
 }

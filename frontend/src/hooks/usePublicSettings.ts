@@ -40,3 +40,8 @@ export function usePublicSettings(): PublicSettings | null {
 
   return settings;
 }
+
+/** The public contact email from the admin settings ('' until loaded). */
+export function useContactEmail(): string {
+  return usePublicSettings()?.contactEmail ?? '';
+}
