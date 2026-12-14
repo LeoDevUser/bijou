@@ -632,6 +632,10 @@
     "q6": {
       "q": "Les bijoux se ternissent-ils ou perdent-ils leur éclat ?",
       "a": "Comme tout bijou, nos pièces peuvent présenter de légères modifications avec le temps et l'usage. Des matériaux comme l'argent peuvent s'assombrir, et l'éclat de l'or ou de l'acier peut légèrement s'atténuer selon le port quotidien.\n\nLa bonne nouvelle, c'est que cela peut facilement être prévenu et entretenu.\n\nPour conserver vos pièces en parfait état, nous recommandons :\n• Éviter le contact avec les parfums, crèmes et produits chimiques tels que le chlore\n• Les retirer avant de vous baigner ou de faire du sport\n• Les ranger dans un endroit sec, séparément des autres bijoux\n• Les nettoyer occasionnellement avec un chiffon doux\n\nAvec ces soins simples, vos bijoux Vesa Bijoux peuvent conserver leur éclat et leur élégance bien plus longtemps.\n\nCar il ne s'agit pas seulement de posséder un bijou… mais de le garder impeccable à chaque instant où vous choisissez de le porter."
+    },
+    "q8": {
+      "q": "Quelle est votre politique de retour?",
+      "a": "Vous pouvez retourner les articles non portés, dans leur état et leur emballage d'origine, dans les 30 jours suivant la livraison pour un remboursement complet du prix de l'article. Écrivez-nous simplement à contact@vesabijoux.ca avec votre numéro de commande.\n\n• Les frais de retour sont à votre charge, sauf si l'article est défectueux ou si nous avons fait une erreur\n• Les boucles d'oreilles pour oreilles percées ne peuvent être retournées, sauf si elles sont défectueuses (pour des raisons d'hygiène)\n• Le remboursement est fait sur votre mode de paiement initial dans les 10 jours ouvrables suivant la réception du retour"
     }
   },
   "shipping": {
@@ -641,7 +645,7 @@
       "intro": "Chez Vesa Bijoux, nous livrons partout au Canada :",
       "i1": "Provinces : tarif de livraison standard",
       "i2": "Territoires (Yukon, Territoires du Nord-Ouest et Nunavut) : tarif de livraison étendu",
-      "note": "Nous travaillons avec des transporteurs de confiance pour assurer la sécurité, le suivi et la fiabilité de chaque envoi."
+      "note": "Toutes les commandes sont expédiées depuis Montréal par Postes Canada, avec suivi inclus."
     },
     "s2": {
       "title": "Délais de Traitement",
@@ -651,11 +655,11 @@
     },
     "s3": {
       "title": "Délais de Livraison",
-      "note": "La livraison peut prendre plus de temps dans les régions éloignées ou en période de forte demande.",
+      "note": "Ces délais sont les estimations de Postes Canada. La livraison peut prendre plus de temps dans les régions éloignées, pendant les Fêtes ou en période de forte demande.",
       "ca": {
         "title": "Canada",
-        "i1": "Provinces : 2 à 7 jours ouvrables",
-        "i2": "Territoires : 5 à 12 jours ouvrables"
+        "i1": "Provinces : 2 à 7 jours ouvrables après l'expédition",
+        "i2": "Territoires et régions éloignées : 5 à 12 jours ouvrables après l'expédition"
       }
     },
     "s4": {
@@ -669,7 +673,7 @@
     },
     "s6": {
       "title": "Suivi des Commandes",
-      "body": "Tous les envois incluent un numéro de suivi. Le client peut suivre sa commande en temps réel via la plateforme du transporteur correspondant."
+      "body": "Dès l'expédition de votre commande, vous recevez par courriel un numéro de suivi de Postes Canada. Vous pouvez suivre votre colis en tout temps sur postescanada.ca."
     },
     "s7": {
       "title": "Sécurité des Envois",
@@ -680,25 +684,25 @@
     },
     "s8": {
       "title": "Livraisons Échouées",
-      "body": "En cas de tentative de livraison infructueuse, le transporteur effectuera de nouvelles tentatives. Si le colis ne peut pas être livré, il pourra être retourné. Tout coût supplémentaire lié au renvoi sera à la charge du client."
+      "body": "Si personne n'est présent pour recevoir votre colis, Postes Canada laissera un avis de livraison et le gardera dans un bureau de poste à proximité. Les colis non réclamés dans le délai prévu nous sont retournés; les frais de réexpédition sont à la charge du client."
     },
     "s9": {
       "title": "Perte ou Dommage du Colis",
-      "body": "En cas d'incident, un processus d'investigation sera lancé avec le transporteur. Le délai de résolution dépendra du prestataire logistique. Vesa Bijoux apportera son soutien tout au long du processus."
+      "body": "Si votre colis est perdu ou arrive endommagé, écrivez-nous à contact@vesabijoux.ca avec votre numéro de commande (et des photos, s'il est endommagé). Nous ouvrirons une réclamation auprès de Postes Canada et vous accompagnerons jusqu'à la résolution, par un remplacement ou un remboursement."
     },
     "s10": {
       "title": "Considérations Importantes",
       "i1": "Les délais sont des estimations, non des garanties",
-      "i2": "Des facteurs externes (météo, retards du transporteur, logistique) peuvent affecter les livraisons",
+      "i2": "Des facteurs externes (météo, retards de Postes Canada, conflits de travail) peuvent affecter les livraisons",
       "i3": "Durant les périodes de forte demande, les délais peuvent augmenter"
     }
   },
   "privacy": {
     "title": "Avis de Confidentialité",
-    "updated": "Dernière mise à jour : avril 2026",
+    "updated": "Dernière mise à jour : décembre 2026",
     "s1": {
-      "title": "Identité du Responsable",
-      "body": "Vesa Bijoux est responsable du traitement des données personnelles collectées via son site web, ses réseaux sociaux et ses canaux de contact."
+      "title": "Qui nous sommes",
+      "body": "Vesa Bijoux, boutique en ligne établie à Montréal, au Québec, est responsable des renseignements personnels recueillis par son site Web, ses réseaux sociaux et ses canaux de communication. La personne responsable de la protection des renseignements personnels est Veronica Salazar, propriétaire de Vesa Bijoux, que vous pouvez joindre à contact@vesabijoux.ca."
     },
     "s2": {
       "title": "Données Personnelles Collectées",
@@ -706,7 +710,7 @@
     },
     "s3": {
       "title": "Finalité du Traitement",
-      "body": "Les données seront utilisées pour : traiter les commandes, fournir un service client personnalisé, gérer les expéditions, émettre des factures, améliorer l'expérience utilisateur et envoyer des informations pertinentes sur les produits et promotions."
+      "body": "Vos renseignements servent à traiter et à expédier vos commandes, à offrir le service à la clientèle, à envoyer vos reçus, à améliorer l'expérience sur le site et — seulement si vous y consentez — à vous envoyer des nouveautés et des offres."
     },
     "s4": {
       "title": "Cookies et Technologies Similaires",
@@ -714,7 +718,7 @@
     },
     "s5": {
       "title": "Transfert de Données",
-      "body": "Les données peuvent être partagées avec des tiers uniquement à des fins opérationnelles telles que l'expédition, le traitement des paiements ou la conformité légale, en garantissant toujours leur protection."
+      "body": "Nous ne communiquons des renseignements personnels qu'aux fournisseurs nécessaires au fonctionnement de la boutique : Stripe (paiements), Postes Canada (livraison), Brevo (courriels) ainsi que nos fournisseurs d'hébergement et d'images. Certains de ces fournisseurs conservent des données à l'extérieur du Québec et du Canada; nous n'y avons recours que s'ils assurent une protection adéquate des renseignements personnels."
     },
     "s6": {
       "title": "Protection des Données",
@@ -735,10 +739,10 @@
   },
   "terms": {
     "title": "Conditions d'Utilisation",
-    "updated": "Dernière mise à jour : avril 2026",
+    "updated": "Dernière mise à jour : décembre 2026",
     "s1": {
       "title": "Informations Générales",
-      "body": "Le présent document établit les conditions générales d'utilisation du site web de Vesa Bijoux, ainsi que d'achat des produits proposés. En accédant, naviguant ou effectuant un achat, l'utilisateur accepte expressément les présentes conditions."
+      "body": "Le présent document établit les conditions applicables à l'utilisation du site Vesa Bijoux et à l'achat des produits qui y sont offerts. Vesa Bijoux est une boutique en ligne établie à Montréal, au Québec. En accédant au site, en le parcourant ou en passant une commande, l'utilisateur accepte les présentes conditions."
     },
     "s2": {
       "title": "Identité de la Marque",
@@ -775,7 +779,7 @@
     },
     "s8": {
       "title": "Livraison",
-      "intro": "Nous livrons partout au Canada. Les délais de livraison estimés sont :",
+      "intro": "Les commandes sont expédiées depuis Montréal par Postes Canada. Les délais de livraison estimés après l'expédition sont :",
       "i1": "Provinces : 2 à 7 jours ouvrables",
       "i2": "Territoires : 5 à 12 jours ouvrables",
       "i3": "Les délais peuvent être prolongés en cas de forte demande ou de causes indépendantes de Vesa Bijoux"
@@ -788,8 +792,8 @@
       "i3": "Livraison gratuite pour les commandes de plus de {{threshold}} $ CAD"
     },
     "s10": {
-      "title": "Échanges et Retours",
-      "body": "Nous n'acceptons pas les retours pour changement d'avis ni sur les produits personnalisés. Les échanges sont acceptés uniquement pour défaut de fabrication. Pour demander un échange, signalez le défaut dans les 24 heures suivant la livraison. Vesa Bijoux examinera et validera chaque cas."
+      "title": "Retours et échanges",
+      "body": "Vous pouvez retourner les articles non portés, dans leur état et leur emballage d'origine, dans les 30 jours suivant la livraison, pour un remboursement sur le mode de paiement initial. Pour faire un retour, écrivez à contact@vesabijoux.ca en indiquant votre numéro de commande. Les frais de retour sont à la charge du client, sauf si l'article est défectueux ou si nous avons envoyé le mauvais article. Pour des raisons d'hygiène, les boucles d'oreilles pour oreilles percées ne peuvent être retournées, sauf si elles sont défectueuses. Le remboursement est émis dans les 10 jours ouvrables suivant la réception et l'inspection du retour; les frais de livraison initiaux ne sont pas remboursés. Pour un échange, retournez l'article et passez une nouvelle commande."
     },
     "s11": {
       "title": "Garantie",
@@ -797,7 +801,7 @@
       "i1": "L'or",
       "i2": "L'argent 925",
       "i3": "L'acier inoxydable",
-      "note": "La garantie couvre uniquement les défauts de fabrication."
+      "note": "Notre garantie couvre les défauts de fabrication. Elle s'ajoute à la garantie légale prévue par la Loi sur la protection du consommateur du Québec et ne la limite en rien."
     },
     "s12": {
       "title": "Investissement en Or",
@@ -834,8 +838,8 @@
   "about": {
     "title": "À propos de nous",
     "s1": {
-      "title": "L'Excellence au Cœur du District Joaillier du Mexique",
-      "body": "Située au sein du prestigieux Magno Centro Joyero de Guadalajara, Vesa Bijoux est une entreprise spécialisée dans la sélection et la commercialisation de bijoux haut de gamme. Notre activité se distingue par une exigence rigoureuse en matière de qualité des matériaux, proposant des pièces exclusives en Or, Argent et Acier haute résistance pour une clientèle mondiale en quête de distinction et de durabilité."
+      "title": "Une maison montréalaise aux racines mexicaines",
+      "body": "Vesa Bijoux est une bijouterie en ligne établie à Montréal, au Québec, et la marque sœur canadienne de Bijou Monde, une maison joaillière du réputé Magno Centro Joyero de Guadalajara, au Mexique. Nous offrons à notre clientèle partout au Canada la même exigence envers la qualité des matériaux : des pièces en or, en argent sterling et en acier haute résistance, soigneusement sélectionnées et expédiées depuis Montréal."
     },
     "s2": {
       "title": "Notre Proposition",

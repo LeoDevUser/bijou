@@ -632,6 +632,10 @@
     "q6": {
       "q": "Do pieces tarnish or lose their shine?",
       "a": "Like any jewelry, our pieces may show slight changes with wear and time. Materials like silver can darken, and the shine of gold or steel may soften slightly depending on daily use.\n\nThe good news is that this can be easily prevented and maintained.\n\nTo keep your pieces in top condition, we recommend:\n• Avoiding contact with perfumes, creams, and chemicals such as chlorine\n• Removing them before bathing or exercising\n• Storing them in a dry place, separate from other pieces\n• Cleaning them occasionally with a soft cloth\n\nWith these simple steps, your Vesa Bijoux jewelry can maintain its shine and elegance for much longer.\n\nBecause it's not just about having a piece of jewelry… it's about keeping it flawless every time you choose to wear it."
+    },
+    "q8": {
+      "q": "What is your return policy?",
+      "a": "You can return unworn items in their original condition and packaging within 30 days of delivery for a full refund of the item price. Just write to contact@vesabijoux.ca with your order number.\n\n• Return shipping is at your expense, unless the item is defective or we made a mistake\n• Pierced earrings can't be returned unless defective (for hygiene reasons)\n• Refunds go back to your original payment method within 10 business days of receiving the return"
     }
   },
   "shipping": {
@@ -641,7 +645,7 @@
       "intro": "At Vesa Bijoux we ship across Canada:",
       "i1": "Provinces: standard shipping rate",
       "i2": "Territories (Yukon, Northwest Territories, and Nunavut): extended shipping rate",
-      "note": "We work with trusted carriers, ensuring security, tracking, and reliability on every shipment."
+      "note": "Every order ships from Montreal with Canada Post, with tracking included."
     },
     "s2": {
       "title": "Processing Times",
@@ -651,11 +655,11 @@
     },
     "s3": {
       "title": "Delivery Times",
-      "note": "Delivery may take longer in remote areas or during periods of high demand.",
+      "note": "These are Canada Post's estimated delivery times. Delivery may take longer in remote areas, during the holidays, or during periods of high demand.",
       "ca": {
         "title": "Canada",
-        "i1": "Provinces: 2 to 7 business days",
-        "i2": "Territories: 5 to 12 business days"
+        "i1": "Provinces: 2 to 7 business days after shipping",
+        "i2": "Territories and remote areas: 5 to 12 business days after shipping"
       }
     },
     "s4": {
@@ -669,7 +673,7 @@
     },
     "s6": {
       "title": "Order Tracking",
-      "body": "All shipments include a tracking number. The customer can track their order in real time through the corresponding carrier's platform."
+      "body": "Once your order ships, you will receive a Canada Post tracking number by email. You can follow your package at any time on canadapost.ca."
     },
     "s7": {
       "title": "Shipment Security",
@@ -680,25 +684,25 @@
     },
     "s8": {
       "title": "Failed Deliveries",
-      "body": "In the event of a failed delivery attempt, the carrier will make additional attempts. If the package cannot be delivered, it may be returned. Any additional cost for reshipping will be the customer's responsibility."
+      "body": "If no one is available to receive your package, Canada Post will leave a delivery notice card and hold the package at a nearby post office for pickup. Packages not picked up within the holding period are returned to us; any cost to ship them again is the customer's responsibility."
     },
     "s9": {
       "title": "Lost or Damaged Package",
-      "body": "In the event of an incident, an investigation process will be initiated with the carrier. The resolution time will depend on the logistics provider. Vesa Bijoux will provide support throughout the process."
+      "body": "If your package is lost or arrives damaged, contact us at contact@vesabijoux.ca with your order number (and photos, if damaged). We will open a claim with Canada Post and support you until the matter is resolved, with a replacement or a refund."
     },
     "s10": {
       "title": "Important Considerations",
       "i1": "Delivery times are estimates, not guarantees",
-      "i2": "External factors (weather, carrier delays, logistics) may affect deliveries",
+      "i2": "External factors (weather, Canada Post delays, labour disruptions) may affect deliveries",
       "i3": "During peak seasons, delivery times may increase"
     }
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: April 2026",
+    "updated": "Last updated: December 2026",
     "s1": {
-      "title": "Identity of the Controller",
-      "body": "Vesa Bijoux is responsible for the processing of personal data collected through its website, social media, and contact channels."
+      "title": "Who We Are",
+      "body": "Vesa Bijoux, an online store based in Montreal, Quebec, is responsible for the personal information collected through its website, social media, and contact channels. The person in charge of the protection of personal information is Veronica Salazar, owner of Vesa Bijoux, who can be reached at contact@vesabijoux.ca."
     },
     "s2": {
       "title": "Personal Data Collected",
@@ -706,7 +710,7 @@
     },
     "s3": {
       "title": "Purpose of Processing",
-      "body": "Data will be used to: process orders, provide personalized customer service, manage shipments, issue invoices, improve the user experience, and send relevant information about products and promotions."
+      "body": "Your information is used to process and ship your orders, provide customer service, send order receipts, improve the user experience, and — only if you agree — send you news and offers."
     },
     "s4": {
       "title": "Cookies and Similar Technologies",
@@ -714,7 +718,7 @@
     },
     "s5": {
       "title": "Data Transfer",
-      "body": "Data may be shared with third parties solely for operational purposes such as shipping, payment processing, or legal compliance, always ensuring their protection."
+      "body": "We share personal information only with the service providers needed to run the store: Stripe (payments), Canada Post (shipping), Brevo (email), and our hosting and image providers. Some of these providers store data outside Quebec and Canada; we use them only when they offer adequate protection of personal information."
     },
     "s6": {
       "title": "Data Protection",
@@ -735,10 +739,10 @@
   },
   "terms": {
     "title": "Terms of Service",
-    "updated": "Last updated: April 2026",
+    "updated": "Last updated: December 2026",
     "s1": {
       "title": "General Information",
-      "body": "This document establishes the terms and conditions applicable to the use of the Vesa Bijoux website and the purchase of products offered through it. By accessing, browsing, or placing an order, the user expressly accepts these terms and conditions."
+      "body": "This document establishes the terms and conditions applicable to the use of the Vesa Bijoux website and the purchase of products offered through it. Vesa Bijoux is an online store based in Montreal, Quebec. By accessing, browsing, or placing an order, the user accepts these terms and conditions."
     },
     "s2": {
       "title": "Brand Identity",
@@ -775,7 +779,7 @@
     },
     "s8": {
       "title": "Shipping",
-      "intro": "We ship across Canada. Estimated delivery times are:",
+      "intro": "Orders ship from Montreal with Canada Post. Estimated delivery times after shipping are:",
       "i1": "Provinces: 2–7 business days",
       "i2": "Territories: 5–12 business days",
       "i3": "Times may be extended due to high demand or causes beyond Vesa Bijoux's control"
@@ -789,7 +793,7 @@
     },
     "s10": {
       "title": "Returns and Exchanges",
-      "body": "We do not accept returns due to change of mind or on personalized products. Exchanges are accepted only for manufacturing defects. To request an exchange, report the defect within 24 hours of delivery. Vesa Bijoux will review and validate each case."
+      "body": "You may return unworn items in their original condition and packaging within 30 days of delivery for a refund to the original payment method. To start a return, write to contact@vesabijoux.ca with your order number. Return shipping is at the customer's expense, unless the item is defective or we sent the wrong item. For hygiene reasons, pierced earrings cannot be returned unless defective. Refunds are issued within 10 business days of receiving and inspecting the return; the original shipping fee is not refunded. For an exchange, return the item and place a new order."
     },
     "s11": {
       "title": "Warranty",
@@ -797,7 +801,7 @@
       "i1": "Gold",
       "i2": "Silver 925",
       "i3": "Stainless steel",
-      "note": "The warranty covers manufacturing defects only."
+      "note": "Our warranty covers manufacturing defects. It is in addition to, and does not limit, the legal warranty provided by the Quebec Consumer Protection Act."
     },
     "s12": {
       "title": "Gold Investment",
@@ -834,8 +838,8 @@
   "about": {
     "title": "About Us",
     "s1": {
-      "title": "Excellence at the Heart of Mexico's Jewelry District",
-      "body": "Located in the prestigious Magno Centro Joyero of Guadalajara, Vesa Bijoux is a firm specializing in the selection and commercialization of high-end jewelry. Our operation is distinguished by a rigorous focus on material quality, offering exclusive pieces in Gold, Silver, and high-resistance Steel for a global audience seeking distinction and durability."
+      "title": "A Montreal House with Mexican Roots",
+      "body": "Vesa Bijoux is an online jewelry house based in Montreal, Quebec, and the Canadian sister brand of Bijou Monde, a jewelry firm from the renowned Magno Centro Joyero in Guadalajara, Mexico. We bring the same rigorous focus on material quality to customers across Canada: pieces in Gold, Sterling Silver, and high-resistance Steel, carefully selected and shipped from Montreal."
     },
     "s2": {
       "title": "Our Proposition",

@@ -632,6 +632,10 @@
     "q6": {
       "q": "¿Las joyas se manchan o pierden el brillo?",
       "a": "Como cualquier joya, nuestras piezas pueden presentar ligeros cambios con el uso y el paso del tiempo. Materiales como la plata pueden oscurecerse, y el brillo del oro o el acero puede suavizarse ligeramente dependiendo del uso diario.\n\nPero la buena noticia es que esto se puede prevenir y mantener fácilmente.\n\nPara conservar tus piezas en óptimas condiciones, te recomendamos:\n• Evitar el contacto con perfumes, cremas y químicos como cloro\n• Quitarlas antes de bañarte o hacer ejercicio\n• Guardarlas en un lugar seco y separado de otras piezas\n• Limpiarlas ocasionalmente con un paño suave\n\nCon estos cuidados, tu joyería Vesa Bijoux puede mantener su brillo y elegancia por mucho más tiempo.\n\nPorque no se trata solo de tener una joya… sino de mantenerla impecable en cada momento en que decides usarla."
+    },
+    "q8": {
+      "q": "¿Cuál es su política de devoluciones?",
+      "a": "Puedes devolver artículos sin usar, en su estado y empaque original, dentro de los 30 días posteriores a la entrega para un reembolso completo del precio del artículo. Solo escríbenos a contact@vesabijoux.ca con tu número de pedido.\n\n• El envío de la devolución corre por tu cuenta, salvo que el artículo esté defectuoso o hayamos cometido un error\n• Los aretes para orejas perforadas no admiten devolución, salvo defecto (por higiene)\n• El reembolso se hace a tu método de pago original dentro de los 10 días hábiles siguientes a recibir la devolución"
     }
   },
   "shipping": {
@@ -641,7 +645,7 @@
       "intro": "En Vesa Bijoux enviamos a todo Canadá:",
       "i1": "Provincias: tarifa de envío estándar",
       "i2": "Territorios (Yukón, Territorios del Noroeste y Nunavut): tarifa de envío extendida",
-      "note": "Trabajamos con paqueterías de confianza, garantizando seguridad, rastreo y confiabilidad en cada envío."
+      "note": "Todos los pedidos se envían desde Montreal por Canada Post, con número de rastreo incluido."
     },
     "s2": {
       "title": "Tiempos de Procesamiento",
@@ -651,11 +655,11 @@
     },
     "s3": {
       "title": "Tiempos de Entrega",
-      "note": "La entrega puede tardar más en zonas remotas o en temporadas de alta demanda.",
+      "note": "Estos son los tiempos estimados de Canada Post. La entrega puede tardar más en zonas remotas, en temporada navideña o en periodos de alta demanda.",
       "ca": {
         "title": "Canadá",
-        "i1": "Provincias: 2 a 7 días hábiles",
-        "i2": "Territorios: 5 a 12 días hábiles"
+        "i1": "Provincias: 2 a 7 días hábiles después del envío",
+        "i2": "Territorios y zonas remotas: 5 a 12 días hábiles después del envío"
       }
     },
     "s4": {
@@ -669,7 +673,7 @@
     },
     "s6": {
       "title": "Rastreo de Pedidos",
-      "body": "Todos los envíos incluyen número de seguimiento. El cliente podrá rastrear su pedido en tiempo real a través de la plataforma de la paquetería correspondiente."
+      "body": "Cuando tu pedido se envíe, recibirás por correo un número de rastreo de Canada Post. Puedes seguir tu paquete en cualquier momento en canadapost.ca."
     },
     "s7": {
       "title": "Seguridad del Envío",
@@ -680,25 +684,25 @@
     },
     "s8": {
       "title": "Entregas Fallidas",
-      "body": "En caso de intento de entrega fallido, la paquetería realizará nuevos intentos. Si el paquete no puede ser entregado, podrá ser devuelto. Cualquier costo adicional por reenvío será responsabilidad del cliente."
+      "body": "Si no hay nadie para recibir tu paquete, Canada Post dejará un aviso de entrega y lo guardará en una oficina de correos cercana. Los paquetes no recogidos dentro del plazo se nos devuelven; el costo de reenviarlos corre por cuenta del cliente."
     },
     "s9": {
       "title": "Pérdida o Daño del Paquete",
-      "body": "En caso de incidente, se iniciará un proceso de investigación con la paquetería. El tiempo de resolución dependerá del proveedor logístico. Vesa Bijoux brindará apoyo durante todo el proceso."
+      "body": "Si tu paquete se pierde o llega dañado, escríbenos a contact@vesabijoux.ca con tu número de pedido (y fotos, si está dañado). Abriremos una reclamación con Canada Post y te acompañaremos hasta resolverlo, con un reemplazo o un reembolso."
     },
     "s10": {
       "title": "Consideraciones Importantes",
       "i1": "Los tiempos son estimados, no garantizados",
-      "i2": "Factores externos (clima, retrasos de la paquetería, logística) pueden afectar las entregas",
+      "i2": "Factores externos (clima, retrasos de Canada Post, huelgas) pueden afectar las entregas",
       "i3": "Durante temporadas altas, los tiempos pueden incrementarse"
     }
   },
   "privacy": {
     "title": "Aviso de Privacidad",
-    "updated": "Última actualización: abril de 2026",
+    "updated": "Última actualización: diciembre de 2026",
     "s1": {
-      "title": "Identidad del Responsable",
-      "body": "Vesa Bijoux es responsable del tratamiento de los datos personales que recaba a través de su sitio web, redes sociales y canales de contacto."
+      "title": "Quiénes somos",
+      "body": "Vesa Bijoux, tienda en línea con sede en Montreal, Quebec, es responsable de los datos personales recabados a través de su sitio web, redes sociales y canales de contacto. La persona responsable de la protección de los datos personales es Veronica Salazar, propietaria de Vesa Bijoux, a quien puedes contactar en contact@vesabijoux.ca."
     },
     "s2": {
       "title": "Datos Personales que se Recaban",
@@ -706,7 +710,7 @@
     },
     "s3": {
       "title": "Finalidad del Tratamiento",
-      "body": "Los datos serán utilizados para: procesar pedidos, brindar atención personalizada, gestionar envíos, emitir facturas, mejorar la experiencia del usuario y enviar información relevante sobre productos y promociones."
+      "body": "Tus datos se usan para procesar y enviar tus pedidos, brindar atención al cliente, enviar los recibos de compra, mejorar la experiencia en el sitio y — solo si lo aceptas — enviarte novedades y ofertas."
     },
     "s4": {
       "title": "Uso de Cookies y Tecnologías Similares",
@@ -714,7 +718,7 @@
     },
     "s5": {
       "title": "Transferencia de Datos",
-      "body": "Los datos podrán compartirse con terceros únicamente para fines operativos como envíos, procesamiento de pagos o cumplimiento legal, garantizando siempre su protección."
+      "body": "Solo compartimos datos personales con los proveedores necesarios para operar la tienda: Stripe (pagos), Canada Post (envíos), Brevo (correo) y nuestros proveedores de alojamiento e imágenes. Algunos de ellos almacenan datos fuera de Quebec y de Canadá; solo los usamos si ofrecen una protección adecuada de los datos personales."
     },
     "s6": {
       "title": "Protección de Datos",
@@ -735,10 +739,10 @@
   },
   "terms": {
     "title": "Términos de Servicio",
-    "updated": "Última actualización: abril de 2026",
+    "updated": "Última actualización: diciembre de 2026",
     "s1": {
       "title": "Información General",
-      "body": "El presente documento establece los términos y condiciones aplicables al uso del sitio web de Vesa Bijoux, así como a la compra de los productos ofrecidos a través del mismo. Al acceder, navegar o realizar una compra, el usuario acepta de manera expresa los presentes términos y condiciones."
+      "body": "Este documento establece los términos y condiciones aplicables al uso del sitio web de Vesa Bijoux y a la compra de los productos ofrecidos en él. Vesa Bijoux es una tienda en línea con sede en Montreal, Quebec. Al acceder, navegar o realizar un pedido, el usuario acepta estos términos y condiciones."
     },
     "s2": {
       "title": "Identidad de la Marca",
@@ -775,7 +779,7 @@
     },
     "s8": {
       "title": "Envíos",
-      "intro": "Enviamos a todo Canadá. Los tiempos de entrega estimados son:",
+      "intro": "Los pedidos se envían desde Montreal por Canada Post. Los tiempos de entrega estimados después del envío son:",
       "i1": "Provincias: 2–7 días hábiles",
       "i2": "Territorios: 5–12 días hábiles",
       "i3": "Los tiempos pueden extenderse por alta demanda o causas ajenas a Vesa Bijoux"
@@ -788,8 +792,8 @@
       "i3": "Envío gratis en pedidos mayores a ${{threshold}} CAD"
     },
     "s10": {
-      "title": "Cambios y Devoluciones",
-      "body": "No se aceptan devoluciones por cambio de opinión ni en productos personalizados. Los cambios son aceptados únicamente por defecto de fábrica. Para solicitar un cambio, reporta el defecto dentro de las 24 horas posteriores a la entrega. Vesa Bijoux revisará y validará cada caso."
+      "title": "Devoluciones y cambios",
+      "body": "Puedes devolver artículos sin usar, en su estado y empaque original, dentro de los 30 días posteriores a la entrega, con reembolso al método de pago original. Para iniciar una devolución, escribe a contact@vesabijoux.ca con tu número de pedido. El envío de la devolución corre por cuenta del cliente, salvo que el artículo esté defectuoso o hayamos enviado un artículo equivocado. Por higiene, los aretes para orejas perforadas no admiten devolución, salvo defecto. El reembolso se emite dentro de los 10 días hábiles siguientes a recibir e inspeccionar la devolución; el costo de envío original no es reembolsable. Para un cambio, devuelve el artículo y realiza un nuevo pedido."
     },
     "s11": {
       "title": "Garantía",
@@ -797,7 +801,7 @@
       "i1": "Oro",
       "i2": "Plata 925",
       "i3": "Acero inoxidable",
-      "note": "La garantía cubre únicamente defectos de fabricación."
+      "note": "Nuestra garantía cubre defectos de fabricación. Se suma a la garantía legal prevista por la Ley de Protección al Consumidor de Quebec y no la limita."
     },
     "s12": {
       "title": "Inversión en Oro",
@@ -834,8 +838,8 @@
   "about": {
     "title": "Sobre Nosotros",
     "s1": {
-      "title": "Excelencia en el Corazón Joyero de México",
-      "body": "Ubicada en el prestigioso Magno Centro Joyero de Guadalajara, Vesa Bijoux es una firma especializada en la selección y comercialización de joyería de alta gama. Nuestra operación se distingue por un enfoque riguroso en la calidad de los materiales, ofreciendo piezas exclusivas en Oro, Plata y Acero de alta resistencia para un público global que busca distinción y durabilidad."
+      "title": "Una casa montrealesa con raíces mexicanas",
+      "body": "Vesa Bijoux es una joyería en línea con sede en Montreal, Quebec, y la marca hermana canadiense de Bijou Monde, firma joyera del prestigioso Magno Centro Joyero de Guadalajara, México. Llevamos a clientes de todo Canadá el mismo enfoque riguroso en la calidad de los materiales: piezas en Oro, Plata esterlina y Acero de alta resistencia, cuidadosamente seleccionadas y enviadas desde Montreal."
     },
     "s2": {
       "title": "Nuestra Propuesta",
